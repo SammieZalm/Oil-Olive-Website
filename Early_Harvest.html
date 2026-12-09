@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oil &amp; Olive — Early Harvest Monovarietal Picual | Estate Allocation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            grove: '#0E2014',
+            grovedeep: '#08140C',
+            grovesoft: '#1A3423',
+            goldharvest: '#D48C1C',
+            golddeep: '#A8680A',
+            terracotta: '#9C3D22',
+            terracottalight: '#FCE6DF',
+            emeraldmed: '#1D5C38',
+            parchment: '#FBF8F1',
+            sandstone: '#F3EFE4',
+            sandstonehigh: '#EAE3D2',
+            ivory: '#FFFFFF',
+            ink: '#171B17',
+            slateolive: '#3F4941',
+            borderwarm: '#DDD4C2'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FBF8F1;
+      color: #171B17;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      background-color: #FBF8F1;
+      color: #171B17;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .font-lab {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Restrained, Mature Photo Zoom (1.03x - 1.04x) & Soft Specular Sheen */
+    .photo-box {
+      position: relative;
+      overflow: hidden;
+      background-color: #EAE3D2;
+    }
+
+    .photo-box img {
+      transition: transform 0.85s var(--ease-luxury), filter 0.6s ease;
+      will-change: transform;
+    }
+
+    .provision-card:hover .photo-box img,
+    .pairing-card:hover .photo-box img,
+    .gallery-stage:hover img {
+      transform: scale(1.035);
+    }
+
+    .photo-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 252, 244, 0.25) 48%,
+        rgba(212, 140, 28, 0.1) 54%,
+        transparent 75%
+      );
+      transform: translateX(-140%);
+      transition: transform 1s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .provision-card:hover .photo-box::after,
+    .pairing-card:hover .photo-box::after {
+      transform: translateX(140%);
+    }
+
+    /* 3D Perspective Stage (Capped at +/- 5deg) */
+    .stage-3d-wrap {
+      perspective: 1100px;
+    }
+
+    .stage-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.3s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+      will-change: transform;
+    }
+
+    .provision-card {
+      transform-style: preserve-3d;
+      transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury), border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .provision-card:hover {
+      box-shadow: 0 20px 38px -18px rgba(14, 32, 20, 0.22);
+      border-color: #D48C1C;
+    }
+
+    /* Carousel Smooth Track */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s var(--ease-luxury);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .carousel-track.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Radar Polygon Smooth Transition */
+    #radarPolygonFill,
+    #radarPolygonStroke {
+      transition: points 0.6s var(--ease-luxury);
+    }
+
+    /* Drawers & Modals */
+    .backdrop-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .backdrop-layer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-luxury);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .dialog-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+      transition: opacity 0.34s var(--ease-luxury), transform 0.34s var(--ease-luxury);
+    }
+
+    .backdrop-layer.open .dialog-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-block,
+      .photo-box img,
+      .photo-box::after,
+      .stage-3d-card,
+      .provision-card,
+      .carousel-track,
+      #radarPolygonFill,
+      #radarPolygonStroke,
+      .backdrop-layer,
+      .drawer-panel,
+      .dialog-panel {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-parchment text-ink selection:bg-grove selection:text-goldharvest">
+  <body data-page-slug="early-harvest" class="bg-parchment text-ink antialiased">
+  <div id="site-nav-mount"></div>
+  ...
+
+  <!-- 1. TOP UTILITY ANNOUNCEMENT BAR & STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-borderwarm shadow-[0_1px_10px_rgba(14,32,20,0.05)]">
+    <!-- Top Estate Strip -->
+    <div class="bg-grove text-parchment py-2 px-4 border-b border-goldharvest/30">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-goldharvest font-extrabold">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldharvest"></span>
+          ESTATE BOTTLED • SIERRA SUBBÉTICA
+        </span>
+        <p class="mx-auto text-center font-bold text-parchment">
+          COMPLIMENTARY TEMPERATURE-CONTROLLED WORLDWIDE SHIPPING ON ORDERS OVER €120
+          <span class="text-goldharvest mx-1.5 font-black">|</span>
+          BATCH #04 NOW OPEN FOR ALLOCATION
+        </p>
+        <span class="hidden lg:inline-block font-lab text-goldharvest">ACIDITY 0.12% • 710 MG/KG</span>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="group flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-grove border border-goldharvest/60 text-goldharvest flex items-center justify-center shadow-xs group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3c-3.5 3.5-5 7.5-3.5 11.5 1.2 3.2 4.5 4.8 7.5 3.5 3-1.3 4.2-4.8 2.8-8C17.4 6.8 14.5 4.5 12 3z"></path>
+            <path d="M12 3c0 5-1.5 9.5-4.5 14"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-2xl sm:text-[1.75rem] font-black tracking-tight leading-none text-grove group-hover:text-terracotta transition-colors">
+            Oil &amp; Olive
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.18em] text-terracotta mt-0.5">
+            ESTATE &amp; HARVEST • ANDALUSIAN TERROIR
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-xs font-extrabold uppercase tracking-[0.1em] text-slateolive">
+        <a href="#top" class="hover:text-grove transition-colors">Home</a>
+        <a href="#provisions-carousel" class="hover:text-grove transition-colors">Shop / Cellar</a>
+        <a href="#product-allocation" class="text-grove border-b-2 border-terracotta pb-1">Single Estate Reserve</a>
+        <a href="#four-hour-protocol" class="hover:text-grove transition-colors">Groves &amp; Terroir</a>
+        <a href="#chef-pairings" class="hover:text-grove transition-colors">Culinary Journal &amp; Pairings</a>
+        <a href="#sommelier-consensus" class="hover:text-grove transition-colors">Harvest Club</a>
+      </nav>
+
+      <!-- Right Controls: Search, Locale, Cart Counter -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          type="button"
+          id="openSearchTrigger"
+          aria-label="Search estate provisions"
+          class="p-2.5 rounded-full bg-sandstone hover:bg-grove text-grove hover:text-ivory border border-borderwarm transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <div class="hidden md:flex items-center px-3 py-2 rounded-full bg-sandstone border border-borderwarm text-[11px] font-extrabold uppercase tracking-wider text-grove">
+          <span>EUR € / EN</span>
+        </div>
+
+        <button
+          type="button"
+          id="openBagDrawerBtn"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.1em] shadow-xs transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-goldharvest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 7h12l-1 13H7L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span>Cellar Bag</span>
+          <span id="headerBagCount" class="font-lab bg-goldharvest text-grovedeep text-xs font-bold rounded-full px-2 py-0.5">
+            1
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Drawer -->
+    <div id="headerSearchDrawer" class="hidden bg-sandstone border-t border-borderwarm px-4 sm:px-6 lg:px-8 py-3">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          type="text"
+          id="catalogSearchInput"
+          placeholder="Search 9 estate provisions by cultivar, tasting note, vinegar, honey, or pairing..."
+          class="w-full bg-transparent text-xs sm:text-sm font-semibold text-ink placeholder:text-slateolive focus:outline-none"
+        />
+        <button type="button" id="clearCatalogSearchBtn" class="text-xs font-extrabold uppercase tracking-wider text-terracotta hover:underline">
+          Clear
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastNotice" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-grove text-ivory px-5 py-3.5 rounded-xl shadow-2xl border-l-4 border-goldharvest flex items-center gap-3 max-w-sm">
+    <span class="w-2 h-2 rounded-full bg-goldharvest shrink-0"></span>
+    <span id="toastNoticeText" class="text-xs font-bold tracking-wide">Updated Cellar Bag</span>
+  </div>
+
+  <main id="top">
+    <nav id="site-breadcrumbs" aria-label="Breadcrumb"></nav>
+    <!-- Breadcrumb Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+      <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-slateolive flex flex-wrap items-center gap-2">
+        <a href="#top" class="hover:text-grove">ESTATE CELLAR</a>
+        <span>/</span>
+        <a href="#provisions-carousel" class="hover:text-grove">SINGLE ESTATE RESERVES</a>
+        <span>/</span>
+        <span class="text-terracotta font-extrabold">PICUAL EARLY HARVEST 2026 BATCH #04</span>
+      </p>
+    </div>
+
+    <!-- 2. PRODUCT HERO & ALLOCATION SECTION -->
+    <section id="product-allocation" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 border-b border-borderwarm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Gallery Column (6 Cols): 4 Thumbnails + 3D Stage + Particle Canvas -->
+        <div class="lg:col-span-6 flex flex-col-reverse sm:flex-row gap-4">
+          <!-- 4 Clickable Thumbnails -->
+          <div id="galleryThumbList" class="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-visible shrink-0">
+            <button
+              type="button"
+              data-img="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1000&q=85"
+              data-caption="Batch #04 • Heavy UV-Shielded Glass & Wax Seal"
+              aria-label="View bottle front angle"
+              class="gallery-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 border-grove shadow-xs shrink-0 transition-all"
+            >
+              <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80" alt="Picual Reserve bottle front" class="w-full h-full object-cover" />
+            </button>
+
+            <button
+              type="button"
+              data-img="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1000&q=85"
+              data-caption="Cold Pour • Vivid Chlorophyll & Polyphenol Gold"
+              aria-label="View cold-pressed oil pour"
+              class="gallery-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 border-borderwarm hover:border-goldharvest shrink-0 transition-all"
+            >
+              <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=300&q=80" alt="Cold pressed olive oil pour" class="w-full h-full object-cover" />
+            </button>
+
+            <button
+              type="button"
+              data-img="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85"
+              data-caption="Cortijo Presentation • Linen & Walnut Cellar Packaging"
+              aria-label="View cellar presentation box"
+              class="gallery-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 border-borderwarm hover:border-goldharvest shrink-0 transition-all"
+            >
+              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=300&q=80" alt="Cellar presentation packaging" class="w-full h-full object-cover" />
+            </button>
+
+            <button
+              type="button"
+              data-img="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+              data-caption="Sierra Subbética • 850m High-Altitude Dry-Farmed Groves"
+              aria-label="View Sierra Subbética groves"
+              class="gallery-thumb w-16 h-20 sm:w-20 sm:h-24 rounded-xl overflow-hidden border-2 border-borderwarm hover:border-goldharvest shrink-0 transition-all"
+            >
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80" alt="Sierra Subbetica olive groves" class="w-full h-full object-cover" />
+            </button>
+          </div>
+
+          <!-- Main Stage with Subtle 3D Tilt (+/- 5deg) + Botanical Droplet Canvas -->
+          <div class="stage-3d-wrap flex-1">
+            <div id="product3dStage" class="stage-3d-card gallery-stage relative aspect-[4/5] rounded-2xl overflow-hidden border border-borderwarm shadow-xl bg-grove">
+              <canvas id="oilDropCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-10 opacity-70"></canvas>
+
+              <img
+                id="mainGalleryImage"
+                src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1000&q=85"
+                alt="Early Harvest Monovarietal Picual Bottle"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/0E2014/D48C1C?text=Early+Harvest+Picual';"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-grovedeep/80 via-transparent to-grovedeep/20 pointer-events-none z-10"></div>
+
+              <!-- Top Badges -->
+              <div class="absolute top-4 left-4 z-20 flex flex-col gap-1.5">
+                <span class="px-3 py-1 rounded bg-grove text-goldharvest border border-goldharvest/40 text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-sm">
+                  • COLD-EXTRACTED 20.5°C
+                </span>
+                <span class="px-3 py-1 rounded bg-terracottalight text-terracotta text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-sm">
+                  • HAND-PICKED AT DAWN
+                </span>
+              </div>
+
+              <!-- Bottom Caption Overlay -->
+              <div class="absolute bottom-4 inset-x-4 z-20 bg-grovedeep/90 backdrop-blur-md border border-goldharvest/35 rounded-xl px-4 py-3 text-ivory flex items-center justify-between gap-2">
+                <span id="mainGalleryCaption" class="text-xs font-bold text-parchment">
+                  Batch #04 • Heavy UV-Shielded Glass &amp; Wax Seal
+                </span>
+                <span class="font-lab text-[11px] font-bold text-goldharvest shrink-0">3D TILT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Product Allocation Column (6 Cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.14em]">
+              <span class="px-2.5 py-0.5 rounded bg-emeraldmed/15 text-emeraldmed">SINGLE ESTATE RESERVE</span>
+              <span class="text-slateolive">•</span>
+              <span class="text-slateolive">HARVEST 2026 • FIRST 48-HOUR COLD EXTRACTION • BOTTLED IN CÓRDOBA</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl font-black text-grove leading-[1.08] mt-2">
+              Early Harvest Monovarietal Picual
+            </h1>
+
+            <p class="text-xs sm:text-sm font-semibold text-slateolive mt-1.5">
+              Harvest 2026 • First 48-Hour Cold Extraction • Bottled in Córdoba
+            </p>
+
+            <!-- Rating & Review Count -->
+            <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-bold">
+              <span class="text-goldharvest tracking-wider text-sm" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="font-lab text-grove font-bold">5.0</span>
+              <span class="text-slateolive">• 94 Verified Sommeliers</span>
+              <span class="text-slateolive">•</span>
+              <a href="#provisions-carousel" class="text-terracotta hover:underline font-extrabold uppercase tracking-wider">
+                9 ESTATE PROVISIONS
+              </a>
+            </div>
+          </div>
+
+          <!-- Bold Price & Stock Callout -->
+          <div class="bg-sandstone border border-borderwarm rounded-2xl p-4 sm:p-5 flex items-baseline justify-between gap-4">
+            <div>
+              <span id="activeAllocationPrice" class="font-display text-4xl font-black text-grove">€42.00</span>
+              <p id="activePriceSubtext" class="text-xs font-semibold text-slateolive mt-1">
+                VAT Included • Cold-chain insulated packaging
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="font-lab text-xs font-bold text-terracotta uppercase block">BATCH #04</span>
+              <span class="text-xs font-bold text-grove">Only 38 Bottles Remaining</span>
+            </div>
+          </div>
+
+          <!-- Format & Vessel Selector -->
+          <div class="space-y-2.5">
+            <span class="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-grove">
+              SELECT FORMAT &amp; VESSEL:
+            </span>
+            <div id="vesselOptionsGroup" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Select bottle format">
+              <button
+                type="button"
+                data-vessel-id="uv-500ml"
+                data-vessel-name="Early Harvest Picual (500ml UV Glass)"
+                data-vessel-spec="500ml UV Glass • Batch #04"
+                data-price="42"
+                class="vessel-card text-left p-3.5 rounded-xl bg-grove text-ivory border-2 border-grove shadow-xs transition-all"
+              >
+                <span class="block text-xs font-extrabold">500ml UV Glass</span>
+                <span class="block text-[11px] font-medium text-parchment/80 mt-0.5">Cellar Signature</span>
+                <span class="block font-lab text-base font-bold text-goldharvest mt-2">€42.00</span>
+              </button>
+
+              <button
+                type="button"
+                data-vessel-id="tasting-250ml"
+                data-vessel-name="Early Harvest Picual (250ml Tasting Bottle)"
+                data-vessel-spec="250ml Tasting Bottle • Batch #04"
+                data-price="26"
+                class="vessel-card text-left p-3.5 rounded-xl bg-ivory hover:bg-sandstone text-grove border-2 border-borderwarm transition-all"
+              >
+                <span class="block text-xs font-extrabold">250ml Tasting Bottle</span>
+                <span class="block text-[11px] font-medium text-slateolive mt-0.5">Chef &amp; Trial Flask</span>
+                <span class="block font-lab text-base font-bold text-terracotta mt-2">€26.00</span>
+              </button>
+
+              <button
+                type="button"
+                data-vessel-id="tin-2500ml"
+                data-vessel-name="Early Harvest Picual (2.5L Cellar Tin)"
+                data-vessel-spec="2.5L Cellar Tin • Nitrogen Sealed"
+                data-price="145"
+                class="vessel-card text-left p-3.5 rounded-xl bg-ivory hover:bg-sandstone text-grove border-2 border-borderwarm transition-all"
+              >
+                <span class="block text-xs font-extrabold">2.5L Cellar Tin</span>
+                <span class="block text-[11px] font-medium text-slateolive mt-0.5">Flagship Kitchen Tin</span>
+                <span class="block font-lab text-base font-bold text-terracotta mt-2">€145.00</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Purchase Cadence Options -->
+          <div class="space-y-2.5">
+            <span class="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-grove">
+              PURCHASE CADENCE:
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                data-cadence="one-time"
+                class="cadence-btn text-left p-3.5 rounded-xl bg-ivory border-2 border-grove transition-all"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-grove">One-Time Bottling</span>
+                  <span class="w-3.5 h-3.5 rounded-full border-4 border-grove bg-ivory"></span>
+                </div>
+                <p class="text-[11px] font-medium text-slateolive mt-1">
+                  Single priority dispatch from current pressing.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                data-cadence="club"
+                class="cadence-btn text-left p-3.5 rounded-xl bg-sandstone/70 hover:bg-ivory border-2 border-borderwarm transition-all"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-terracotta">Harvest Club Allocation</span>
+                  <span class="font-lab text-[10px] font-bold px-2 py-0.5 rounded bg-terracottalight text-terracotta">SAVE 15%</span>
+                </div>
+                <p class="text-[11px] font-medium text-slateolive mt-1">
+                  Save 15% + priority early-harvest shares &amp; tasting notes.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Gift Note -->
+          <div class="bg-sandstone/75 border border-borderwarm rounded-xl p-3.5 space-y-2">
+            <label for="giftMessageInput" class="flex items-center justify-between text-xs font-bold text-grove cursor-pointer">
+              <span>Optional Estate Gift Card / Cellar Note</span>
+              <span class="font-lab text-[11px] text-slateolive">+ €0.00</span>
+            </label>
+            <input
+              id="giftMessageInput"
+              type="text"
+              placeholder="Write a personal dedication for your cellar parcel (optional)..."
+              class="w-full bg-ivory border border-borderwarm rounded-lg px-3 py-2 text-xs font-medium text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+            />
+          </div>
+
+          <!-- Quantity Stepper + Reserve Current Batch CTA -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <div class="inline-flex items-center bg-ivory border border-borderwarm rounded-xl h-12">
+              <button type="button" id="heroQtyDec" aria-label="Decrease quantity" class="w-10 h-full font-extrabold text-grove hover:text-terracotta">−</button>
+              <span id="heroQtyDisplay" class="font-lab w-8 text-center text-sm font-bold text-ink">1</span>
+              <button type="button" id="heroQtyInc" aria-label="Increase quantity" class="w-10 h-full font-extrabold text-grove hover:text-emeraldmed">+</button>
+            </div>
+
+            <button
+              type="button"
+              id="reserveBatchBtn"
+              class="flex-1 min-w-[210px] h-12 px-6 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-md transition-all active:scale-95 flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-goldharvest" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M6 7h12l-1 13H7L6 7z"></path>
+                <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+              </svg>
+              <span>RESERVE CURRENT BATCH — <span id="reserveCtaTotal" class="font-lab">€42.00</span></span>
+            </button>
+          </div>
+
+          <!-- 3 Highlight Pills -->
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="bg-sandstone border border-borderwarm rounded-xl p-3 text-center">
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slateolive">EXTRACTION</span>
+              <span class="font-lab text-sm sm:text-base font-bold text-grove mt-0.5 block">Pressed &lt; 4 Hours</span>
+            </div>
+            <div class="bg-sandstone border border-borderwarm rounded-xl p-3 text-center">
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slateolive">FREE ACIDITY</span>
+              <span class="font-lab text-sm sm:text-base font-bold text-emeraldmed mt-0.5 block">Acidity 0.12%</span>
+            </div>
+            <div class="bg-sandstone border border-borderwarm rounded-xl p-3 text-center">
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.12em] text-slateolive">POLYPHENOLS</span>
+              <span class="font-lab text-sm sm:text-base font-bold text-terracotta mt-0.5 block">710 mg/kg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCIENTIFIC PRECISION & ORGANOLEPTIC PROFILE (DYNAMIC SVG RADAR CHART) -->
+    <section id="organoleptic-profile" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 reveal-block">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-terracotta block">
+            LABORATORY ANALYTICAL DOSSIER
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+            Scientific Precision &amp; <span class="italic text-goldharvest">Organoleptic</span> Profile
+          </h2>
+        </div>
+
+        <!-- Varietal Selector for Live Radar Spider Updates -->
+        <div class="flex items-center gap-2.5 bg-sandstone border border-borderwarm px-4 py-2.5 rounded-xl">
+          <label for="radarProvisionSelect" class="text-[11px] font-extrabold uppercase tracking-wider text-grove shrink-0">
+            Radar Cultivar:
+          </label>
+          <select id="radarProvisionSelect" class="bg-transparent text-xs font-extrabold text-terracotta focus:outline-none cursor-pointer">
+            <!-- Populated with all 9 provisions via JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch reveal-block">
+        <!-- Left Card: Dynamic SVG Sensory Radar Spider Chart (5 Cols) -->
+        <div class="lg:col-span-5 bg-sandstone border border-borderwarm rounded-2xl p-6 flex flex-col justify-between shadow-xs">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.14em] text-grove">
+              SENSORY RADAR SPIDER
+            </h3>
+            <span id="radarActiveLabel" class="font-lab text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-grove text-goldharvest">
+              Early Harvest Picual
+            </span>
+          </div>
+
+          <!-- Responsive SVG Radar Chart (5 Axes: Fruitiness, Bitterness, Pungency, Tomato Leaf, Almond Finish) -->
+          <div class="w-full max-w-[330px] mx-auto my-2">
+            <svg id="sensoryRadarSvg" viewBox="0 0 340 320" class="w-full h-auto overflow-visible" role="img" aria-label="Sensory radar spider chart">
+              <!-- Concentric Pentagonal Grid Rings (25%, 50%, 75%, 100%) -->
+              <polygon points="170,74 221.3,111.3 201.7,171.7 138.3,171.7 118.7,111.3" fill="#FBF8F1" stroke="#DDD4C2" stroke-width="1" />
+              <polygon points="170,106 195.7,124.7 185.9,154.9 154.1,154.9 144.3,124.7" fill="none" stroke="#DDD4C2" stroke-width="1" />
+              <polygon points="170,42 247,98 217.6,188.4 122.4,188.4 93,98" fill="none" stroke="#DDD4C2" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Axis Spokes from Center (170, 138) -->
+              <line x1="170" y1="138" x2="170" y2="42" stroke="#C8BEA9" stroke-width="1" />
+              <line x1="170" y1="138" x2="261.3" y2="108.3" stroke="#C8BEA9" stroke-width="1" />
+              <line x1="170" y1="138" x2="226.4" y2="215.7" stroke="#C8BEA9" stroke-width="1" />
+              <line x1="170" y1="138" x2="113.6" y2="215.7" stroke="#C8BEA9" stroke-width="1" />
+              <line x1="170" y1="138" x2="78.7" y2="108.3" stroke="#C8BEA9" stroke-width="1" />
+
+              <!-- Dynamic Sensory Polygon -->
+              <polygon
+                id="radarPolygonFill"
+                points="170,51.6 242.5,114.4 203.8,184.7 130.5,192.4 92.4,112.7"
+                fill="rgba(212, 140, 28, 0.34)"
+              />
+              <polygon
+                id="radarPolygonStroke"
+                points="170,51.6 242.5,114.4 203.8,184.7 130.5,192.4 92.4,112.7"
+                fill="none"
+                stroke="#9C3D22"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+              />
+
+              <!-- Axis Labels & Live Scores -->
+              <text x="170" y="24" text-anchor="middle" class="fill-grove text-[10px] font-extrabold uppercase">
+                Fruitiness <tspan id="radScoreFruit" class="font-lab fill-terracotta">9.0</tspan>
+              </text>
+              <text x="272" y="106" text-anchor="start" class="fill-grove text-[10px] font-extrabold uppercase">
+                Bitterness <tspan id="radScoreBit" class="font-lab fill-terracotta">7.9</tspan>
+              </text>
+              <text x="234" y="232" text-anchor="start" class="fill-grove text-[10px] font-extrabold uppercase">
+                Pungency <tspan id="radScorePung" class="font-lab fill-terracotta">8.6</tspan>
+              </text>
+              <text x="106" y="232" text-anchor="end" class="fill-grove text-[10px] font-extrabold uppercase">
+                Tomato Leaf <tspan id="radScoreTom" class="font-lab fill-terracotta">8.8</tspan>
+              </text>
+              <text x="68" y="106" text-anchor="end" class="fill-grove text-[10px] font-extrabold uppercase">
+                Almond Finish <tspan id="radScoreAlm" class="font-lab fill-terracotta">8.5</tspan>
+              </text>
+            </svg>
+          </div>
+
+          <p id="radarSummaryCopy" class="text-xs font-medium text-slateolive bg-ivory border border-borderwarm rounded-xl p-3.5 leading-relaxed">
+            Vibrant aromas of crushed tomato vine, wild artichoke, and green almond with a crisp peppery finish.
+          </p>
+        </div>
+
+        <!-- Right Column: 3 Metric Cards + EU Reg 2568/91 Table + Health Claim Banner (7 Cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-5">
+          <!-- 3 Analytical Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-ivory border border-borderwarm border-t-4 border-t-emeraldmed rounded-xl p-4 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">OLEIC ACID</span>
+              <span id="metricOleicVal" class="font-lab text-2xl font-bold text-grove mt-1 block">78.4%</span>
+              <span class="text-[11px] font-semibold text-emeraldmed">Monounsaturated</span>
+            </div>
+
+            <div class="bg-ivory border border-borderwarm border-t-4 border-t-goldharvest rounded-xl p-4 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">TOCOPHEROLS</span>
+              <span id="metricTocoVal" class="font-lab text-2xl font-bold text-golddeep mt-1 block">245 mg/kg</span>
+              <span class="text-[11px] font-semibold text-slateolive">Natural Vitamin E</span>
+            </div>
+
+            <div class="bg-ivory border border-borderwarm border-t-4 border-t-terracotta rounded-xl p-4 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">POLYPHENOLS</span>
+              <span id="metricPolyVal" class="font-lab text-2xl font-bold text-terracotta mt-1 block">710 mg/kg</span>
+              <span class="text-[11px] font-semibold text-slateolive">Oleocanthal Rich</span>
+            </div>
+          </div>
+
+          <!-- EU Regulation 2568/91 Certified Parameters Table -->
+          <div class="bg-ivory border border-borderwarm rounded-2xl p-5 shadow-2xs overflow-x-auto">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-xs font-extrabold uppercase tracking-[0.14em] text-grove">
+                EU REGULATION 2568/91 CERTIFIED PARAMETERS
+              </h3>
+              <span class="font-lab text-[10px] font-bold text-emeraldmed uppercase">ISO 17025 VERIFIED</span>
+            </div>
+            <table class="w-full text-left border-collapse min-w-[440px] text-xs">
+              <thead>
+                <tr class="border-b border-borderwarm text-[10px] font-extrabold uppercase tracking-wider text-slateolive">
+                  <th class="py-2 pr-3">Analytical Parameter</th>
+                  <th class="py-2 px-3">Batch Result</th>
+                  <th class="py-2 pl-3 text-right">EU EVOO Threshold</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderwarm/60 font-semibold">
+                <tr>
+                  <td class="py-2.5 pr-3 text-grove">Free Fatty Acidity (% Oleic)</td>
+                  <td id="tableAcidityCell" class="py-2.5 px-3 font-lab font-bold text-emeraldmed">0.12%</td>
+                  <td class="py-2.5 pl-3 font-lab text-slateolive text-right">≤ 0.80%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 text-grove">Peroxide Value</td>
+                  <td id="tablePeroxideCell" class="py-2.5 px-3 font-lab font-bold text-grove">2.8 meq O₂/kg</td>
+                  <td class="py-2.5 pl-3 font-lab text-slateolive text-right">≤ 20.0 meq O₂/kg</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 text-grove">UV Spectrophotometry (K270)</td>
+                  <td id="tableK270Cell" class="py-2.5 px-3 font-lab font-bold text-grove">0.10</td>
+                  <td class="py-2.5 pl-3 font-lab text-slateolive text-right">≤ 0.22</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 text-grove">Total Biophenols (HPLC)</td>
+                  <td id="tablePolyCell" class="py-2.5 px-3 font-lab font-bold text-terracotta">710 mg/kg</td>
+                  <td class="py-2.5 pl-3 font-lab text-slateolive text-right">≥ 250 mg/kg (Health Claim)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- High-Polyphenol EU Health Claim Callout Banner -->
+          <div class="bg-grove text-parchment border border-goldharvest/45 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+            <span class="w-8 h-8 rounded-lg bg-goldharvest/20 text-goldharvest flex items-center justify-center font-lab font-bold text-sm shrink-0 mt-0.5">
+              EU
+            </span>
+            <p class="text-xs font-medium leading-relaxed text-parchment/90">
+              <strong class="font-extrabold text-goldharvest uppercase tracking-wider">EU High-Polyphenol Health Claim (Reg. 432/2012):</strong>
+              Olive oil polyphenols contribute to the protection of blood lipids from oxidative stress when consuming at least 20g (approx. 1.5 tablespoons) of high-polyphenol EVOO daily.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE MULTI-PRODUCT PROVISIONS CAROUSEL & FULL GRID SWITCHER (9 ITEMS) -->
+    <section id="provisions-carousel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 reveal-block">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-terracotta block">
+            ESTATE CELLAR &amp; PANTRY COLLECTION • 9 RELEASES
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+            Explore More <span class="italic text-terracotta">Andalusian</span> Provisions
+          </h2>
+        </div>
+
+        <!-- Filters, Sort, View Toggle & Slide Arrows -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div id="provisionFilterPills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter estate provisions">
+            <button type="button" data-filter="all" class="prov-filter-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-grove text-goldharvest shadow-2xs transition-all">
+              All (9)
+            </button>
+            <button type="button" data-filter="picual" class="prov-filter-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sandstone hover:bg-grove text-grove hover:text-ivory transition-all">
+              Picual
+            </button>
+            <button type="button" data-filter="hojiblanca" class="prov-filter-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sandstone hover:bg-grove text-grove hover:text-ivory transition-all">
+              Hojiblanca
+            </button>
+            <button type="button" data-filter="arbequina" class="prov-filter-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sandstone hover:bg-grove text-grove hover:text-ivory transition-all">
+              Arbequina
+            </button>
+            <button type="button" data-filter="pantry" class="prov-filter-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sandstone hover:bg-grove text-grove hover:text-ivory transition-all">
+              Pantry &amp; Sets
+            </button>
+          </div>
+
+          <select id="provisionSortSelect" aria-label="Sort provisions" class="bg-sandstone border border-borderwarm rounded-full px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-grove focus:outline-none cursor-pointer">
+            <option value="featured">Sort: Featured</option>
+            <option value="polyphenols-desc">Highest Polyphenols</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+
+          <div class="inline-flex rounded-full bg-sandstone p-1 border border-borderwarm">
+            <button type="button" id="switchCarouselBtn" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-grove text-ivory transition-colors">
+              Carousel
+            </button>
+            <button type="button" id="switchGridBtn" class="px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-grove hover:text-terracotta transition-colors">
+              Full Grid
+            </button>
+          </div>
+
+          <div id="provSlideControls" class="flex items-center gap-1.5">
+            <button type="button" id="provPrevBtn" aria-label="Previous provisions" class="w-9 h-9 rounded-full bg-ivory hover:bg-grove text-grove hover:text-ivory border border-borderwarm flex items-center justify-center font-bold transition-colors disabled:opacity-40">
+              ←
+            </button>
+            <button type="button" id="provNextBtn" aria-label="Next provisions" class="w-9 h-9 rounded-full bg-grove hover:bg-terracotta text-ivory flex items-center justify-center font-bold transition-colors disabled:opacity-40">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel / Grid Viewport -->
+      <div id="provisionsViewport" class="relative overflow-hidden py-1">
+        <div id="provisionsTrack" class="carousel-track -mx-3">
+          <!-- 9 Provision Cards Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Carousel Pagination Dots & Status -->
+      <div id="provisionsFooter" class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div id="provisionsDots" class="flex items-center gap-2"></div>
+        <span id="provisionsRangeLabel" class="font-lab text-xs font-bold text-slateolive">
+          Showing 1–3 of 9 Provisions
+        </span>
+      </div>
+    </section>
+
+    <!-- 5. CULINARY CHEMISTRY & CHEF PAIRINGS (3-CARD ROW) -->
+    <section id="chef-pairings" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-block">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+          THE SENSORY TABLE
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+          Culinary Chemistry &amp; <span class="italic text-goldharvest">Chef</span> Pairings
+        </h2>
+        <p class="text-xs sm:text-sm font-semibold text-slateolive mt-2">
+          The assertive herbaceous spice of Early Harvest Picual commands bold textures, natural dairy sweetness, and dark cacao reductions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Pairing 1 -->
+        <article class="pairing-card bg-ivory border border-borderwarm rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between reveal-block">
+          <div>
+            <div class="photo-box aspect-[16/10] border-b border-borderwarm">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85"
+                alt="Burrata di Puglia with heirloom tomatoes and fresh olive oil"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0E2014/D48C1C?text=Burrata+%26+Heirloom+Jewels';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded bg-grove/95 text-goldharvest text-[10px] font-extrabold uppercase tracking-wider">
+                CRUDO &amp; APERITIVO
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold text-grove">Burrata di Puglia &amp; Heirloom Jewels</h3>
+              <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+                The creamy milk fats of burrata balance Early Harvest Picual’s oleocanthal warmth. Finish with flaky sea salt and cracked black pepper.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-sandstone border-t border-borderwarm flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-grove">
+            <span>SERVE AT 18°C • RAW FINISH</span>
+            <span class="text-terracotta">PAIRING: PICUAL #04</span>
+          </div>
+        </article>
+
+        <!-- Pairing 2 -->
+        <article class="pairing-card bg-ivory border border-borderwarm rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between reveal-block" style="transition-delay: 100ms;">
+          <div>
+            <div class="photo-box aspect-[16/10] border-b border-borderwarm">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+                alt="Charred Wagyu ribeye steak with herbs and olive oil"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0E2014/D48C1C?text=Charred+Wagyu+%26+Ribeye';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded bg-grove/95 text-goldharvest text-[10px] font-extrabold uppercase tracking-wider">
+                FIRE &amp; OPEN HEARTH
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold text-grove">Charred Wagyu &amp; Ribeye Rested</h3>
+              <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+                Picual’s high polyphenol density cuts cleanly through rich marbling. Spoon warm oil over rested cuts just before carving.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-sandstone border-t border-borderwarm flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-grove">
+            <span>RESTING GLAZE • 2 TBSP</span>
+            <span class="text-terracotta">PAIRING: CENTENARIO</span>
+          </div>
+        </article>
+
+        <!-- Pairing 3 -->
+        <article class="pairing-card bg-ivory border border-borderwarm rounded-2xl overflow-hidden shadow-2xs flex flex-col justify-between reveal-block" style="transition-delay: 200ms;">
+          <div>
+            <div class="photo-box aspect-[16/10] border-b border-borderwarm">
+              <img
+                src="https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=900&q=85"
+                alt="Dark chocolate mousse with smoked fleur de sel and olive oil"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/0E2014/D48C1C?text=70%25+Mousse+%26+Fleur+de+Sel';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded bg-grove/95 text-goldharvest text-[10px] font-extrabold uppercase tracking-wider">
+                PATISSERIE &amp; CACAO
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-bold text-grove">70% Mousse &amp; Smoked Fleur de Sel</h3>
+              <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+                An unexpected culinary elevation. Green tomato and artichoke notes amplify roasted dark chocolate and espresso finishes.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-sandstone border-t border-borderwarm flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-grove">
+            <span>DESSERT FINISHING • 1 TSP</span>
+            <span class="text-terracotta">PAIRING: HOJIBLANCA</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. THE 4-HOUR ESTATE PROTOCOL (4-STEP NUMBERED ROW) -->
+    <section id="four-hour-protocol" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-block">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+          ESTATE MILL DISCIPLINE
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+          The 4-Hour Estate Protocol
+        </h2>
+        <p class="text-xs sm:text-sm font-semibold text-slateolive mt-2">
+          From ancient tree to sealed nitrogen-inert glass container in less than 240 minutes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-sandstone border border-borderwarm rounded-2xl p-6 flex flex-col justify-between reveal-block">
+          <div>
+            <span class="font-lab text-3xl font-bold text-terracotta block">01</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-2">Hand Harvest at Dawn</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Fruit is hand-picked between 05:30 and 09:30 to preserve cool pulp temperatures below 16°C and prevent bruising.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-grove mt-5 pt-3 border-t border-borderwarm block">
+            00:00 – 01:00 • DAWN PICK
+          </span>
+        </div>
+
+        <div class="bg-sandstone border border-borderwarm rounded-2xl p-6 flex flex-col justify-between reveal-block" style="transition-delay: 80ms;">
+          <div>
+            <span class="font-lab text-3xl font-bold text-terracotta block">02</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-2">Dual-Phase Centrifuging</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Washed, leaf-cleaned olives enter two-phase ecological decanters without added water, retaining water-soluble polyphenols.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-grove mt-5 pt-3 border-t border-borderwarm block">
+            01:00 – 02:15 • ZERO ADDED WATER
+          </span>
+        </div>
+
+        <div class="bg-sandstone border border-borderwarm rounded-2xl p-6 flex flex-col justify-between reveal-block" style="transition-delay: 160ms;">
+          <div>
+            <span class="font-lab text-3xl font-bold text-terracotta block">03</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-2">Nitrogen Cold Press</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Malaxation and cold extraction run under food-grade nitrogen blankets at 20.5°C to eliminate oxidative degradation.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-grove mt-5 pt-3 border-t border-borderwarm block">
+            02:15 – 03:15 • 20.5°C INERT MILL
+          </span>
+        </div>
+
+        <div class="bg-sandstone border border-borderwarm rounded-2xl p-6 flex flex-col justify-between reveal-block" style="transition-delay: 240ms;">
+          <div>
+            <span class="font-lab text-3xl font-bold text-terracotta block">04</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-2">UV Bottling at Cortijo</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Decanted into heavy UV-blocking glass and sealed with nitrogen headspace and batch numbering on our estate line.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-grove mt-5 pt-3 border-t border-borderwarm block">
+            03:15 – 03:55 • VAULT SEALED
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SOMMELIER CONSENSUS & VERIFIED CHEF REVIEWS -->
+    <section id="sommelier-consensus" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal-block">
+        <!-- Left Rating Breakdown Box (4 Cols) -->
+        <div class="lg:col-span-4 bg-sandstone border border-borderwarm rounded-2xl p-6 shadow-xs">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">
+            PRIVATE TASTING PANEL
+          </span>
+          <h2 class="font-display text-3xl font-black text-grove mt-1">
+            Sommelier Consensus
+          </h2>
+
+          <div class="flex items-baseline gap-2.5 mt-4">
+            <span class="font-lab text-4xl font-bold text-grove">5.0</span>
+            <span class="text-xs font-bold text-slateolive">out of 5.0</span>
+            <span class="text-goldharvest text-base ml-auto">★★★★★</span>
+          </div>
+
+          <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+            94 verified allocations reviewed by Michelin-starred chefs, culinary sommeliers, and estate collectors.
+          </p>
+
+          <div class="space-y-2.5 mt-5 text-xs font-bold">
+            <div class="flex items-center gap-3">
+              <span class="font-lab w-12 text-grove">5 stars</span>
+              <div class="flex-1 h-2.5 bg-ivory rounded-full overflow-hidden border border-borderwarm">
+                <div class="h-full bg-grove rounded-full" style="width: 96%;"></div>
+              </div>
+              <span class="font-lab w-7 text-right text-grove">90</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-lab w-12 text-slateolive">4 stars</span>
+              <div class="flex-1 h-2.5 bg-ivory rounded-full overflow-hidden border border-borderwarm">
+                <div class="h-full bg-goldharvest rounded-full" style="width: 6%;"></div>
+              </div>
+              <span class="font-lab w-7 text-right text-slateolive">4</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-lab w-12 text-slateolive">3 stars</span>
+              <div class="flex-1 h-2.5 bg-ivory rounded-full overflow-hidden border border-borderwarm">
+                <div class="h-full bg-borderwarm rounded-full" style="width: 0%;"></div>
+              </div>
+              <span class="font-lab w-7 text-right text-slateolive">0</span>
+            </div>
+          </div>
+
+          <button type="button" id="openReviewModalBtn" class="mt-6 w-full py-3 rounded-xl bg-ivory hover:bg-grove text-grove hover:text-ivory border border-borderwarm text-xs font-extrabold uppercase tracking-wider transition-colors">
+            SUBMIT TASTING NOTE
+          </button>
+        </div>
+
+        <!-- Right Verified Sommelier & Chef Cards (8 Cols) -->
+        <div id="reviewsListContainer" class="lg:col-span-8 space-y-5">
+          <article class="bg-ivory border border-borderwarm rounded-2xl p-6 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderwarm/70">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-grove text-goldharvest font-lab font-bold text-xs flex items-center justify-center">
+                  AL
+                </span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-extrabold text-grove">Chef Antonio Latorre</h3>
+                    <span class="px-2 py-0.5 rounded bg-emeraldmed/15 text-emeraldmed text-[10px] font-extrabold uppercase">VERIFIED ALLOCATION</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-slateolive">Executive Chef, Restaurante Baena • Córdoba, Spain</p>
+                </div>
+              </div>
+              <span class="font-lab text-[11px] font-bold text-slateolive">28 OCT 2026</span>
+            </div>
+
+            <div class="flex items-center gap-2 mt-3 text-xs font-bold text-goldharvest">
+              <span>★★★★★</span>
+              <span class="text-grove">• First-Press Picual Authority</span>
+            </div>
+
+            <p class="text-xs sm:text-sm font-medium text-ink mt-2.5 leading-relaxed">
+              “The 2026 pressing of this Picual is one of the most intense agrarian expressions of the Subbética mountains. The green almond and tomato vine aromas leap out the instant the bottle uncorks—finishing roasted walnuts and warm sourdough with vibrant pure gold.”
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">High Polyphenol Punch</span>
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">Peppery Finish (8.6)</span>
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">Verified Cold-Chain Delivery</span>
+            </div>
+          </article>
+
+          <article class="bg-ivory border border-borderwarm rounded-2xl p-6 shadow-2xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-borderwarm/70">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-terracotta text-ivory font-lab font-bold text-xs flex items-center justify-center">
+                  SV
+                </span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm font-extrabold text-grove">Sophia Van Der Meer</h3>
+                    <span class="px-2 py-0.5 rounded bg-goldharvest/20 text-golddeep text-[10px] font-extrabold uppercase">HARVEST CLUB MEMBER</span>
+                  </div>
+                  <p class="text-[11px] font-semibold text-slateolive">Culinary Sommelier • Amsterdam, Netherlands</p>
+                </div>
+              </div>
+              <span class="font-lab text-[11px] font-bold text-slateolive">04 NOV 2026</span>
+            </div>
+
+            <div class="flex items-center gap-2 mt-3 text-xs font-bold text-goldharvest">
+              <span>★★★★★</span>
+              <span class="text-grove">• Crystalline Acidity &amp; Structure</span>
+            </div>
+
+            <p class="text-xs sm:text-sm font-medium text-ink mt-2.5 leading-relaxed">
+              “Acidity at 0.12% is remarkable, but what surprises most is the silky mouthfeel before the clean, pleasant bitterness hits the palate. Zero defects—pure high-altitude fruit.”
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">0.12% Certified Acidity</span>
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">High Viscosity</span>
+              <span class="px-2.5 py-1 rounded bg-sandstone text-grove text-[10px] font-bold uppercase">Subbética Terroir</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ORIGIN CERTIFICATIONS STRIP -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-borderwarm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            DOP
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">DOP Priego de Córdoba</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              Protected Designation of Origin guaranteeing high-altitude mountain harvests and strict sensory thresholds.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-emeraldmed/15 text-emeraldmed font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            BIO
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">Certified Organic Bio</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              100% chemical-free cold extraction &amp; regenerative polyculture soil stewardship across Sierra Subbética.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-goldharvest/20 text-golddeep font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            EST
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">Estate Bottled</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              Grown, harvested, cold-milled under nitrogen, and bottled directly at Cortijo de las Olivas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="site-page-interlinks"></section>
+  </main>
+
+  <!-- 9. 4-COLUMN EDITORIAL FOOTER -->
+  <footer class="bg-parchment text-ink pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-borderwarm">
+        <!-- Col 1: Brand & Provenance (4 Cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-display text-3xl font-black text-grove">Oil &amp; Olive</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-terracotta">• ESTATE HARVEST</span>
+          </div>
+          <p class="text-xs font-medium text-slateolive leading-relaxed">
+            An artisanal Mediterranean estate and culinary house devoted to cold-extracted, high-polyphenol monovarietals sourced from century-old Andalusian groves.
+          </p>
+          <div class="pt-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">ESTATE PROVENANCE</span>
+            <p class="font-display text-lg font-bold text-grove mt-0.5">Cortijo de las Olivas, Sierra Subbética, Spain</p>
+            <p class="text-[11px] font-semibold text-slateolive">Elevation 850m • Harvest Method: Early Hand-Selection</p>
+          </div>
+        </div>
+
+        <!-- Col 2: Newsletter Form (4 Cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-terracotta block">THE GROVE DISPATCH</span>
+          <h3 class="font-display text-2xl font-bold text-grove">
+            Reserve Allocations &amp; Tasting Notes
+          </h3>
+          <p class="text-xs font-medium text-slateolive leading-relaxed">
+            Receive exclusive quarterly cellar releases, early-harvest notices, and seasonal chef pairing monographs.
+          </p>
+          <form id="footerNewsletterForm" class="pt-1">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <label for="footerEmailInput" class="sr-only">Email address</label>
+              <input
+                id="footerEmailInput"
+                type="email"
+                required
+                placeholder="Enter your correspondence email"
+                class="flex-1 bg-ivory border border-borderwarm rounded-lg px-3.5 py-2.5 text-xs font-semibold text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+              />
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-grove hover:bg-terracotta text-ivory text-[11px] font-extrabold uppercase tracking-wider transition-colors shrink-0">
+                JOIN LEDGER →
+              </button>
+            </div>
+            <p id="footerNewsletterMsg" class="hidden text-xs font-bold text-emeraldmed mt-2">
+              ✓ Subscribed — Added to The Grove Dispatch allocation ledger.
+            </p>
+          </form>
+        </div>
+
+        <!-- Col 3: Estate Cellar Links (2 Cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-grove mb-3.5">ESTATE CELLAR</h4>
+          <ul class="space-y-2.5 text-xs font-semibold text-slateolive">
+            <li><a href="#product-allocation" class="hover:text-grove">Picual Reserve</a></li>
+            <li><a href="#provisions-carousel" class="hover:text-grove">Hojiblanca Delicata</a></li>
+            <li><a href="#provisions-carousel" class="hover:text-grove">Centenario Coupage</a></li>
+            <li><a href="#provisions-carousel" class="hover:text-grove">Annual Allocation</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Concierge Links (2 Cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-grove mb-3.5">CONCIERGE</h4>
+          <ul class="space-y-2.5 text-xs font-semibold text-slateolive">
+            <li><a href="#organoleptic-profile" class="hover:text-grove">Terroir &amp; Science</a></li>
+            <li><a href="#sommelier-consensus" class="hover:text-grove">Sommelier Journal</a></li>
+            <li><a href="#four-hour-protocol" class="hover:text-grove">Cold-Chain Transit</a></li>
+            <li><a href="#chef-pairings" class="hover:text-grove">Private Estate Visits</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-semibold text-slateolive">
+        <p>© 2026 Oil &amp; Olive Artisanal Estate S.L. All rights reserved.</p>
+        <div class="flex items-center gap-6 uppercase">
+          <a href="#top" class="hover:text-grove">Privacy &amp; Terms</a>
+          <a href="#four-hour-protocol" class="hover:text-grove">Soil Sustainability</a>
+          <a href="#organoleptic-profile" class="hover:text-grove">Analysis Certificates</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SUBMIT TASTING NOTE -->
+  <div id="reviewModalBackdrop" class="backdrop-layer fixed inset-0 z-50 bg-grovedeep/70 backdrop-blur-xs flex items-center justify-center p-4" aria-hidden="true">
+    <div role="dialog" aria-modal="true" aria-labelledby="reviewModalHeading" class="dialog-panel bg-parchment border border-goldharvest/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderwarm">
+        <h3 id="reviewModalHeading" class="font-display text-2xl font-bold text-grove">Submit Tasting Note</h3>
+        <button type="button" id="closeReviewModalBtn" aria-label="Close modal" class="w-8 h-8 rounded-full bg-sandstone hover:bg-grove text-grove hover:text-ivory font-bold">✕</button>
+      </div>
+      <form id="submitReviewForm" class="mt-4 space-y-3 text-xs">
+        <div>
+          <label for="revAuthorInput" class="block font-extrabold uppercase tracking-wider text-grove mb-1">Your Name &amp; Title</label>
+          <input id="revAuthorInput" type="text" required placeholder="Chef Clara Navarro • Seville" class="w-full bg-ivory border border-borderwarm rounded-lg px-3 py-2 font-semibold" />
+        </div>
+        <div>
+          <label for="revHeadlineInput" class="block font-extrabold uppercase tracking-wider text-grove mb-1">Tasting Headline</label>
+          <input id="revHeadlineInput" type="text" required placeholder="Electric green tomato & pepper finish" class="w-full bg-ivory border border-borderwarm rounded-lg px-3 py-2 font-semibold" />
+        </div>
+        <div>
+          <label for="revBodyInput" class="block font-extrabold uppercase tracking-wider text-grove mb-1">Sensory Impressions</label>
+          <textarea id="revBodyInput" rows="3" required placeholder="Describe aroma, palate texture, and dish pairing..." class="w-full bg-ivory border border-borderwarm rounded-lg px-3 py-2 font-medium"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-wider transition-colors">
+          PUBLISH TASTING NOTE
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CELLAR BAG DRAWER -->
+  <div id="bagDrawerBackdrop" class="backdrop-layer fixed inset-0 z-50 bg-grovedeep/65 backdrop-blur-xs" aria-hidden="true"></div>
+  <aside id="bagDrawerPanel" aria-label="Cellar shopping bag" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-parchment border-l border-goldharvest/50 shadow-2xl flex flex-col">
+    <div class="px-6 py-5 bg-grove text-ivory flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-goldharvest">COLD-CHAIN CELLAR PARCEL</span>
+        <h2 class="font-display text-2xl font-bold text-ivory">Your Cellar Bag</h2>
+      </div>
+      <button type="button" id="closeBagDrawerBtn" aria-label="Close bag" class="w-9 h-9 rounded-full bg-grovedeep text-goldharvest hover:bg-terracotta hover:text-ivory font-bold">✕</button>
+    </div>
+
+    <div class="px-6 py-3.5 bg-sandstone border-b border-borderwarm text-xs">
+      <p id="bagShippingProgressMsg" class="font-bold text-grove"></p>
+      <div class="w-full h-2 bg-ivory rounded-full overflow-hidden mt-2 border border-borderwarm">
+        <div id="bagShippingProgressFill" class="h-full bg-gradient-to-r from-emeraldmed to-goldharvest transition-all duration-500 rounded-full" style="width: 35%;"></div>
+      </div>
+    </div>
+
+    <div id="bagDrawerItems" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-borderwarm"></div>
+
+    <div class="p-6 bg-ivory border-t border-borderwarm space-y-4">
+      <div class="space-y-2 text-xs font-bold">
+        <div class="flex justify-between text-slateolive">
+          <span>Thermal Cold-Chain Transit</span>
+          <span id="bagTransitFee" class="font-lab text-grove">€12.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-grove pt-2 border-t border-borderwarm">
+          <span>Estimated Allocation Total</span>
+          <span id="bagGrandTotal" class="font-lab text-lg text-terracotta">€54.00</span>
+        </div>
+      </div>
+
+      <button type="button" id="bagCheckoutConfirmBtn" class="w-full py-3.5 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-sm transition-all">
+        COMPLETE CELLAR ALLOCATION
+      </button>
+      <p id="bagCheckoutConfirmedMsg" class="hidden text-xs font-bold text-emeraldmed text-center">
+        ✓ Allocation reserved in cold-chain preview. No payment was processed.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. POPULATED 9 ESTATE PROVISIONS WITH SENSORY RADAR & LAB METRICS
+      // =====================================================================
+      const ESTATE_PROVISIONS = [
+        {
+          id: 'early-harvest-picual-04',
+          title: 'Early Harvest Monovarietal Picual',
+          category: 'picual',
+          format: '500ml UV Glass • Batch #04',
+          badge: 'BATCH #04 • 710 MG/KG',
+          price: 42.00,
+          acidity: '0.12%',
+          peroxide: '2.8 meq O₂/kg',
+          k270: '0.10',
+          oleic: '78.4%',
+          tocopherols: '245 mg/kg',
+          polyphenols: 710,
+          radar: [9.0, 7.9, 8.6, 8.8, 8.5], // [Fruitiness, Bitterness, Pungency, Tomato Leaf, Almond Finish]
+          radarSummary: 'Vibrant aromas of crushed tomato vine, wild artichoke, and green almond with a crisp peppery finish.',
+          tags: ['Tomato Leaf', 'Artichoke', 'Peppery Finish'],
+          description: 'Flagship October cold pressing from 300-year Sierra Subbética trees with high oleocanthal warmth.',
+          image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/D48C1C?text=Early+Harvest+Picual'
+        },
+        {
+          id: 'hojiblanca-reserva-familiar',
+          title: 'Hojiblanca Reserva Familiar',
+          category: 'hojiblanca',
+          format: '500ml UV Glass • 680m Terrace',
+          badge: 'DOP PRIEGO • 540 MG/KG',
+          price: 38.00,
+          acidity: '0.13%',
+          peroxide: '3.1 meq O₂/kg',
+          k270: '0.11',
+          oleic: '77.2%',
+          tocopherols: '220 mg/kg',
+          polyphenols: 540,
+          radar: [8.4, 5.6, 6.2, 7.4, 8.9],
+          radarSummary: 'Harmonious green apple, wild mountain herbs, and sweet almond finish with gentle lingering warmth.',
+          tags: ['Green Apple', 'Sweet Almond', 'Silky Finish'],
+          description: 'Balanced high-altitude Hojiblanca ideal for carpaccio, Mediterranean salads, and roasted poultry.',
+          image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/1D5C38/FBF8F1?text=Hojiblanca+Reserva'
+        },
+        {
+          id: 'organic-arbequina-delicata',
+          title: 'Organic Arbequina Delicata',
+          category: 'arbequina',
+          format: '500ml UV Glass • Demeter Bio',
+          badge: 'BIO ORGANIC • 320 MG/KG',
+          price: 34.00,
+          acidity: '0.14%',
+          peroxide: '3.3 meq O₂/kg',
+          k270: '0.12',
+          oleic: '74.9%',
+          tocopherols: '195 mg/kg',
+          polyphenols: 320,
+          radar: [7.8, 3.2, 3.5, 5.1, 9.2],
+          radarSummary: 'Delicate orchard pear, sweet banana, and almond blossom with smooth, non-astringent finish.',
+          tags: ['Ripe Pear', 'Almond Blossom', 'Gentle'],
+          description: 'Velvety, floral Arbequina crafted for patisserie, citrus cakes, delicate fish crudo, and aioli.',
+          image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/D48C1C/0E2014?text=Organic+Arbequina'
+        },
+        {
+          id: 'pedro-ximenez-solera-vinegar',
+          title: '25-Year Pedro Ximénez Solera Vinegar',
+          category: 'pantry',
+          format: '250ml Glass • Montilla-Moriles',
+          badge: '25-YR OAK SOLERA',
+          price: 32.00,
+          acidity: '6.0% Acetic',
+          peroxide: '2.1 meq O₂/kg',
+          k270: '0.09',
+          oleic: '72.0%',
+          tocopherols: '180 mg/kg',
+          polyphenols: 410,
+          radar: [8.7, 5.2, 4.8, 4.5, 8.6],
+          radarSummary: 'Rich dried fig, raisin, and toasted oak sweetness balanced by bright Andalusian acidity.',
+          tags: ['Dried Fig', 'Oak Solera', 'Glaze'],
+          description: 'Aged 25 years in American oak solera casks for dressings, glazes, and roasted root reductions.',
+          image: 'https://images.unsplash.com/photo-1556767576-5ec41e3239ea?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/9C3D22/FBF8F1?text=Solera+Vinegar'
+        },
+        {
+          id: 'sierra-orange-blossom-honey',
+          title: 'Sierra Subbética Orange Blossom Honey',
+          category: 'pantry',
+          format: '350g Jar • Raw Estate Apiary',
+          badge: 'RAW AZAHAR HONEY',
+          price: 24.00,
+          acidity: '0.14%',
+          peroxide: '2.4 meq O₂/kg',
+          k270: '0.10',
+          oleic: '75.5%',
+          tocopherols: '205 mg/kg',
+          polyphenols: 280,
+          radar: [9.1, 2.8, 2.5, 6.0, 8.4],
+          radarSummary: 'Fragrant citrus blossom nectar with warm beeswax and a clean, floral finish.',
+          tags: ['Orange Blossom', 'Raw Apiary', 'Floral'],
+          description: 'Unheated raw honey harvested from hives nestled among flowering citrus and olive groves.',
+          image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/D48C1C/FFFFFF?text=Orange+Blossom+Honey'
+        },
+        {
+          id: 'smoked-oak-pimenton-picual',
+          title: 'Smoked Oak & Pimentón Picual',
+          category: 'picual',
+          format: '250ml UV Glass • Cold-Infused',
+          badge: 'LA VERA SMOKED • 510 MG/KG',
+          price: 35.00,
+          acidity: '0.14%',
+          peroxide: '2.9 meq O₂/kg',
+          k270: '0.11',
+          oleic: '77.8%',
+          tocopherols: '230 mg/kg',
+          polyphenols: 510,
+          radar: [8.2, 7.4, 8.3, 8.0, 7.8],
+          radarSummary: 'Warm holm-oak smoke and sweet La Vera paprika layered over robust Picual fruit.',
+          tags: ['Smoked Pimentón', 'Hearth Smoke', 'Savory'],
+          description: 'Cold-infused with smoked pimentón for octopus, grilled meats, and roasted vegetables.',
+          image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/9C3D22/FBF8F1?text=Smoked+Oak+Picual'
+        },
+        {
+          id: 'estate-terroir-duo-box',
+          title: 'Estate Terroir Duo Box',
+          category: 'pantry',
+          format: '2 × 500ml • Linen Keepsake Box',
+          badge: 'COLLECTOR DUO • 625 MG/KG',
+          price: 76.00,
+          acidity: '0.12%',
+          peroxide: '2.7 meq O₂/kg',
+          k270: '0.10',
+          oleic: '78.0%',
+          tocopherols: '238 mg/kg',
+          polyphenols: 625,
+          radar: [8.7, 6.8, 7.5, 8.2, 8.7],
+          radarSummary: 'Side-by-side tasting contrast between peppery Picual and aromatic Hojiblanca.',
+          tags: ['Picual + Hojiblanca', 'Gift Box', 'Tasting Duo'],
+          description: 'Two signature 500ml bottles presented in a linen-wrapped box with tasting notes.',
+          image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/D48C1C?text=Estate+Terroir+Duo'
+        },
+        {
+          id: 'centenario-300yr-coupage',
+          title: 'Centenario 300-Year Coupage',
+          category: 'hojiblanca',
+          format: '500ml Flacon • Ancient Groves',
+          badge: '300-YR TREES • 760 MG/KG',
+          price: 54.00,
+          acidity: '0.11%',
+          peroxide: '2.5 meq O₂/kg',
+          k270: '0.09',
+          oleic: '79.6%',
+          tocopherols: '260 mg/kg',
+          polyphenols: 760,
+          radar: [9.3, 8.2, 8.9, 9.0, 8.8],
+          radarSummary: 'Deep green olive, wild herb, and mineral intensity from three-century-old trees.',
+          tags: ['300-Year Trees', '760 mg/kg', 'Ultra-Low Acid'],
+          description: 'Rare micro-lot from century-old dry-farmed trees delivering exceptional antioxidant depth.',
+          image: 'https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/D48C1C?text=Centenario+Coupage'
+        },
+        {
+          id: 'sommelier-tasting-flight',
+          title: 'Sommelier Tasting Flight',
+          category: 'pantry',
+          format: '3 × 500ml • Complete Cultivar Set',
+          badge: '3-CULTIVAR FLIGHT • 590 MG/KG',
+          price: 108.00,
+          acidity: '0.13%',
+          peroxide: '2.9 meq O₂/kg',
+          k270: '0.10',
+          oleic: '77.5%',
+          tocopherols: '228 mg/kg',
+          polyphenols: 590,
+          radar: [8.5, 6.2, 6.9, 7.6, 8.9],
+          radarSummary: 'Complete sensory journey from delicate Arbequina to bold, peppery Picual.',
+          tags: ['3 Cultivars', 'Sommelier Set', 'Full Range'],
+          description: 'Full 500ml bottles of Picual, Hojiblanca, and Arbequina for guided culinary pairing.',
+          image: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/D48C1C?text=Sommelier+Flight'
+        }
+      ];
+
+      // =====================================================================
+      // 2. APPLICATION STATE & HELPERS
+      // =====================================================================
+      const state = {
+        vessel: {
+          id: 'uv-500ml',
+          title: 'Early Harvest Monovarietal Picual (500ml UV Glass)',
+          spec: '500ml UV Glass • Batch #04',
+          basePrice: 42.00,
+          image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80'
+        },
+        cadence: 'one-time', // 'one-time' | 'club' (15% savings)
+        heroQty: 1,
+        filter: 'all',
+        sort: 'featured',
+        search: '',
+        viewMode: 'carousel', // 'carousel' | 'grid'
+        carouselIdx: 0,
+        perView: 3,
+        bag: [
+          {
+            id: 'uv-500ml',
+            title: 'Early Harvest Monovarietal Picual (500ml UV Glass)',
+            spec: '500ml UV Glass • Batch #04',
+            price: 42.00,
+            image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80',
+            qty: 1
+          }
+        ]
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function eur(n) {
+        return '€' + Number(n).toFixed(2);
+      }
+
+      const toastNotice = document.getElementById('toastNotice');
+      const toastNoticeText = document.getElementById('toastNoticeText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastNoticeText.textContent = msg;
+        toastNotice.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toastNotice.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastNotice.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toastNotice.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      // =====================================================================
+      // 3. GALLERY THUMBNAILS, 3D TILT (+/- 5 DEG) & OIL DROPLET CANVAS
+      // =====================================================================
+      const mainGalleryImage = document.getElementById('mainGalleryImage');
+      const mainGalleryCaption = document.getElementById('mainGalleryCaption');
+      const galleryThumbs = document.querySelectorAll('.gallery-thumb');
+
+      galleryThumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          mainGalleryImage.src = thumb.dataset.img;
+          if (thumb.dataset.caption) mainGalleryCaption.textContent = thumb.dataset.caption;
+          galleryThumbs.forEach(t => {
+            const active = t === thumb;
+            t.classList.toggle('border-grove', active);
+            t.classList.toggle('border-borderwarm', !active);
+          });
+        });
+      });
+
+      const product3dStage = document.getElementById('product3dStage');
+      if (product3dStage && !reducedMotion) {
+        product3dStage.addEventListener('mousemove', (e) => {
+          const rect = product3dStage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          // Capped strictly at +/- 5deg
+          const ry = (nx * 10).toFixed(2);
+          const rx = (-ny * 10).toFixed(2);
+          product3dStage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        product3dStage.addEventListener('mouseleave', () => {
+          product3dStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Golden Olive Oil Droplet / Botanical Particle Canvas
+      const dropCanvas = document.getElementById('oilDropCanvas');
+      if (dropCanvas && !reducedMotion) {
+        const dctx = dropCanvas.getContext('2d');
+        let drops = [];
+
+        function sizeDropCanvas() {
+          dropCanvas.width = dropCanvas.offsetWidth;
+          dropCanvas.height = dropCanvas.offsetHeight;
+        }
+
+        function seedDrops() {
+          drops = Array.from({ length: 18 }, () => ({
+            x: Math.random() * dropCanvas.width,
+            y: Math.random() * dropCanvas.height,
+            r: 2 + Math.random() * 3,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.18 - Math.random() * 0.25,
+            a: 0.18 + Math.random() * 0.28
+          }));
+        }
+
+        function renderDrops() {
+          dctx.clearRect(0, 0, dropCanvas.width, dropCanvas.height);
+          drops.forEach(d => {
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.y < -12) {
+              d.y = dropCanvas.height + 12;
+              d.x = Math.random() * dropCanvas.width;
+            }
+            dctx.beginPath();
+            dctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            dctx.fillStyle = `rgba(212, 140, 28, ${d.a})`;
+            dctx.fill();
+          });
+          requestAnimationFrame(renderDrops);
+        }
+
+        window.addEventListener('load', () => {
+          sizeDropCanvas();
+          seedDrops();
+          renderDrops();
+        });
+        window.addEventListener('resize', sizeDropCanvas);
+      }
+
+      // =====================================================================
+      // 4. FORMAT & CADENCE ALLOCATION CONTROLS
+      // =====================================================================
+      const vesselCards = document.querySelectorAll('.vessel-card');
+      const cadenceBtns = document.querySelectorAll('.cadence-btn');
+      const activeAllocationPrice = document.getElementById('activeAllocationPrice');
+      const activePriceSubtext = document.getElementById('activePriceSubtext');
+      const heroQtyDisplay = document.getElementById('heroQtyDisplay');
+      const reserveCtaTotal = document.getElementById('reserveCtaTotal');
+
+      function getEffectiveUnitPrice() {
+        const mult = state.cadence === 'club' ? 0.85 : 1.0;
+        return state.vessel.basePrice * mult;
+      }
+
+      function refreshAllocationPricing() {
+        const unit = getEffectiveUnitPrice();
+        const total = unit * state.heroQty;
+        activeAllocationPrice.textContent = eur(unit);
+        reserveCtaTotal.textContent = eur(total);
+        heroQtyDisplay.textContent = state.heroQty;
+        activePriceSubtext.textContent = state.cadence === 'club'
+          ? 'Harvest Club 15% Privilege Applied • Cold-chain insulated packaging'
+          : 'VAT Included • Cold-chain insulated packaging';
+      }
+
+      vesselCards.forEach(card => {
+        card.addEventListener('click', () => {
+          state.vessel = {
+            id: card.dataset.vesselId,
+            title: card.dataset.vesselName,
+            spec: card.dataset.vesselSpec,
+            basePrice: Number(card.dataset.price),
+            image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80'
+          };
+          vesselCards.forEach(c => {
+            const active = c === card;
+            c.classList.toggle('bg-grove', active);
+            c.classList.toggle('text-ivory', active);
+            c.classList.toggle('border-grove', active);
+            c.classList.toggle('bg-ivory', !active);
+            c.classList.toggle('text-grove', !active);
+            c.classList.toggle('border-borderwarm', !active);
+            const sub = c.querySelectorAll('span')[1];
+            const pr = c.querySelectorAll('span')[2];
+            if (sub) {
+              sub.classList.toggle('text-parchment/80', active);
+              sub.classList.toggle('text-slateolive', !active);
+            }
+            if (pr) {
+              pr.classList.toggle('text-goldharvest', active);
+              pr.classList.toggle('text-terracotta', !active);
+            }
+          });
+          refreshAllocationPricing();
+        });
+      });
+
+      cadenceBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cadence = btn.dataset.cadence;
+          cadenceBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('border-grove', active);
+            b.classList.toggle('bg-ivory', active);
+            b.classList.toggle('border-borderwarm', !active);
+            b.classList.toggle('bg-sandstone/70', !active);
+          });
+          refreshAllocationPricing();
+        });
+      });
+
+      document.getElementById('heroQtyDec').addEventListener('click', () => {
+        state.heroQty = Math.max(1, state.heroQty - 1);
+        refreshAllocationPricing();
+      });
+
+      document.getElementById('heroQtyInc').addEventListener('click', () => {
+        state.heroQty = Math.min(12, state.heroQty + 1);
+        refreshAllocationPricing();
+      });
+
+      document.getElementById('reserveBatchBtn').addEventListener('click', () => {
+        const note = document.getElementById('giftMessageInput').value.trim();
+        const suffix = state.cadence === 'club' ? ' (Harvest Club -15%)' : '';
+        addItemToBag({
+          id: `${state.vessel.id}-${state.cadence}`,
+          title: `${state.vessel.title}${suffix}`,
+          spec: note ? `${state.vessel.spec} • Note: ${note}` : state.vessel.spec,
+          price: getEffectiveUnitPrice(),
+          image: state.vessel.image
+        }, state.heroQty);
+      });
+
+      // =====================================================================
+      // 5. DYNAMIC SVG SENSORY RADAR SPIDER CHART (9 CULTIVARS / PROVISIONS)
+      // =====================================================================
+      const radarProvisionSelect = document.getElementById('radarProvisionSelect');
+      const radarPolygonFill = document.getElementById('radarPolygonFill');
+      const radarPolygonStroke = document.getElementById('radarPolygonStroke');
+      const radarActiveLabel = document.getElementById('radarActiveLabel');
+      const radarSummaryCopy = document.getElementById('radarSummaryCopy');
+
+      // Center (170, 138), Max Radius 96px across 5 pentagonal angles (-90deg, -18deg, +54deg, +126deg, +198deg)
+      const CX = 170;
+      const CY = 138;
+      const MAX_R = 96;
+      const ANGLES = [-90, -18, 54, 126, 198].map(deg => (deg * Math.PI) / 180);
+
+      function buildRadarPoints(scores) {
+        return scores.map((val, idx) => {
+          const norm = Math.max(0.15, Math.min(1, Number(val) / 10));
+          const r = norm * MAX_R;
+          const x = (CX + r * Math.cos(ANGLES[idx])).toFixed(1);
+          const y = (CY + r * Math.sin(ANGLES[idx])).toFixed(1);
+          return `${x},${y}`;
+        }).join(' ');
+      }
+
+      function updateRadarAndLab(item) {
+        if (!item) return;
+        const pts = buildRadarPoints(item.radar);
+        radarPolygonFill.setAttribute('points', pts);
+        radarPolygonStroke.setAttribute('points', pts);
+
+        radarActiveLabel.textContent = item.title;
+        radarSummaryCopy.textContent = item.radarSummary;
+
+        document.getElementById('radScoreFruit').textContent = item.radar[0].toFixed(1);
+        document.getElementById('radScoreBit').textContent = item.radar[1].toFixed(1);
+        document.getElementById('radScorePung').textContent = item.radar[2].toFixed(1);
+        document.getElementById('radScoreTom').textContent = item.radar[3].toFixed(1);
+        document.getElementById('radScoreAlm').textContent = item.radar[4].toFixed(1);
+
+        document.getElementById('metricOleicVal').textContent = item.oleic;
+        document.getElementById('metricTocoVal').textContent = item.tocopherols;
+        document.getElementById('metricPolyVal').textContent = `${item.polyphenols} mg/kg`;
+
+        document.getElementById('tableAcidityCell').textContent = item.acidity;
+        document.getElementById('tablePeroxideCell').textContent = item.peroxide;
+        document.getElementById('tableK270Cell').textContent = item.k270;
+        document.getElementById('tablePolyCell').textContent = `${item.polyphenols} mg/kg`;
+      }
+
+      radarProvisionSelect.innerHTML = ESTATE_PROVISIONS.map(p =>
+        `<option value="${p.id}">${p.title} (${p.polyphenols} mg/kg)</option>`
+      ).join('');
+
+      radarProvisionSelect.addEventListener('change', (e) => {
+        const chosen = ESTATE_PROVISIONS.find(p => p.id === e.target.value);
+        updateRadarAndLab(chosen);
+      });
+
+      // =====================================================================
+      // 6. INTERACTIVE 9-PROVISION CAROUSEL & FULL GRID SWITCHER
+      // =====================================================================
+      const provisionsViewport = document.getElementById('provisionsViewport');
+      const provisionsTrack = document.getElementById('provisionsTrack');
+      const provisionsDots = document.getElementById('provisionsDots');
+      const provisionsFooter = document.getElementById('provisionsFooter');
+      const provisionsRangeLabel = document.getElementById('provisionsRangeLabel');
+      const provSlideControls = document.getElementById('provSlideControls');
+      const provPrevBtn = document.getElementById('provPrevBtn');
+      const provNextBtn = document.getElementById('provNextBtn');
+
+      function computePerView() {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 768) return 2;
+        return 1;
+      }
+
+      function getFilteredProvisions() {
+        const q = state.search.trim().toLowerCase();
+        const list = ESTATE_PROVISIONS.filter(p => {
+          const matchCat = state.filter === 'all' || p.category === state.filter;
+          const matchQ =
+            !q ||
+            p.title.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.tags.some(t => t.toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+
+        return [...list].sort((a, b) => {
+          if (state.sort === 'price-asc') return a.price - b.price;
+          if (state.sort === 'price-desc') return b.price - a.price;
+          if (state.sort === 'polyphenols-desc') return b.polyphenols - a.polyphenols;
+          return 0;
+        });
+      }
+
+      function renderProvisions() {
+        state.perView = computePerView();
+        const items = getFilteredProvisions();
+
+        if (state.viewMode === 'carousel') {
+          provisionsTrack.className = 'carousel-track -mx-3';
+          provisionsViewport.classList.add('overflow-hidden');
+          provisionsFooter.classList.remove('hidden');
+          provSlideControls.classList.remove('hidden');
+        } else {
+          provisionsTrack.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7';
+          provisionsTrack.style.transform = 'none';
+          provisionsViewport.classList.remove('overflow-hidden');
+          provisionsFooter.classList.add('hidden');
+          provSlideControls.classList.add('hidden');
+        }
+
+        const itemStyle = state.viewMode === 'carousel'
+          ? `style="flex: 0 0 ${100 / state.perView}%; max-width: ${100 / state.perView}%;"`
+          : '';
+        const wrapClass = state.viewMode === 'carousel' ? 'px-3 stage-3d-wrap' : 'stage-3d-wrap';
+
+        provisionsTrack.innerHTML = items.map(item => `
+          <div class="${wrapClass}" ${itemStyle}>
+            <article class="provision-card h-full bg-ivory border border-borderwarm rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs">
+              <div>
+                <div class="photo-box aspect-[4/3] border-b border-borderwarm">
+                  <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    onerror="this.onerror=null;this.src='${item.fallback}';"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded bg-grove/95 text-goldharvest text-[10px] font-extrabold uppercase tracking-wider shadow-xs">
+                    ${item.badge}
+                  </span>
+                  <button
+                    type="button"
+                    data-radar-inspect="${item.id}"
+                    class="radar-inspect-btn absolute bottom-3 right-3 px-3 py-1 rounded-full bg-ivory/95 hover:bg-goldharvest text-grove hover:text-ivory text-[10px] font-extrabold uppercase tracking-wider shadow-xs transition-colors"
+                  >
+                    Plot on Radar
+                  </button>
+                </div>
+
+                <div class="p-5 pb-3">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slateolive">
+                    <span>${item.format}</span>
+                    <span class="font-lab text-emeraldmed">${item.acidity}</span>
+                  </div>
+                  <h3 class="font-display text-2xl font-bold text-grove leading-snug mt-1">
+                    ${item.title}
+                  </h3>
+                  <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed line-clamp-2">
+                    ${item.description}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 mt-3">
+                    ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-sandstone text-grove text-[10px] font-bold">${t}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-5 py-4 bg-sandstone/75 border-t border-borderwarm flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slateolive block">Allocation</span>
+                  <span class="font-lab text-lg font-bold text-grove">${eur(item.price)}</span>
+                </div>
+                <button
+                  type="button"
+                  data-prov-add="${item.id}"
+                  class="prov-add-btn px-4 py-2 rounded-full bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-wider shadow-2xs transition-colors active:scale-95"
+                >
+                  + Add to Bag
+                </button>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        bindProvisionTilt();
+        syncProvisionCarousel(items.length);
+      }
+
+      function syncProvisionCarousel(total) {
+        const count = total !== undefined ? total : getFilteredProvisions().length;
+        if (count === 0 || state.viewMode !== 'carousel') return;
+
+        const maxIdx = Math.max(0, count - state.perView);
+        if (state.carouselIdx > maxIdx) state.carouselIdx = maxIdx;
+        if (state.carouselIdx < 0) state.carouselIdx = 0;
+
+        const pct = (state.carouselIdx * 100) / state.perView;
+        provisionsTrack.style.transform = `translate3d(-${pct}%, 0, 0)`;
+
+        const start = state.carouselIdx + 1;
+        const end = Math.min(count, state.carouselIdx + state.perView);
+        provisionsRangeLabel.textContent = `Showing ${start}–${end} of ${count} Provisions`;
+
+        provPrevBtn.disabled = state.carouselIdx === 0;
+        provNextBtn.disabled = state.carouselIdx >= maxIdx;
+
+        provisionsDots.innerHTML = Array.from({ length: maxIdx + 1 }, (_, i) => {
+          const active = i === state.carouselIdx;
+          return `<button type="button" data-prov-dot="${i}" aria-label="Slide ${i + 1}" class="prov-dot h-2.5 rounded-full transition-all ${active ? 'w-7 bg-grove' : 'w-2.5 bg-borderwarm hover:bg-terracotta'}"></button>`;
+        }).join('');
+      }
+
+      function stepProvisionSlide(delta) {
+        const count = getFilteredProvisions().length;
+        const maxIdx = Math.max(0, count - state.perView);
+        state.carouselIdx = Math.max(0, Math.min(maxIdx, state.carouselIdx + delta));
+        syncProvisionCarousel(count);
+      }
+
+      provPrevBtn.addEventListener('click', () => stepProvisionSlide(-1));
+      provNextBtn.addEventListener('click', () => stepProvisionSlide(1));
+
+      provisionsDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('.prov-dot');
+        if (!dot) return;
+        state.carouselIdx = Number(dot.dataset.provDot);
+        syncProvisionCarousel();
+      });
+
+      // Drag / Swipe on Provisions Track
+      let dragOn = false;
+      let dragStart = 0;
+      let dragMoveX = 0;
+
+      provisionsTrack.addEventListener('pointerdown', (e) => {
+        if (state.viewMode !== 'carousel' || e.target.closest('button')) return;
+        dragOn = true;
+        dragStart = e.clientX;
+        dragMoveX = 0;
+        provisionsTrack.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragOn) return;
+        dragMoveX = e.clientX - dragStart;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragOn) return;
+        dragOn = false;
+        provisionsTrack.classList.remove('dragging');
+        if (Math.abs(dragMoveX) > 45) {
+          stepProvisionSlide(dragMoveX < 0 ? 1 : -1);
+        }
+        dragMoveX = 0;
+      });
+
+      function bindProvisionTilt() {
+        if (reducedMotion) return;
+        document.querySelectorAll('.provision-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+
+      // Filter, Sort & View Switchers
+      const provFilterBtns = document.querySelectorAll('.prov-filter-btn');
+      provFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          state.carouselIdx = 0;
+          provFilterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-grove', active);
+            b.classList.toggle('text-goldharvest', active);
+            b.classList.toggle('bg-sandstone', !active);
+            b.classList.toggle('text-grove', !active);
+          });
+          renderProvisions();
+        });
+      });
+
+      document.getElementById('provisionSortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        state.carouselIdx = 0;
+        renderProvisions();
+      });
+
+      const switchCarouselBtn = document.getElementById('switchCarouselBtn');
+      const switchGridBtn = document.getElementById('switchGridBtn');
+
+      switchCarouselBtn.addEventListener('click', () => {
+        state.viewMode = 'carousel';
+        switchCarouselBtn.classList.add('bg-grove', 'text-ivory');
+        switchCarouselBtn.classList.remove('text-grove');
+        switchGridBtn.classList.remove('bg-grove', 'text-ivory');
+        switchGridBtn.classList.add('text-grove');
+        renderProvisions();
+      });
+
+      switchGridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        switchGridBtn.classList.add('bg-grove', 'text-ivory');
+        switchGridBtn.classList.remove('text-grove');
+        switchCarouselBtn.classList.remove('bg-grove', 'text-ivory');
+        switchCarouselBtn.classList.add('text-grove');
+        renderProvisions();
+      });
+
+      window.addEventListener('resize', () => {
+        if (computePerView() !== state.perView) renderProvisions();
+      });
+
+      // Header Search Drawer
+      const headerSearchDrawer = document.getElementById('headerSearchDrawer');
+      const catalogSearchInput = document.getElementById('catalogSearchInput');
+
+      document.getElementById('openSearchTrigger').addEventListener('click', () => {
+        const hidden = headerSearchDrawer.classList.contains('hidden');
+        headerSearchDrawer.classList.toggle('hidden');
+        if (hidden) setTimeout(() => catalogSearchInput.focus(), 40);
+      });
+
+      catalogSearchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        state.carouselIdx = 0;
+        renderProvisions();
+      });
+
+      document.getElementById('clearCatalogSearchBtn').addEventListener('click', () => {
+        catalogSearchInput.value = '';
+        state.search = '';
+        state.carouselIdx = 0;
+        renderProvisions();
+      });
+
+      // Delegate Provision Card Add & Radar Inspect Clicks
+      document.body.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('.prov-add-btn');
+        if (addBtn) {
+          const prov = ESTATE_PROVISIONS.find(p => p.id === addBtn.dataset.provAdd);
+          if (prov) {
+            addItemToBag({
+              id: prov.id,
+              title: prov.title,
+              spec: prov.format,
+              price: prov.price,
+              image: prov.image
+            }, 1);
+          }
+          return;
+        }
+
+        const radarBtn = e.target.closest('.radar-inspect-btn');
+        if (radarBtn) {
+          const prov = ESTATE_PROVISIONS.find(p => p.id === radarBtn.dataset.radarInspect);
+          if (prov) {
+            radarProvisionSelect.value = prov.id;
+            updateRadarAndLab(prov);
+            document.getElementById('organoleptic-profile').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`Plotted ${prov.title} on Sensory Radar`);
+          }
+        }
+      });
+
+      // =====================================================================
+      // 7. SLIDE-OVER CELLAR BAG DRAWER, REVIEW MODAL & NEWSLETTER
+      // =====================================================================
+      const bagDrawerBackdrop = document.getElementById('bagDrawerBackdrop');
+      const bagDrawerPanel = document.getElementById('bagDrawerPanel');
+      const headerBagCount = document.getElementById('headerBagCount');
+      const bagDrawerItems = document.getElementById('bagDrawerItems');
+      const bagShippingProgressMsg = document.getElementById('bagShippingProgressMsg');
+      const bagShippingProgressFill = document.getElementById('bagShippingProgressFill');
+      const bagTransitFee = document.getElementById('bagTransitFee');
+      const bagGrandTotal = document.getElementById('bagGrandTotal');
+      const bagCheckoutConfirmedMsg = document.getElementById('bagCheckoutConfirmedMsg');
+
+      function addItemToBag(entry, qty) {
+        bagCheckoutConfirmedMsg.classList.add('hidden');
+        const existing = state.bag.find(i => i.id === entry.id);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          state.bag.push({ ...entry, qty });
+        }
+        renderBagDrawer();
+        showToast(`Reserved ${qty} × ${entry.title}`);
+      }
+
+      function renderBagDrawer() {
+        const units = state.bag.reduce((s, i) => s + i.qty, 0);
+        headerBagCount.textContent = units;
+
+        const subtotal = state.bag.reduce((s, i) => s + i.price * i.qty, 0);
+        const goal = 120;
+        const pct = Math.min(100, (subtotal / goal) * 100);
+        bagShippingProgressFill.style.width = `${pct}%`;
+
+        if (subtotal >= goal) {
+          bagShippingProgressMsg.innerHTML = `<span class="text-emeraldmed font-extrabold">✓ Complimentary Cold-Chain Worldwide Shipping Unlocked</span>`;
+          bagTransitFee.textContent = 'FREE';
+        } else {
+          const diff = Math.max(0, goal - subtotal);
+          bagShippingProgressMsg.innerHTML = `Add <span class="font-lab text-terracotta">${eur(diff)}</span> more for complimentary cold-chain shipping.`;
+          bagTransitFee.textContent = subtotal > 0 ? '€12.00' : '€0.00';
+        }
+
+        const fee = subtotal === 0 || subtotal >= goal ? 0 : 12.00;
+        bagGrandTotal.textContent = eur(subtotal + fee);
+
+        if (state.bag.length === 0) {
+          bagDrawerItems.innerHTML = `<p class="py-12 text-center text-xs font-semibold text-slateolive">Your Cellar Bag is empty.</p>`;
+          return;
+        }
+
+        bagDrawerItems.innerHTML = state.bag.map(item => `
+          <div class="py-4 flex items-center gap-3.5">
+            <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover border border-borderwarm shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display text-base font-bold text-grove truncate">${item.title}</h4>
+              <p class="text-[11px] font-medium text-slateolive truncate">${item.spec}</p>
+              <div class="inline-flex items-center bg-ivory border border-borderwarm rounded-full h-7 mt-2">
+                <button type="button" data-b-id="${item.id}" data-d="-1" class="b-step w-7 h-full text-xs font-bold text-grove hover:text-terracotta">−</button>
+                <span class="font-lab w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" data-b-id="${item.id}" data-d="1" class="b-step w-7 h-full text-xs font-bold text-grove hover:text-emeraldmed">+</button>
+              </div>
+            </div>
+            <span class="font-lab text-sm font-bold text-terracotta shrink-0">${eur(item.price * item.qty)}</span>
+          </div>
+        `).join('');
+      }
+
+      bagDrawerItems.addEventListener('click', (e) => {
+        const btn = e.target.closest('.b-step');
+        if (!btn) return;
+        const idx = state.bag.findIndex(i => i.id === btn.dataset.bId);
+        if (idx === -1) return;
+        state.bag[idx].qty += Number(btn.dataset.d);
+        if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+        renderBagDrawer();
+      });
+
+      function openBag() {
+        bagDrawerBackdrop.classList.add('open');
+        bagDrawerPanel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBag() {
+        bagDrawerBackdrop.classList.remove('open');
+        bagDrawerPanel.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openBagDrawerBtn').addEventListener('click', openBag);
+      document.getElementById('closeBagDrawerBtn').addEventListener('click', closeBag);
+      bagDrawerBackdrop.addEventListener('click', closeBag);
+
+      document.getElementById('bagCheckoutConfirmBtn').addEventListener('click', () => {
+        if (state.bag.length === 0) {
+          showToast('Add at least one bottle to reserve your batch.');
+          return;
+        }
+        bagCheckoutConfirmedMsg.classList.remove('hidden');
+        showToast('Batch allocation reserved in preview.');
+      });
+
+      // Tasting Note Modal
+      const reviewModalBackdrop = document.getElementById('reviewModalBackdrop');
+      const reviewsListContainer = document.getElementById('reviewsListContainer');
+
+      document.getElementById('openReviewModalBtn').addEventListener('click', () => {
+        reviewModalBackdrop.classList.add('open');
+      });
+      document.getElementById('closeReviewModalBtn').addEventListener('click', () => {
+        reviewModalBackdrop.classList.remove('open');
+      });
+      reviewModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === reviewModalBackdrop) reviewModalBackdrop.classList.remove('open');
+      });
+
+      document.getElementById('submitReviewForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const author = document.getElementById('revAuthorInput').value.trim();
+        const headline = document.getElementById('revHeadlineInput').value.trim();
+        const body = document.getElementById('revBodyInput').value.trim();
+
+        const initials = author.split(' ').map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || 'SM';
+        const card = document.createElement('article');
+        card.className = 'bg-ivory border border-goldharvest rounded-2xl p-6 shadow-xs';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-borderwarm/70">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-grove text-goldharvest font-lab font-bold text-xs flex items-center justify-center">${initials}</span>
+              <div>
+                <h3 class="text-sm font-extrabold text-grove">${author}</h3>
+                <p class="text-[11px] font-semibold text-emeraldmed uppercase">Verified Tasting Submission</p>
+              </div>
+            </div>
+            <span class="font-lab text-[11px] font-bold text-slateolive">TODAY</span>
+          </div>
+          <p class="text-xs font-bold text-grove mt-3">★★★★★ • ${headline}</p>
+          <p class="text-xs sm:text-sm font-medium text-ink mt-2 leading-relaxed">“${body}”</p>
+        `;
+        reviewsListContainer.prepend(card);
+        e.target.reset();
+        reviewModalBackdrop.classList.remove('open');
+        showToast('Your tasting note has been added to the panel.');
+      });
+
+      // Newsletter
+      const footerNewsletterForm = document.getElementById('footerNewsletterForm');
+      const footerNewsletterMsg = document.getElementById('footerNewsletterMsg');
+      footerNewsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        footerNewsletterMsg.classList.remove('hidden');
+        footerNewsletterForm.reset();
+        showToast('Added to The Grove Dispatch ledger.');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBag();
+          reviewModalBackdrop.classList.remove('open');
+        }
+      });
+
+      // IntersectionObserver Reveal
+      if (reducedMotion) {
+        document.querySelectorAll('.reveal-block').forEach(el => el.classList.add('is-visible'));
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal-block').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-block').forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Initial render
+      refreshAllocationPricing();
+      updateRadarAndLab(ESTATE_PROVISIONS[0]);
+      renderProvisions();
+      renderBagDrawer();
+    })();
+  </script>
+  <script defer src="/static/js/main.js"></script>
+</body>
+</html>

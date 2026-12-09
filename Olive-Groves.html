@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oil &amp; Olive — Groves &amp; Terroir | Sierra Subbética Estate</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            grove: '#0E2014',
+            grovedeep: '#08140C',
+            grovesoft: '#1D3323',
+            goldharvest: '#D48C1C',
+            goldbright: '#E5A93B',
+            golddeep: '#9C6108',
+            terracotta: '#9C3D22',
+            terracottalight: '#FCE6DF',
+            emeraldmed: '#1D5C38',
+            parchment: '#FBF8F1',
+            alabaster: '#F5F1E8',
+            sandstone: '#EDE8DD',
+            ivory: '#FFFFFF',
+            ink: '#171B17',
+            slateolive: '#3E4840',
+            borderwarm: '#DCD2BE'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FBF8F1;
+      color: #171B17;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      background-color: #FBF8F1;
+      color: #171B17;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .font-lab {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+    }
+
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gentle Floating Badge */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    /* Restrained Photo Hover Zoom (Max 1.035x) & Specular Sheen */
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #EDE8DD;
+    }
+
+    .photo-frame img {
+      transition: transform 0.85s var(--ease-luxury), filter 0.6s ease;
+      will-change: transform;
+    }
+
+    .residency-card:hover .photo-frame img,
+    .hero-photo-stage:hover img,
+    .mill-photo-stage:hover img {
+      transform: scale(1.035);
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 252, 244, 0.24) 48%,
+        rgba(212, 140, 28, 0.1) 54%,
+        transparent 75%
+      );
+      transform: translateX(-140%);
+      transition: transform 1s var(--ease-luxury);
+      pointer-events: none;
+    }
+
+    .residency-card:hover .photo-frame::after {
+      transform: translateX(140%);
+    }
+
+    /* 3D Perspective Stage & Cards (Subtle +/- 3deg to 4deg) */
+    .perspective-wrap {
+      perspective: 1100px;
+    }
+
+    .tilt-stage-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.32s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+      will-change: transform;
+    }
+
+    .residency-card {
+      transform-style: preserve-3d;
+      transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury), border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .residency-card:hover {
+      box-shadow: 0 20px 38px -18px rgba(14, 32, 20, 0.22);
+      border-color: #D48C1C;
+    }
+
+    /* Interactive 3D Topographic Map Stage */
+    #topoMapInner {
+      transform-style: preserve-3d;
+      transition: transform 0.7s var(--ease-luxury);
+    }
+
+    #topoMapInner.isometric-view {
+      transform: perspective(900px) rotateX(22deg) rotateZ(-4deg) scale(0.97);
+    }
+
+    .parcel-poly {
+      cursor: pointer;
+      transition: transform 0.4s var(--ease-luxury), fill-opacity 0.35s ease, stroke-width 0.35s ease, filter 0.35s ease;
+      transform-origin: center;
+    }
+
+    .parcel-poly:hover {
+      filter: drop-shadow(0 8px 12px rgba(14, 32, 20, 0.25));
+      transform: translateY(-3px);
+    }
+
+    .parcel-poly.active-parcel {
+      filter: drop-shadow(0 10px 16px rgba(156, 61, 34, 0.32));
+      transform: translateY(-4px);
+    }
+
+    /* Carousel Track */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.65s var(--ease-luxury);
+      will-change: transform;
+      touch-action: pan-y;
+    }
+
+    .carousel-track.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    /* Drawers & Modals */
+    .backdrop-layer {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .backdrop-layer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-luxury);
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .dialog-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(10px);
+      transition: opacity 0.34s var(--ease-luxury), transform 0.34s var(--ease-luxury);
+    }
+
+    .backdrop-layer.open .dialog-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-block,
+      .float-slow,
+      .photo-frame img,
+      .photo-frame::after,
+      .tilt-stage-3d,
+      .residency-card,
+      #topoMapInner,
+      .parcel-poly,
+      .carousel-track,
+      .backdrop-layer,
+      .drawer-panel,
+      .dialog-panel {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-parchment text-ink selection:bg-grove selection:text-goldbright">
+  <body data-page-slug="olive-grove" class="bg-parchment text-ink antialiased">
+  <div id="site-nav-mount"></div>
+  ...
+
+  <!-- 1. TOP ANNOUNCEMENT BAR & STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur-md border-b border-borderwarm shadow-[0_1px_12px_rgba(14,32,20,0.05)]">
+    <!-- Top Utility Strip -->
+    <div class="bg-grove text-parchment py-2 px-4 border-b border-goldharvest/30">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-4 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em]">
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-goldbright font-extrabold">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldbright"></span>
+          ESTATE BOTTLED • SIERRA SUBBÉTICA
+        </span>
+        <p class="mx-auto text-center font-bold text-parchment">
+          COMPLIMENTARY TEMPERATURE-CONTROLLED WORLDWIDE SHIPPING ON ORDERS OVER €120
+          <span class="text-goldbright mx-1.5 font-black">|</span>
+          EARLY HARVEST PICUAL BATCH #04 NOW OPEN FOR ALLOCATION
+        </p>
+        <span class="hidden lg:inline-block font-lab text-goldbright">ACIDITY 0.14% • POLYPHENOLS 680 MG/KG</span>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="group flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-grove border border-goldharvest/60 text-goldbright flex items-center justify-center shadow-xs group-hover:bg-terracotta group-hover:text-ivory transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3c-3.5 3.5-5 7.5-3.5 11.5 1.2 3.2 4.5 4.8 7.5 3.5 3-1.3 4.2-4.8 2.8-8C17.4 6.8 14.5 4.5 12 3z"></path>
+            <path d="M12 3c0 5-1.5 9.5-4.5 14"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display text-2xl sm:text-[1.7rem] font-black tracking-tight leading-none text-grove group-hover:text-terracotta transition-colors">
+            Oil &amp; Olive
+          </span>
+          <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-[0.17em] text-terracotta mt-0.5">
+            ESTATE &amp; HARVEST • ANDALUSIAN TERROIR
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-6 text-xs font-extrabold uppercase tracking-[0.1em] text-slateolive">
+        <a href="#top" class="hover:text-grove transition-colors">Home</a>
+        <a href="#terroir-ledger" class="hover:text-grove transition-colors">Shop / Cellar</a>
+        <a href="#extraction-science" class="hover:text-grove transition-colors">Single Estate Reserve</a>
+        <a href="#top" class="text-grove border-b-2 border-terracotta pb-1">Groves &amp; Terroir</a>
+        <a href="#estate-residencies" class="hover:text-grove transition-colors">Culinary Journal &amp; Pairings</a>
+        <a href="#pilgrimage-booking" class="hover:text-grove transition-colors">Harvest Club</a>
+      </nav>
+
+      <!-- Right Controls: Search, Locale, Cart (2), Avatar -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          type="button"
+          id="openSearchBtn"
+          aria-label="Search groves, parcels & residencies"
+          class="p-2.5 rounded-full bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
+
+        <div class="hidden md:flex items-center px-3 py-2 rounded-full bg-alabaster border border-borderwarm text-[11px] font-extrabold uppercase tracking-wider text-grove">
+          <span>EUR € / EN</span>
+        </div>
+
+        <button
+          type="button"
+          id="openBagDrawerBtn"
+          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.1em] shadow-xs transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-goldbright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 7h12l-1 13H7L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span>Cart (<span id="headerCartCount" class="font-lab text-goldbright">2</span>)</span>
+        </button>
+
+        <!-- User Profile Avatar -->
+        <button
+          type="button"
+          id="memberBadgeBtn"
+          aria-label="Harvest Club Member Profile"
+          title="Harvest Club Member • Sierra Subbética"
+          class="w-9 h-9 rounded-full overflow-hidden border-2 border-goldharvest shrink-0 shadow-2xs"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
+            alt="Harvest Club member portrait"
+            onerror="this.onerror=null;this.src='https://placehold.co/80x80/0E2014/E5A93B?text=OO';"
+            class="w-full h-full object-cover"
+          />
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div id="headerSearchBar" class="hidden bg-alabaster border-t border-borderwarm px-4 sm:px-6 lg:px-8 py-3">
+      <div class="max-w-7xl mx-auto flex items-center gap-3">
+        <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          type="text"
+          id="residencySearchInput"
+          placeholder="Filter Private Estate Residencies by harvest, cellar tasting, lunch, or overnight stay..."
+          class="w-full bg-transparent text-xs sm:text-sm font-semibold text-ink placeholder:text-slateolive focus:outline-none"
+        />
+        <button type="button" id="clearResidencySearchBtn" class="text-xs font-extrabold uppercase tracking-wider text-terracotta hover:underline">
+          Clear
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-grove text-ivory px-5 py-3.5 rounded-xl shadow-2xl border-l-4 border-goldbright flex items-center gap-3 max-w-sm">
+    <span class="w-2 h-2 rounded-full bg-goldbright shrink-0"></span>
+    <span id="toastBannerText" class="text-xs font-bold tracking-wide">Action completed</span>
+  </div>
+
+  <main id="top">
+    <nav id="site-breadcrumbs" aria-label="Breadcrumb"></nav>
+    
+    <!-- 2. HERO SECTION: THE TERRITORIES OF SIERRA SUBBÉTICA -->
+    <section class="relative overflow-hidden border-b border-borderwarm bg-parchment pt-10 pb-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Narrative & 3 Metric Cards (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6 reveal-block">
+          <div class="inline-flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta">
+            <span class="w-6 h-[2px] bg-terracotta"></span>
+            <span>THE TERRITORIES OF SIERRA SUBBÉTICA</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-black text-grove leading-[1.06]">
+            Ancient Soils, High Altitudes, and Three Centuries of <span class="italic text-goldharvest">Custodianship.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base font-medium text-slateolive leading-relaxed max-w-2xl">
+            Perched at 720 meters within the protected <strong class="font-extrabold text-grove">DOP Priego de Córdoba</strong> of the Sierra Subbética, our groves thrive in rugged limestone ridges, fragrant wild thyme, and crisp Mediterranean sunshine. Extreme diurnal temperature shifts lock in extraordinary polyphenol densities, transforming late-autumn fruit into sovereign culinary medicine.
+          </p>
+
+          <!-- 3 Bold Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="bg-alabaster border border-borderwarm border-t-4 border-t-grove rounded-2xl p-5 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slateolive block">PEAK GROVE ELEVATION</span>
+              <span class="font-display text-3xl sm:text-4xl font-black text-grove mt-1 block">720 m</span>
+              <span class="text-xs font-bold text-terracotta mt-1 block">Limestone Terraces</span>
+            </div>
+
+            <div class="bg-alabaster border border-borderwarm border-t-4 border-t-goldharvest rounded-2xl p-5 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slateolive block">CENTENARIO GROVE AGE</span>
+              <span class="font-display text-3xl sm:text-4xl font-black text-golddeep mt-1 block">300+ Yrs</span>
+              <span class="text-xs font-bold text-grove mt-1 block">Dry-Farmed Rootstock</span>
+            </div>
+
+            <div class="bg-alabaster border border-borderwarm border-t-4 border-t-terracotta rounded-2xl p-5 shadow-2xs">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-slateolive block">PEAK POLYPHENOLS</span>
+              <span class="font-display text-3xl sm:text-4xl font-black text-terracotta mt-1 block">710 mg</span>
+              <span class="text-xs font-bold text-emeraldmed mt-1 block">Early Oct Harvest</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#terroir-ledger" class="px-6 py-3.5 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-sm transition-colors">
+              EXPLORE THREE MICRO-PARCELS ↓
+            </a>
+            <a href="#pilgrimage-booking" class="px-6 py-3.5 rounded-xl bg-ivory hover:bg-alabaster text-grove border border-borderwarm text-xs font-extrabold uppercase tracking-[0.14em] transition-colors">
+              BOOK PRIVATE GROVE WALK
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Perspective Stage + Botanical Particle Canvas (5 Cols) -->
+        <div class="lg:col-span-5 perspective-wrap reveal-block">
+          <div id="hero3dStage" class="tilt-stage-3d hero-photo-stage relative aspect-[4/5] rounded-2xl overflow-hidden border border-borderwarm shadow-2xl bg-grove">
+            <canvas id="botanicalGoldCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-10 opacity-75"></canvas>
+
+            <img
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+              alt="Ancient gnarled three-century olive tree in Sierra Subbética at golden hour"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/0E2014/E5A93B?text=Sierra+Subbetica+Ancient+Grove';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-grovedeep/80 via-transparent to-grovedeep/25 pointer-events-none z-10"></div>
+
+            <!-- Floating Dark Grove Elevation Badge -->
+            <div class="float-slow absolute top-5 left-5 z-20 bg-grove/95 backdrop-blur-md text-ivory border border-goldharvest/50 rounded-xl px-4 py-3 shadow-xl max-w-[235px]">
+              <span class="font-lab text-[10px] font-bold uppercase tracking-[0.14em] text-goldbright block">
+                GROVE ELEVATION:
+              </span>
+              <span class="text-xs font-extrabold text-parchment mt-0.5 block">
+                720m above sea level • Dry-farmed
+              </span>
+            </div>
+
+            <!-- Floating Bottom GPS Location Card -->
+            <div class="absolute bottom-5 inset-x-5 z-20 bg-ivory/95 backdrop-blur-md border border-borderwarm rounded-xl p-4 shadow-lg flex items-center justify-between gap-3">
+              <div>
+                <span class="font-lab text-[11px] font-bold text-terracotta block">
+                  GPS: 37°26'14"N 4°19'52"W
+                </span>
+                <span class="text-xs font-extrabold text-grove mt-0.5 block">
+                  Rute &amp; Priego de Córdoba, Spain
+                </span>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-terracottalight text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+                  <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE TERROIR LEDGER: THREE MICRO-PARCELS (INTERACTIVE 3D TOPOGRAPHIC MAP + DOSSIER) -->
+    <section id="terroir-ledger" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 border-b border-borderwarm">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 reveal-block">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+            ESTATE GEOLOGY &amp; CARTOGRAPHY
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+            The Terroir Ledger: <span class="italic text-goldharvest">Three Micro-Parcels</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-semibold text-slateolive max-w-md leading-relaxed">
+          Select any micro-parcel on the topographic relief map to inspect geological strata, varietal composition, average tree maturity, and target sensory nuances.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-block">
+        <!-- Left Interactive 3D Topographic Parcel Map Card (6 Cols) -->
+        <div class="lg:col-span-6 bg-alabaster border border-borderwarm rounded-2xl p-6 flex flex-col justify-between shadow-xs">
+          <!-- Top Map Header & 3D Elevation Toggle -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-borderwarm">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta animate-pulse"></span>
+              <span class="font-lab text-[11px] font-extrabold uppercase tracking-[0.14em] text-grove">
+                3D ELEVATION TOPOGRAPHY
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span class="font-lab text-[11px] font-bold text-slateolive">720m – 480m Elevation Contours</span>
+              <button
+                type="button"
+                id="toggleTopo3dBtn"
+                class="px-3 py-1 rounded-full bg-grove hover:bg-terracotta text-goldbright hover:text-ivory font-lab text-[10px] font-bold uppercase tracking-wider transition-colors"
+              >
+                3D Tilt: ON
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Contour Map -->
+          <div class="my-5 bg-sandstone/75 border border-borderwarm rounded-xl p-4 overflow-hidden">
+            <div id="topoMapInner" class="isometric-view w-full">
+              <svg viewBox="0 0 520 340" class="w-full h-auto select-none" role="img" aria-label="Interactive topographic micro-parcel map">
+                <!-- Background Topographic Elevation Contours -->
+                <g fill="none" stroke="#CFC4AE" stroke-width="1.2">
+                  <path d="M35,85 Q150,20 290,50 T485,95 Q495,210 440,285 T195,310 Q60,295 35,195 Z" />
+                  <path d="M62,102 Q165,45 285,72 T455,112 Q462,202 412,265 T202,285 Q88,272 62,190 Z" stroke-dasharray="4 4" />
+                  <path d="M90,118 Q180,72 280,95 T420,130 Q425,195 385,245 T210,260 Q115,248 90,185 Z" />
+                  <path d="M120,135 Q195,98 275,116 T382,148 Q386,188 355,222 T220,235 Q145,226 120,180 Z" stroke-dasharray="3 3" />
+                </g>
+
+                <!-- Elevation Labels -->
+                <text x="52" y="72" class="font-lab fill-slateolive text-[9px] font-bold">720m RIDGE</text>
+                <text x="415" y="295" class="font-lab fill-slateolive text-[9px] font-bold">480m VALLEY</text>
+
+                <!-- PARCEL 01: LA LOMA (720m) -->
+                <g id="mapParcelLaLoma" data-parcel="la-loma" class="parcel-poly active-parcel">
+                  <polygon
+                    points="85,105 215,82 248,158 176,192 92,165"
+                    fill="#0E2014"
+                    fill-opacity="0.82"
+                    stroke="#0E2014"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="166" cy="134" r="13" fill="#D48C1C" />
+                  <text x="166" y="138" text-anchor="middle" class="font-lab fill-grovedeep text-[10px] font-bold">01</text>
+                  <text x="166" y="162" text-anchor="middle" class="fill-ivory text-[10px] font-extrabold uppercase tracking-wider">LA LOMA • 720m</text>
+                </g>
+
+                <!-- PARCEL 02: VALLE HONDO (540m) -->
+                <g id="mapParcelValleHondo" data-parcel="valle-hondo" class="parcel-poly">
+                  <polygon
+                    points="262,102 425,92 448,176 340,204 268,166"
+                    fill="#9C3D22"
+                    fill-opacity="0.28"
+                    stroke="#9C3D22"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="354" cy="142" r="13" fill="#9C3D22" />
+                  <text x="354" y="146" text-anchor="middle" class="font-lab fill-ivory text-[10px] font-bold">02</text>
+                  <text x="354" y="170" text-anchor="middle" class="fill-grove text-[10px] font-extrabold uppercase tracking-wider">VALLE HONDO • 540m</text>
+                </g>
+
+                <!-- PARCEL 03: EL MIRADOR (610m) -->
+                <g id="mapParcelElMirador" data-parcel="el-mirador" class="parcel-poly">
+                  <polygon
+                    points="178,214 316,204 338,274 205,288 164,252"
+                    fill="#D48C1C"
+                    fill-opacity="0.32"
+                    stroke="#A8680A"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="252" cy="242" r="13" fill="#D48C1C" />
+                  <text x="252" y="246" text-anchor="middle" class="font-lab fill-grovedeep text-[10px] font-bold">03</text>
+                  <text x="252" y="269" text-anchor="middle" class="fill-grove text-[10px] font-extrabold uppercase tracking-wider">EL MIRADOR • 610m</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Legend -->
+          <div class="pt-3 border-t border-borderwarm flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slateolive">CLICK PARCEL TO INSPECT:</span>
+            <div class="flex flex-wrap items-center gap-4">
+              <button type="button" data-parcel-tab="la-loma" class="parcel-legend-btn inline-flex items-center gap-1.5 text-grove font-extrabold">
+                <span class="w-2.5 h-2.5 rounded-full bg-grove"></span>
+                <span>Parcela La Loma</span>
+              </button>
+              <button type="button" data-parcel-tab="valle-hondo" class="parcel-legend-btn inline-flex items-center gap-1.5 text-slateolive hover:text-terracotta font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                <span>Parcela Valle Hondo</span>
+              </button>
+              <button type="button" data-parcel-tab="el-mirador" class="parcel-legend-btn inline-flex items-center gap-1.5 text-slateolive hover:text-golddeep font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-goldharvest"></span>
+                <span>Parcela El Mirador</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Parcel Dossier Card (6 Cols) -->
+        <div class="lg:col-span-6 bg-ivory border border-borderwarm rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="parcelDossierBadge" class="px-3 py-1 rounded bg-grove text-goldbright text-[10px] font-extrabold uppercase tracking-[0.14em]">
+                PARCEL 01 • UPPER TERRACE
+              </span>
+              <span id="parcelDossierElevation" class="font-lab text-xs font-bold text-terracotta">
+                720m Elevation • 14.2 Hectares
+              </span>
+            </div>
+
+            <h3 id="parcelDossierTitle" class="font-display text-3xl sm:text-4xl font-black text-grove">
+              Parcela La Loma
+            </h3>
+
+            <p id="parcelDossierDesc" class="text-xs sm:text-sm font-medium text-slateolive leading-relaxed">
+              Situated on the highest wind-swept limestone crest, La Loma is home to our oldest three-century Picual olive trees. Minimal soil moisture forces deep root penetration into Cretaceous chalk, yielding extraordinary polyphenol density and electric green-tomato aromatics.
+            </p>
+
+            <!-- 2x2 Technical Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">CULTIVAR COMPOSITION</span>
+                <span id="parcelCultivarVal" class="text-xs sm:text-sm font-extrabold text-grove mt-1 block">90% Picual, 10% Hojiblanca</span>
+              </div>
+
+              <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">AVERAGE TREE AGE</span>
+                <span id="parcelAgeVal" class="font-lab text-xs sm:text-sm font-bold text-golddeep mt-1 block">320+ Years</span>
+              </div>
+
+              <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">SOIL MINERALOGY</span>
+                <span id="parcelSoilVal" class="text-xs sm:text-sm font-extrabold text-grove mt-1 block">Cretaceous Calcite &amp; Marl</span>
+              </div>
+
+              <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slateolive block">MICROCLIMATE ASPECT</span>
+                <span id="parcelAspectVal" class="text-xs sm:text-sm font-extrabold text-emeraldmed mt-1 block">South-Southeast Facing</span>
+              </div>
+            </div>
+
+            <!-- Sensory Signature Callout Box -->
+            <div class="bg-parchment border border-borderwarm border-l-4 border-l-terracotta rounded-xl p-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">
+                SENSORY SIGNATURE
+              </span>
+              <p id="parcelSensoryQuote" class="text-xs font-semibold italic text-grove mt-1 leading-relaxed">
+                “Aggressive green tomato vine, crushed artichoke heart, and wild mountain rosemary with a crisp, lingering black-pepper finish.”
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Parcel Switcher Buttons + Explore Parcel Reserve CTA -->
+          <div class="pt-5 mt-5 border-t border-borderwarm space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-parcel-btn="la-loma" class="parcel-switch-btn py-2.5 px-2 rounded-lg bg-grove text-goldbright text-[11px] font-extrabold uppercase tracking-wider transition-colors">
+                01 La Loma
+              </button>
+              <button type="button" data-parcel-btn="valle-hondo" class="parcel-switch-btn py-2.5 px-2 rounded-lg bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm text-[11px] font-extrabold uppercase tracking-wider transition-colors">
+                02 Valle Hondo
+              </button>
+              <button type="button" data-parcel-btn="el-mirador" class="parcel-switch-btn py-2.5 px-2 rounded-lg bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm text-[11px] font-extrabold uppercase tracking-wider transition-colors">
+                03 El Mirador
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="addParcelBottleBtn"
+              class="w-full py-3 rounded-xl bg-terracotta hover:bg-grove text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-xs transition-colors"
+            >
+              ADD LA LOMA SINGLE-PARCEL RESERVE (€46.00) TO BAG
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. REGENERATIVE CUSTODIANSHIP (4 ANIMATED PROTOCOL CARDS) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b border-borderwarm">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-block">
+        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+          ECOLOGICAL PROTOCOL
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+          Regenerative Custodianship
+        </h2>
+        <p class="text-xs sm:text-sm font-semibold text-slateolive mt-2">
+          We reject monoculture and synthetic chemicals. Our farming treats the grove as a self-sustaining organism aligned with celestial and seasonal cycles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <article class="bg-ivory border border-borderwarm hover:border-emeraldmed rounded-2xl p-6 flex flex-col justify-between shadow-2xs transition-all hover:-translate-y-1 reveal-block">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emeraldmed/15 text-emeraldmed flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M12 22V12"></path>
+                <path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"></path>
+                <path d="M12 15c0-4 4-7 9-7 0 4-3 7-9 7z"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-emeraldmed block">PILLAR I</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-1">Zero Synthetics &amp; Living Soil</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              We have used zero herbicides, pesticides, or synthetic fertilizers across our groves for 28 years. Deep fungal mycorrhizal networks thrive undisturbed across every terrace.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-emeraldmed mt-5 pt-3 border-t border-borderwarm block">
+            ORGANIC PROTOCOL
+          </span>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-ivory border border-borderwarm hover:border-terracotta rounded-2xl p-6 flex flex-col justify-between shadow-2xs transition-all hover:-translate-y-1 reveal-block" style="transition-delay: 80ms;">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">PILLAR II</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-1">Cover Crops &amp; Sheep Flocks</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Wildflower clover, legumes, and native grasses prevent winter soil erosion, fix atmospheric nitrogen, and feed Segureña sheep herds that naturally graze and fertilize the land.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-terracotta mt-5 pt-3 border-t border-borderwarm block">
+            BIODIVERSITY INDEX 9.4/10
+          </span>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-ivory border border-borderwarm hover:border-grove rounded-2xl p-6 flex flex-col justify-between shadow-2xs transition-all hover:-translate-y-1 reveal-block" style="transition-delay: 160ms;">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-grove/10 text-grove flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-grove block">PILLAR III</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-1">Solar-Powered Gravity Mill</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              An expansive photovoltaic array on our Cortijo roof powers 100% of olive washing, centrifugation, and chilled nitrogen storage without fossil fuels.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-grove mt-5 pt-3 border-t border-borderwarm block">
+            100% RENEWABLE ENERGY
+          </span>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="bg-ivory border border-borderwarm hover:border-goldharvest rounded-2xl p-6 flex flex-col justify-between shadow-2xs transition-all hover:-translate-y-1 reveal-block" style="transition-delay: 240ms;">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-goldharvest/20 text-golddeep flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                <path d="M21 3v5h-5"></path>
+              </svg>
+            </div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-golddeep block">PILLAR IV</span>
+            <h3 class="font-display text-2xl font-bold text-grove mt-1">Circular Biomass &amp; Olive Pit Fuel</h3>
+            <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed">
+              Zero organic waste leaves the gate. Crushed olive pits fuel thermal water boilers, while composted pomace returns vital potassium to hillside terraces.
+            </p>
+          </div>
+          <span class="font-lab text-[10px] font-bold uppercase tracking-wider text-golddeep mt-5 pt-3 border-t border-borderwarm block">
+            ZERO-WASTE EXTRACTION
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. MILLING & EXTRACTION SCIENCE: WHY 3 HOURS IS THE DIFFERENCE + INTERACTIVE ARGON SVG CHART -->
+    <section id="extraction-science" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 border-b border-borderwarm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal-block">
+        <!-- Left Column: Master Miller Quote & Photorealistic Mill Photo (6 Cols) -->
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+            MILLING &amp; EXTRACTION SCIENCE
+          </span>
+
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-grove leading-[1.1]">
+            “Why 3 Hours is the difference between ordinary oil and <span class="italic text-goldharvest">liquid medicine.</span>”
+          </h2>
+
+          <div class="photo-frame mill-photo-stage relative aspect-[16/10] rounded-2xl border border-borderwarm shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=1000&q=85"
+              alt="Master Miller inspecting cold-pressed extra virgin olive oil flow at 20.5°C"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x560/0E2014/E5A93B?text=Master+Miller+Cold+Extraction';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-grovedeep/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-ivory">
+              <span class="font-lab text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-goldbright">
+                MASTER MILLER • COLD MALAXATION AT 20.5°C
+              </span>
+              <span class="px-2.5 py-0.5 rounded bg-grove/90 border border-goldharvest/40 font-lab text-[10px] font-bold">
+                BATCH #04
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm font-medium text-slateolive leading-relaxed">
+            The instant an olive is detached from the branch, enzymatic oxidation begins. We built our private extraction mill directly inside the geographic center of our parcels, cutting transport from hand-harvesting to cold malaxation to under <strong class="font-extrabold text-grove">180 minutes</strong>.
+          </p>
+
+          <blockquote class="bg-alabaster border border-borderwarm border-l-4 border-l-goldharvest rounded-xl p-4 sm:p-5">
+            <p class="font-display text-base sm:text-lg font-bold italic text-grove leading-snug">
+              “We sacrifice 35% of potential oil volume by picking green in early October, but what remains is not mere cooking fat—it is an antioxidant concentrate of rare bio-available vitality.”
+            </p>
+            <footer class="font-lab text-[10px] font-bold uppercase tracking-wider text-terracotta mt-2">
+              — MATEO VELASCO, HEAD MASTER MILLER • CORTIJO DE LAS OLIVAS
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Right Column: Interactive Cold Extraction Under Argon Shield Chart Card (6 Cols) -->
+        <div class="lg:col-span-6 bg-ivory border border-borderwarm rounded-2xl p-6 sm:p-7 shadow-xs flex flex-col justify-between space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">
+                THERMAL &amp; OXIDATIVE KINETICS
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-black text-grove mt-0.5">
+                Cold Extraction Under Argon Shield
+              </h3>
+            </div>
+            <span class="px-3 py-1.5 rounded-lg bg-grove text-goldbright font-lab text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+              MAX 20.5°C CERTIFIED
+            </span>
+          </div>
+
+          <p class="text-xs font-medium text-slateolive leading-relaxed">
+            Paste temperatures never exceed <strong class="font-bold text-grove">20.5°C</strong>, preserving volatile green-leaf esters. Our closed-circuit malaxers flood with food-grade argon gas, eliminating <strong class="font-bold text-terracotta">99.6%</strong> of atmospheric oxygen.
+          </p>
+
+          <!-- Interactive Timeline Scrubber + Live Readout -->
+          <div class="bg-alabaster border border-borderwarm rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold uppercase tracking-wider text-grove">
+                POST-HARVEST DELAY INSPECTOR: <span id="timeHorizonLabel" class="font-lab text-terracotta">3 Hours (Cortijo Standard)</span>
+              </span>
+              <span class="font-lab text-[11px] font-bold text-emeraldmed">
+                Retention: <span id="cortijoRetentionVal">710 mg/kg</span> vs <span id="industrialRetentionVal" class="text-terracotta">590 mg/kg</span>
+              </span>
+            </div>
+
+            <input
+              id="extractionTimeSlider"
+              type="range"
+              min="0"
+              max="5"
+              step="1"
+              value="1"
+              aria-label="Inspect polyphenol retention over post-harvest hours"
+              class="w-full accent-grove cursor-pointer"
+            />
+            <div class="flex justify-between font-lab text-[10px] font-bold text-slateolive">
+              <span>0h (Tree)</span>
+              <span class="text-grove">3h (Cortijo)</span>
+              <span>6h</span>
+              <span>12h</span>
+              <span>24h</span>
+              <span>48h (Industrial)</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Line Chart -->
+          <div class="bg-parchment border border-borderwarm rounded-xl p-4">
+            <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slateolive mb-2">
+              <span>POLYPHENOL RETENTION (MG/KG)</span>
+              <span>0H TO 48H DECAY CURVE</span>
+            </div>
+
+            <svg id="argonChartSvg" viewBox="0 0 460 210" class="w-full h-auto overflow-visible" role="img" aria-label="Polyphenol retention line chart comparing Cortijo cold press vs conventional industrial milling">
+              <!-- Horizontal Reference Grid -->
+              <line x1="42" y1="24" x2="440" y2="24" stroke="#DCD2BE" stroke-width="1" />
+              <line x1="42" y1="68" x2="440" y2="68" stroke="#DCD2BE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="42" y1="112" x2="440" y2="112" stroke="#DCD2BE" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="42" y1="156" x2="440" y2="156" stroke="#DCD2BE" stroke-width="1" />
+
+              <!-- Y-Axis Labels -->
+              <text x="36" y="28" text-anchor="end" class="font-lab fill-slateolive text-[9px] font-bold">750</text>
+              <text x="36" y="72" text-anchor="end" class="font-lab fill-slateolive text-[9px] font-bold">550</text>
+              <text x="36" y="116" text-anchor="end" class="font-lab fill-slateolive text-[9px] font-bold">350</text>
+              <text x="36" y="160" text-anchor="end" class="font-lab fill-slateolive text-[9px] font-bold">150</text>
+
+              <!-- X-Axis Time Labels -->
+              <text x="50" y="176" text-anchor="middle" class="font-lab fill-slateolive text-[9px] font-bold">0h</text>
+              <text x="128" y="176" text-anchor="middle" class="font-lab fill-grove text-[9px] font-bold">3h</text>
+              <text x="206" y="176" text-anchor="middle" class="font-lab fill-slateolive text-[9px] font-bold">6h</text>
+              <text x="284" y="176" text-anchor="middle" class="font-lab fill-slateolive text-[9px] font-bold">12h</text>
+              <text x="362" y="176" text-anchor="middle" class="font-lab fill-slateolive text-[9px] font-bold">24h</text>
+              <text x="436" y="176" text-anchor="middle" class="font-lab fill-slateolive text-[9px] font-bold">48h</text>
+
+              <!-- Shaded Cortijo Advantage Area -->
+              <polygon
+                points="50,28 128,33 206,42 284,54 362,68 436,80 436,146 362,124 284,98 206,74 128,58 50,28"
+                fill="rgba(29, 92, 56, 0.12)"
+              />
+
+              <!-- Conventional Industrial Decay Line (> 24 hrs) -->
+              <polyline
+                fill="none"
+                stroke="#9C3D22"
+                stroke-width="2.5"
+                stroke-dasharray="5 4"
+                points="50,28 128,58 206,74 284,98 362,124 436,146"
+              />
+
+              <!-- Cortijo Cold-Press Line (< 3 hrs + Argon Shield) -->
+              <polyline
+                fill="none"
+                stroke="#0E2014"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                points="50,28 128,33 206,42 284,54 362,68 436,80"
+              />
+
+              <!-- Interactive Vertical Marker Line & Active Nodes -->
+              <line id="chartMarkerLine" x1="128" y1="20" x2="128" y2="160" stroke="#D48C1C" stroke-width="1.8" stroke-dasharray="3 2" />
+              <circle id="chartCortijoDot" cx="128" cy="33" r="5.5" fill="#0E2014" stroke="#E5A93B" stroke-width="2" />
+              <circle id="chartIndustrialDot" cx="128" cy="58" r="5" fill="#9C3D22" stroke="#FFFFFF" stroke-width="1.5" />
+            </svg>
+
+            <!-- Chart Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-borderwarm text-[11px] font-bold">
+              <span class="inline-flex items-center gap-2 text-grove">
+                <span class="w-3 h-1 bg-grove rounded-full"></span>
+                Cortijo Cold-Press (&lt; 3 hrs + Argon)
+              </span>
+              <span class="inline-flex items-center gap-2 text-terracotta">
+                <span class="w-3 h-1 bg-terracotta rounded-full"></span>
+                Conventional Industrial (&gt; 24 hrs)
+              </span>
+            </div>
+          </div>
+
+          <!-- 2 Bottom Technical Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-emeraldmed/15 text-emeraldmed flex items-center justify-center font-lab font-bold text-xs shrink-0">
+                0.0%
+              </span>
+              <div>
+                <span class="text-xs font-extrabold text-grove block">Zero Thermal Oxidation</span>
+                <span class="text-[11px] font-medium text-slateolive">Cold-water jacketed steel drums</span>
+              </div>
+            </div>
+
+            <div class="bg-alabaster border border-borderwarm rounded-xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-lg bg-goldharvest/20 text-golddeep flex items-center justify-center font-lab font-bold text-xs shrink-0">
+                Ar99
+              </span>
+              <div>
+                <span class="text-xs font-extrabold text-grove block">Argon Inert Blanket</span>
+                <span class="text-[11px] font-medium text-slateolive">99.6% oxygen displacement</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PRIVATE ESTATE RESIDENCIES (MULTI-CARD CAROUSEL + VIEW ALL GRID + 8 EXPERIENCES) -->
+    <section id="estate-residencies" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 border-b border-borderwarm">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 reveal-block">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+            HOSPITALITY &amp; IMMERSION
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-grove mt-1">
+            Private Estate <span class="italic text-goldharvest">Residencies</span>
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-slateolive mt-2 max-w-2xl">
+            We welcome a strictly limited number of guests each season to walk our terraces, taste fresh oil off the decanter, and experience harvest alongside our master millers.
+          </p>
+        </div>
+
+        <!-- Category Filters, Autoplay, View Switcher & Slide Arrows -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="residencyCategoryTabs" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter estate residencies">
+            <button type="button" data-cat="all" class="res-cat-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-grove text-goldbright shadow-2xs transition-all">
+              All Experiences (8)
+            </button>
+            <button type="button" data-cat="harvest" class="res-cat-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm transition-all">
+              Harvest &amp; Milling
+            </button>
+            <button type="button" data-cat="culinary" class="res-cat-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm transition-all">
+              Culinary &amp; Tasting
+            </button>
+            <button type="button" data-cat="lodging" class="res-cat-btn px-3.5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm transition-all">
+              Cellar &amp; Lodging
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="resAutoplayBtn"
+            class="px-3.5 py-2 rounded-full bg-alabaster hover:bg-grove text-grove hover:text-ivory border border-borderwarm text-[11px] font-extrabold uppercase tracking-wider transition-colors"
+          >
+            Autoplay: ON
+          </button>
+
+          <div class="inline-flex rounded-full bg-alabaster p-1 border border-borderwarm">
+            <button type="button" id="resViewCarouselBtn" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-grove text-ivory transition-colors">
+              Carousel
+            </button>
+            <button type="button" id="resViewGridBtn" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-grove hover:text-terracotta transition-colors">
+              View All
+            </button>
+          </div>
+
+          <div id="resCarouselArrows" class="flex items-center gap-1.5">
+            <button type="button" id="resPrevBtn" aria-label="Previous residency experiences" class="w-9 h-9 rounded-full bg-ivory hover:bg-grove text-grove hover:text-ivory border border-borderwarm flex items-center justify-center font-bold transition-colors disabled:opacity-40">
+              ←
+            </button>
+            <button type="button" id="resNextBtn" aria-label="Next residency experiences" class="w-9 h-9 rounded-full bg-grove hover:bg-terracotta text-ivory flex items-center justify-center font-bold transition-colors disabled:opacity-40">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel / Grid Viewport -->
+      <div id="residenciesViewport" class="relative overflow-hidden py-1">
+        <div id="residenciesTrack" class="carousel-track -mx-2.5">
+          <!-- 8 Populated Residency Cards Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Carousel Pagination Dots & Range Indicator -->
+      <div id="residenciesFooter" class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div id="residenciesDots" class="flex items-center gap-2"></div>
+        <span id="residenciesRangeText" class="font-lab text-xs font-bold text-slateolive">
+          Showing 1–4 of 8 Estate Residencies
+        </span>
+      </div>
+    </section>
+
+    <!-- 7. RESERVE YOUR TERROIR PILGRIMAGE (INTERACTIVE CONCIERGE BOOKING CARD) -->
+    <section id="pilgrimage-booking" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 border-b border-borderwarm">
+      <div class="bg-alabaster border border-borderwarm rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 reveal-block">
+        <!-- Left Concierge Info Column (5 Cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta block">
+              DIRECT CONCIERGE BOOKING
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl font-black text-grove leading-[1.08]">
+              Reserve Your <span class="italic text-goldharvest">Terroir</span> Pilgrimage
+            </h2>
+            <p class="text-xs sm:text-sm font-medium text-slateolive leading-relaxed">
+              To preserve tranquility across our terraces, we limit daily entries to a maximum of 12 guests across all private experiences. Our concierge will respond within 24 hours to confirm your itinerary.
+            </p>
+          </div>
+
+          <!-- Direct Mill Reception Address Card -->
+          <div class="bg-ivory border border-borderwarm rounded-2xl p-5 space-y-3 shadow-2xs">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-terracottalight text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"></path>
+                  <circle cx="12" cy="11" r="2.2"></circle>
+                </svg>
+              </span>
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">
+                  DIRECT MILL RECEPTION
+                </span>
+                <p class="font-display text-lg font-bold text-grove mt-0.5">
+                  Cortijo de las Olivas
+                </p>
+                <p class="text-xs font-semibold text-slateolive mt-0.5 leading-relaxed">
+                  Carretera Priego–Almedinilla km 4.2, 14800 Priego de Córdoba, Córdoba, Spain
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-borderwarm flex flex-wrap items-center justify-between gap-2 font-lab text-[11px] font-bold text-grove">
+              <span>MON–SAT • 08:30 – 18:30 CET</span>
+              <span class="text-terracotta">+34 957 54 88 10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Reservation Form (7 Cols) -->
+        <div class="lg:col-span-7 bg-ivory border border-borderwarm rounded-2xl p-6 sm:p-8 shadow-2xs">
+          <form id="pilgrimageBookingForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookingExperienceSelect" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  SELECTED EXPERIENCE
+                </label>
+                <select
+                  id="bookingExperienceSelect"
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-extrabold text-grove focus:outline-none focus:border-grove cursor-pointer"
+                >
+                  <!-- Populated with all 8 residencies -->
+                </select>
+              </div>
+
+              <div>
+                <label for="bookingDateInput" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  PREFERRED DATE
+                </label>
+                <input
+                  id="bookingDateInput"
+                  type="date"
+                  required
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-bold text-grove focus:outline-none focus:border-grove"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="bookingPartySelect" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  PARTY SIZE
+                </label>
+                <select
+                  id="bookingPartySelect"
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-bold text-grove focus:outline-none focus:border-grove cursor-pointer"
+                >
+                  <option value="2">2 Guests</option>
+                  <option value="1">1 Guest (Solo Sommelier)</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests (Private Group)</option>
+                  <option value="8">8 Guests (Full Estate Table)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="bookingLangSelect" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  PREFERRED LANGUAGE
+                </label>
+                <select
+                  id="bookingLangSelect"
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-bold text-grove focus:outline-none focus:border-grove cursor-pointer"
+                >
+                  <option value="English">English</option>
+                  <option value="Español">Español (Castellano)</option>
+                  <option value="Français">Français</option>
+                  <option value="Deutsch">Deutsch</option>
+                </select>
+              </div>
+
+              <div class="bg-alabaster border border-borderwarm rounded-xl px-3.5 py-2.5 flex flex-col justify-center">
+                <span class="text-[9px] font-extrabold uppercase tracking-[0.14em] text-slateolive">ESTIMATED ESTIMATE</span>
+                <span id="bookingEstimateDisplay" class="font-lab text-base font-bold text-terracotta mt-0.5">€290.00</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="bookingFullNameInput" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  LEAD GUEST FULL NAME
+                </label>
+                <input
+                  id="bookingFullNameInput"
+                  type="text"
+                  required
+                  placeholder="Elena Mendoza"
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-semibold text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+                />
+              </div>
+
+              <div>
+                <label for="bookingEmailInput" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                  EMAIL CORRESPONDENCE
+                </label>
+                <input
+                  id="bookingEmailInput"
+                  type="email"
+                  required
+                  placeholder="elena@culinaryhouse.com"
+                  class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-3 text-xs font-semibold text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="bookingNotesInput" class="block text-[10px] font-extrabold uppercase tracking-[0.14em] text-grove mb-1.5">
+                DIETARY &amp; ACCESSIBILITY NOTES
+              </label>
+              <textarea
+                id="bookingNotesInput"
+                rows="3"
+                placeholder="Share any food allergies, helicopter/driver arrival timing, or specific cultivars you wish to taste..."
+                class="w-full bg-parchment border border-borderwarm rounded-xl px-3.5 py-2.5 text-xs font-medium text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+              ></textarea>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p class="text-[11px] font-medium text-slateolive">
+                No immediate charge. Concierge confirms availability within 24 hours.
+              </p>
+              <button
+                type="submit"
+                class="px-7 py-3.5 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-md transition-all active:scale-95 shrink-0"
+              >
+                REQUEST RESERVATION →
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ORIGIN TRUST BADGES STRIP -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-borderwarm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-terracotta/15 text-terracotta font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            DOP
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">DOP Priego de Córdoba</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              Protected Designation of Origin guaranteeing high-altitude mountain harvests and strict sensory thresholds.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-emeraldmed/15 text-emeraldmed font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            BIO
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">Certified Organic Bio</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              100% chemical-free cold extraction &amp; regenerative polyculture soil stewardship across Sierra Subbética.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 bg-ivory border border-borderwarm rounded-xl p-5">
+          <span class="w-11 h-11 rounded-xl bg-goldharvest/20 text-golddeep font-lab font-bold text-xs flex items-center justify-center shrink-0">
+            DEM
+          </span>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-[0.12em] text-grove">Demeter Biodynamic</h3>
+            <p class="text-xs font-medium text-slateolive mt-1 leading-relaxed">
+              Cultivated strictly in harmony with astronomical lunar calendars and self-sustaining grove biodiversity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="site-page-interlinks"></section>
+  </main>
+
+  <!-- 9. 4-COLUMN EDITORIAL FOOTER -->
+  <footer class="bg-parchment text-ink pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-borderwarm">
+        <!-- Col 1: Brand & Address (4 Cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-display text-3xl font-black text-grove">Oil &amp; Olive</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-terracotta">• ESTATE HARVEST</span>
+          </div>
+          <p class="text-xs font-medium text-slateolive leading-relaxed">
+            An artisanal Mediterranean estate and culinary house devoted to cold-extracted, high-polyphenol monovarietals sourced from century-old Andalusian groves.
+          </p>
+          <div class="pt-2">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-terracotta block">ESTATE PROVENANCE</span>
+            <p class="font-display text-lg font-bold text-grove mt-0.5">Cortijo de las Olivas, Sierra Subbética, Spain</p>
+            <p class="text-[11px] font-semibold text-slateolive">Elevation 720m • Harvest Method: Early Hand-Selection</p>
+          </div>
+        </div>
+
+        <!-- Col 2: Newsletter Signup (4 Cols) -->
+        <div class="lg:col-span-4 space-y-3">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-terracotta block">THE GROVE DISPATCH</span>
+          <h3 class="font-display text-2xl font-bold text-grove">
+            Reserve Allocations &amp; Tasting Notes
+          </h3>
+          <p class="text-xs font-medium text-slateolive leading-relaxed">
+            Receive exclusive quarterly cellar releases, early-harvest notices, and seasonal residency invitations.
+          </p>
+          <form id="footerDispatchForm" class="pt-1">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <label for="dispatchEmailInput" class="sr-only">Email address</label>
+              <input
+                id="dispatchEmailInput"
+                type="email"
+                required
+                placeholder="Enter your correspondence email"
+                class="flex-1 bg-ivory border border-borderwarm rounded-lg px-3.5 py-2.5 text-xs font-semibold text-ink placeholder:text-slateolive focus:outline-none focus:border-grove"
+              />
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-grove hover:bg-terracotta text-ivory text-[11px] font-extrabold uppercase tracking-wider transition-colors shrink-0">
+                JOIN LEDGER →
+              </button>
+            </div>
+            <p id="dispatchConfirmedMsg" class="hidden text-xs font-bold text-emeraldmed mt-2">
+              ✓ Subscribed — Added to The Grove Dispatch allocation ledger.
+            </p>
+          </form>
+        </div>
+
+        <!-- Col 3: THE MILL & CELLAR Links (2 Cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-grove mb-3.5">THE MILL &amp; CELLAR</h4>
+          <ul class="space-y-2.5 text-xs font-semibold text-slateolive">
+            <li><a href="#terroir-ledger" class="hover:text-grove">Picual Reserve</a></li>
+            <li><a href="#terroir-ledger" class="hover:text-grove">Hojiblanca Delicata</a></li>
+            <li><a href="#terroir-ledger" class="hover:text-grove">Centenario Coupage</a></li>
+            <li><a href="#extraction-science" class="hover:text-grove">Argon Extraction</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: EXPERIENCES Links (2 Cols) -->
+        <div class="lg:col-span-2">
+          <h4 class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-grove mb-3.5">EXPERIENCES</h4>
+          <ul class="space-y-2.5 text-xs font-semibold text-slateolive">
+            <li><a href="#estate-residencies" class="hover:text-grove">Terroir &amp; Science</a></li>
+            <li><a href="#estate-residencies" class="hover:text-grove">Mill Lunch &amp; Walk</a></li>
+            <li><a href="#estate-residencies" class="hover:text-grove">Harvest Masterclass</a></li>
+            <li><a href="#pilgrimage-booking" class="hover:text-grove">Private Estate Visits</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-semibold text-slateolive">
+        <p>© 2026 Oil &amp; Olive Artisanal Estate S.L. All rights reserved.</p>
+        <div class="flex items-center gap-6 uppercase">
+          <a href="#top" class="hover:text-grove">Privacy &amp; Terms</a>
+          <a href="#extraction-science" class="hover:text-grove">Soil Sustainability</a>
+          <a href="#terroir-ledger" class="hover:text-grove">Analysis Certificates</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESERVATION CONFIRMATION RECEIPT MODAL -->
+  <div id="bookingReceiptBackdrop" class="backdrop-layer fixed inset-0 z-50 bg-grovedeep/70 backdrop-blur-xs flex items-center justify-center p-4" aria-hidden="true">
+    <div role="dialog" aria-modal="true" aria-labelledby="bookingReceiptHeading" class="dialog-panel bg-parchment border border-goldharvest/60 rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderwarm">
+        <span class="font-lab text-[11px] font-bold uppercase tracking-wider text-emeraldmed">CONCIERGE DOSSIER LOGGED</span>
+        <button type="button" id="closeReceiptModalBtn" aria-label="Close receipt" class="w-8 h-8 rounded-full bg-alabaster hover:bg-grove text-grove hover:text-ivory font-bold">✕</button>
+      </div>
+      <h3 id="bookingReceiptHeading" class="font-display text-2xl sm:text-3xl font-black text-grove mt-3">
+        Pilgrimage Request Received
+      </h3>
+      <p id="bookingReceiptBody" class="text-xs sm:text-sm font-medium text-slateolive mt-2 leading-relaxed"></p>
+      <div id="bookingReceiptSummary" class="mt-4 bg-alabaster border border-borderwarm rounded-xl p-4 space-y-1.5 text-xs font-bold text-grove"></div>
+      <button type="button" id="ackReceiptBtn" class="mt-5 w-full py-3 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-wider transition-colors">
+        RETURN TO GROVES &amp; TERROIR
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CELLAR BAG DRAWER -->
+  <div id="bagDrawerBackdrop" class="backdrop-layer fixed inset-0 z-50 bg-grovedeep/65 backdrop-blur-xs" aria-hidden="true"></div>
+  <aside id="bagDrawerPanel" aria-label="Cellar shopping bag" class="drawer-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-parchment border-l border-goldharvest/50 shadow-2xl flex flex-col">
+    <div class="px-6 py-5 bg-grove text-ivory flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-goldbright">COLD-CHAIN CELLAR PARCEL</span>
+        <h2 class="font-display text-2xl font-bold text-ivory">Your Cellar Bag</h2>
+      </div>
+      <button type="button" id="closeBagDrawerBtn" aria-label="Close bag" class="w-9 h-9 rounded-full bg-grovedeep text-goldbright hover:bg-terracotta hover:text-ivory font-bold">✕</button>
+    </div>
+
+    <div class="px-6 py-3.5 bg-alabaster border-b border-borderwarm text-xs">
+      <p id="bagShippingMsg" class="font-bold text-grove"></p>
+      <div class="w-full h-2 bg-ivory rounded-full overflow-hidden mt-2 border border-borderwarm">
+        <div id="bagShippingFill" class="h-full bg-gradient-to-r from-emeraldmed to-goldharvest transition-all duration-500 rounded-full" style="width: 66%;"></div>
+      </div>
+    </div>
+
+    <div id="bagItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-borderwarm"></div>
+
+    <div class="p-6 bg-ivory border-t border-borderwarm space-y-4">
+      <div class="space-y-2 text-xs font-bold">
+        <div class="flex justify-between text-slateolive">
+          <span>Thermal Cold-Chain Transit</span>
+          <span id="bagShippingFee" class="font-lab text-grove">€12.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-grove pt-2 border-t border-borderwarm">
+          <span>Estimated Cellar Total</span>
+          <span id="bagTotalAmount" class="font-lab text-lg text-terracotta">€92.00</span>
+        </div>
+      </div>
+
+      <button type="button" id="bagCheckoutBtn" class="w-full py-3.5 rounded-xl bg-grove hover:bg-terracotta text-ivory text-xs font-extrabold uppercase tracking-[0.14em] shadow-sm transition-all">
+        COMPLETE CELLAR ALLOCATION
+      </button>
+      <p id="bagCheckoutNotice" class="hidden text-xs font-bold text-emeraldmed text-center">
+        ✓ Cellar parcel reserved in preview. No payment was processed.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. MICRO-PARCEL DATA (3 SINGLE-ESTATE TERROIR PARCELS)
+      // =====================================================================
+      const MICRO_PARCELS = {
+        'la-loma': {
+          id: 'la-loma',
+          badge: 'PARCEL 01 • UPPER TERRACE',
+          elevation: '720m Elevation • 14.2 Hectares',
+          title: 'Parcela La Loma',
+          desc: 'Situated on the highest wind-swept limestone crest, La Loma is home to our oldest three-century Picual olive trees. Minimal soil moisture forces deep root penetration into Cretaceous chalk, yielding extraordinary polyphenol density and electric green-tomato aromatics.',
+          cultivar: '90% Picual, 10% Hojiblanca',
+          age: '320+ Years',
+          soil: 'Cretaceous Calcite & Marl',
+          aspect: 'South-Southeast Facing',
+          sensory: '“Aggressive green tomato vine, crushed artichoke heart, and wild mountain rosemary with a crisp, lingering black-pepper finish.”',
+          bottleTitle: 'Parcela La Loma Single-Terrace Picual (500ml)',
+          bottlePrice: 46.00,
+          ctaLabel: 'ADD LA LOMA SINGLE-PARCEL RESERVE (€46.00) TO BAG'
+        },
+        'valle-hondo': {
+          id: 'valle-hondo',
+          badge: 'PARCEL 02 • SHELTERED BASIN',
+          elevation: '540m Elevation • 18.6 Hectares',
+          title: 'Parcela Valle Hondo',
+          desc: 'Nestled in a cool thermal basin shaded by holm oaks, Valle Hondo retains morning mountain dew longer into autumn. Slower fruit ripening produces a remarkably balanced, silky Hojiblanca expression with crisp orchard fruit and sweet almond length.',
+          cultivar: '85% Hojiblanca, 15% Picudo',
+          age: '180+ Years',
+          soil: 'Alluvial Clay-Loam & Limestone',
+          aspect: 'East-Northeast Shelter',
+          sensory: '“Crisp green apple, wild thyme blossom, and fresh sweet almond with a velvety mid-palate and gentle warm spice.”',
+          bottleTitle: 'Parcela Valle Hondo Single-Basin Hojiblanca (500ml)',
+          bottlePrice: 44.00,
+          ctaLabel: 'ADD VALLE HONDO SINGLE-PARCEL RESERVE (€44.00) TO BAG'
+        },
+        'el-mirador': {
+          id: 'el-mirador',
+          badge: 'PARCEL 03 • SUNLIT ESCARPMENT',
+          elevation: '610m Elevation • 11.4 Hectares',
+          title: 'Parcela El Mirador',
+          desc: 'Commanding panoramic views across the Priego valley, El Mirador benefits from constant mountain breezes and abundant afternoon sun. Its terraced groves yield vibrant, aromatic olives prized for luminous gold color and complex herbal structure.',
+          cultivar: '70% Picual, 30% Arbequina',
+          age: '240+ Years',
+          soil: 'Dolomitic Limestone & Iron Marl',
+          aspect: 'Southwest Escarpment',
+          sensory: '“Ripe fig leaf, green banana peel, and crushed fennel frond with harmonious bitterness and bright citrus clarity.”',
+          bottleTitle: 'Parcela El Mirador Single-Ridge Coupage (500ml)',
+          bottlePrice: 45.00,
+          ctaLabel: 'ADD EL MIRADOR SINGLE-PARCEL RESERVE (€45.00) TO BAG'
+        }
+      };
+
+      // =====================================================================
+      // 2. 8 POPULATED PRIVATE ESTATE RESIDENCIES (PHOTOREALISTIC)
+      // =====================================================================
+      const RESIDENCIES = [
+        {
+          id: 'olive-mill-lunch-walk',
+          title: 'Olive Mill Lunch & Grove Walk',
+          category: 'culinary',
+          duration: '3 HOURS',
+          price: 145,
+          priceLabel: '€145 / GUEST',
+          badge: '3 HOURS • €145',
+          subtitle: 'Guided walk through 300-year terraces followed by a 4-course tasting lunch paired with fresh cold-pressed oils.',
+          image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/E5A93B?text=Olive+Mill+Lunch'
+        },
+        {
+          id: 'estate-picnic-sunset',
+          title: 'Estate Picnic & Sunset Tasting',
+          category: 'culinary',
+          duration: '2.5 HOURS',
+          price: 110,
+          priceLabel: '€110 / GUEST',
+          badge: '2.5 HOURS • €110',
+          subtitle: 'Private linen picnic laid beneath ancient olive canopies at El Mirador with artisanal cheeses, sourdough, and varietal flights.',
+          image: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/9C3D22/FBF8F1?text=Estate+Sunset+Picnic'
+        },
+        {
+          id: 'early-harvest-masterclass',
+          title: 'Early Harvest Masterclass',
+          category: 'harvest',
+          duration: 'FULL DAY',
+          price: 290,
+          priceLabel: '€290 / GUEST',
+          badge: 'FULL DAY • €290',
+          subtitle: 'Join our dawn picking crew in October, follow your harvest into the argon-shielded mill, and bottle your own unfiltered batch.',
+          image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/1D5C38/FBF8F1?text=Harvest+Masterclass'
+        },
+        {
+          id: 'private-cellar-cask-tasting',
+          title: 'Private Cellar & Cask Tasting',
+          category: 'lodging',
+          duration: '2 HOURS',
+          price: 165,
+          priceLabel: '€165 / GUEST',
+          badge: '2 HOURS • €165',
+          subtitle: 'Descend into our subterranean nitrogen-inert vault to sample unblended parcel lots straight from stainless steel amphorae.',
+          image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/D48C1C?text=Private+Cellar+Tasting'
+        },
+        {
+          id: 'cortijo-overnight-stay',
+          title: 'Three-Century Cortijo Overnight Stay',
+          category: 'lodging',
+          duration: '2 NIGHTS',
+          price: 680,
+          priceLabel: '€680 / SUITE',
+          badge: '2 NIGHTS • €680',
+          subtitle: 'Two nights in our restored 18th-century stone farmhouse overlooking La Loma, inclusive of dawn harvest breakfast and cellar access.',
+          image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/0E2014/E5A93B?text=Cortijo+Overnight+Stay'
+        },
+        {
+          id: 'master-blender-sommelier-lab',
+          title: 'Master Blender & Sommelier Lab',
+          category: 'harvest',
+          duration: '4 HOURS',
+          price: 220,
+          priceLabel: '€220 / GUEST',
+          badge: '4 HOURS • €220',
+          subtitle: 'Work alongside our head sensory panel in blue tasting glasses to compose and custom-seal your personal coupage cuvée.',
+          image: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/1D5C38/FBF8F1?text=Sommelier+Lab'
+        },
+        {
+          id: 'andalusian-fire-gastronomy',
+          title: 'Andalusian Fire & Olive Gastronomy Dinner',
+          category: 'culinary',
+          duration: 'EVENING',
+          price: 195,
+          priceLabel: '€195 / GUEST',
+          badge: 'EVENING • €195',
+          subtitle: 'Candlelit six-course open-hearth supper cooked over pruned olive wood embers, highlighting each micro-parcel harvest.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/9C3D22/FBF8F1?text=Fire+Gastronomy+Dinner'
+        },
+        {
+          id: 'spring-blossom-pruning',
+          title: 'Spring Blossom & Pruning Immersion',
+          category: 'harvest',
+          duration: 'HALF DAY',
+          price: 135,
+          priceLabel: '€135 / GUEST',
+          badge: 'HALF DAY • €135',
+          subtitle: 'Explore regenerative dry-farming, wildflower cover crops, and traditional canopy pruning with our master agronomist.',
+          image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/1D5C38/E5A93B?text=Spring+Blossom+Walk'
+        }
+      ];
+
+      // =====================================================================
+      // 3. STATE & TOAST HELPER
+      // =====================================================================
+      const state = {
+        activeParcel: 'la-loma',
+        resCategory: 'all',
+        resSearch: '',
+        resView: 'carousel', // 'carousel' | 'grid'
+        resIndex: 0,
+        resPerView: 4,
+        resAutoplay: true,
+        bag: [
+          {
+            id: 'picual-batch-04',
+            title: 'Early Harvest Monovarietal Picual (500ml)',
+            spec: 'Batch #04 • 710 mg/kg Polyphenols',
+            price: 42.00,
+            image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=240&q=80',
+            qty: 1
+          },
+          {
+            id: 'hojiblanca-reserva',
+            title: 'Hojiblanca Reserva Familiar (500ml)',
+            spec: 'DOP Priego de Córdoba • 540 mg/kg',
+            price: 38.00,
+            image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=240&q=80',
+            qty: 1
+          }
+        ]
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function eur(n) {
+        return '€' + Number(n).toFixed(2);
+      }
+
+      const toastBanner = document.getElementById('toastBanner');
+      const toastBannerText = document.getElementById('toastBannerText');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastBannerText.textContent = msg;
+        toastBanner.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toastBanner.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+          toastBanner.classList.remove('translate-y-0', 'opacity-100');
+        }, 2800);
+      }
+
+      // =====================================================================
+      // 4. HERO 3D PERSPECTIVE TILT (+/- 4 DEG) & GOLDEN BOTANICAL CANVAS
+      // =====================================================================
+      const hero3dStage = document.getElementById('hero3dStage');
+      if (hero3dStage && !reducedMotion) {
+        hero3dStage.addEventListener('mousemove', (e) => {
+          const rect = hero3dStage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          hero3dStage.style.transform = `rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 8).toFixed(2)}deg)`;
+        });
+        hero3dStage.addEventListener('mouseleave', () => {
+          hero3dStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      const botanicalCanvas = document.getElementById('botanicalGoldCanvas');
+      if (botanicalCanvas && !reducedMotion) {
+        const ctx = botanicalCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeBotanical() {
+          botanicalCanvas.width = botanicalCanvas.offsetWidth;
+          botanicalCanvas.height = botanicalCanvas.offsetHeight;
+        }
+
+        function initParticles() {
+          particles = Array.from({ length: 20 }, () => ({
+            x: Math.random() * botanicalCanvas.width,
+            y: Math.random() * botanicalCanvas.height,
+            r: 1.8 + Math.random() * 2.8,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: -0.15 - Math.random() * 0.25,
+            alpha: 0.22 + Math.random() * 0.3
+          }));
+        }
+
+        function tickBotanical() {
+          ctx.clearRect(0, 0, botanicalCanvas.width, botanicalCanvas.height);
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = botanicalCanvas.height + 10;
+              p.x = Math.random() * botanicalCanvas.width;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(229, 169, 59, ${p.alpha})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(tickBotanical);
+        }
+
+        window.addEventListener('load', () => {
+          resizeBotanical();
+          initParticles();
+          tickBotanical();
+        });
+        window.addEventListener('resize', resizeBotanical);
+      }
+
+      // =====================================================================
+      // 5. INTERACTIVE 3D TOPOGRAPHIC MICRO-PARCEL MAP & DOSSIER SYNC
+      // =====================================================================
+      const topoMapInner = document.getElementById('topoMapInner');
+      const toggleTopo3dBtn = document.getElementById('toggleTopo3dBtn');
+      const mapParcels = document.querySelectorAll('.parcel-poly');
+      const parcelSwitchBtns = document.querySelectorAll('.parcel-switch-btn');
+      const parcelLegendBtns = document.querySelectorAll('.parcel-legend-btn');
+      const addParcelBottleBtn = document.getElementById('addParcelBottleBtn');
+
+      toggleTopo3dBtn.addEventListener('click', () => {
+        const isIso = topoMapInner.classList.toggle('isometric-view');
+        toggleTopo3dBtn.textContent = isIso ? '3D Tilt: ON' : '3D Tilt: FLAT';
+      });
+
+      function selectMicroParcel(parcelKey) {
+        const data = MICRO_PARCELS[parcelKey];
+        if (!data) return;
+        state.activeParcel = parcelKey;
+
+        // Update Dossier Text
+        document.getElementById('parcelDossierBadge').textContent = data.badge;
+        document.getElementById('parcelDossierElevation').textContent = data.elevation;
+        document.getElementById('parcelDossierTitle').textContent = data.title;
+        document.getElementById('parcelDossierDesc').textContent = data.desc;
+        document.getElementById('parcelCultivarVal').textContent = data.cultivar;
+        document.getElementById('parcelAgeVal').textContent = data.age;
+        document.getElementById('parcelSoilVal').textContent = data.soil;
+        document.getElementById('parcelAspectVal').textContent = data.aspect;
+        document.getElementById('parcelSensoryQuote').textContent = data.sensory;
+        addParcelBottleBtn.textContent = data.ctaLabel;
+
+        // Highlight Map SVG Polygons
+        mapParcels.forEach(poly => {
+          const isMatch = poly.dataset.parcel === parcelKey;
+          poly.classList.toggle('active-parcel', isMatch);
+          const shape = poly.querySelector('polygon');
+          const label = poly.querySelectorAll('text')[1];
+          if (shape) {
+            shape.setAttribute('fill-opacity', isMatch ? '0.84' : '0.28');
+          }
+          if (label) {
+            label.classList.toggle('fill-ivory', isMatch);
+            label.classList.toggle('fill-grove', !isMatch);
+          }
+        });
+
+        // Highlight Dossier Tabs
+        parcelSwitchBtns.forEach(btn => {
+          const isMatch = btn.dataset.parcelBtn === parcelKey;
+          btn.classList.toggle('bg-grove', isMatch);
+          btn.classList.toggle('text-goldbright', isMatch);
+          btn.classList.toggle('bg-alabaster', !isMatch);
+          btn.classList.toggle('text-grove', !isMatch);
+        });
+
+        // Highlight Bottom Legend
+        parcelLegendBtns.forEach(btn => {
+          const isMatch = btn.dataset.parcelTab === parcelKey;
+          btn.classList.toggle('text-grove', isMatch);
+          btn.classList.toggle('font-extrabold', isMatch);
+          btn.classList.toggle('text-slateolive', !isMatch);
+        });
+      }
+
+      mapParcels.forEach(poly => {
+        poly.addEventListener('click', () => selectMicroParcel(poly.dataset.parcel));
+      });
+      parcelSwitchBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectMicroParcel(btn.dataset.parcelBtn));
+      });
+      parcelLegendBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectMicroParcel(btn.dataset.parcelTab));
+      });
+
+      addParcelBottleBtn.addEventListener('click', () => {
+        const p = MICRO_PARCELS[state.activeParcel];
+        addItemToBag({
+          id: `parcel-bottle-${p.id}`,
+          title: p.bottleTitle,
+          spec: `${p.badge} • ${p.cultivar}`,
+          price: p.bottlePrice,
+          image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=240&q=80'
+        }, 1);
+      });
+
+      // =====================================================================
+      // 6. INTERACTIVE ARGON EXTRACTION TIMELINE CHART
+      // =====================================================================
+      const TIME_POINTS = [
+        { label: '0 Hours (Fresh Picked on Tree)', x: 50, cortijoMg: 725, cortijoY: 28, indMg: 725, indY: 28 },
+        { label: '3 Hours (Cortijo Cold-Press Standard)', x: 128, cortijoMg: 710, cortijoY: 33, indMg: 590, indY: 58 },
+        { label: '6 Hours Post-Harvest', x: 206, cortijoMg: 675, cortijoY: 42, indMg: 510, indY: 74 },
+        { label: '12 Hours Post-Harvest', x: 284, cortijoMg: 620, cortijoY: 54, indMg: 405, indY: 98 },
+        { label: '24 Hours (Conventional Delay)', x: 362, cortijoMg: 560, cortijoY: 68, indMg: 290, indY: 124 },
+        { label: '48 Hours (Industrial Bulk Storage)', x: 436, cortijoMg: 505, cortijoY: 80, indMg: 195, indY: 146 }
+      ];
+
+      const extractionTimeSlider = document.getElementById('extractionTimeSlider');
+      const timeHorizonLabel = document.getElementById('timeHorizonLabel');
+      const cortijoRetentionVal = document.getElementById('cortijoRetentionVal');
+      const industrialRetentionVal = document.getElementById('industrialRetentionVal');
+      const chartMarkerLine = document.getElementById('chartMarkerLine');
+      const chartCortijoDot = document.getElementById('chartCortijoDot');
+      const chartIndustrialDot = document.getElementById('chartIndustrialDot');
+
+      function updateExtractionChart(idx) {
+        const pt = TIME_POINTS[idx] || TIME_POINTS[1];
+        timeHorizonLabel.textContent = pt.label;
+        cortijoRetentionVal.textContent = `${pt.cortijoMg} mg/kg`;
+        industrialRetentionVal.textContent = `${pt.indMg} mg/kg`;
+
+        chartMarkerLine.setAttribute('x1', pt.x);
+        chartMarkerLine.setAttribute('x2', pt.x);
+        chartCortijoDot.setAttribute('cx', pt.x);
+        chartCortijoDot.setAttribute('cy', pt.cortijoY);
+        chartIndustrialDot.setAttribute('cx', pt.x);
+        chartIndustrialDot.setAttribute('cy', pt.indY);
+      }
+
+      extractionTimeSlider.addEventListener('input', (e) => {
+        updateExtractionChart(Number(e.target.value));
+      });
+
+      // =====================================================================
+      // 7. PRIVATE ESTATE RESIDENCIES CAROUSEL & BOOKING SYNC
+      // =====================================================================
+      const residenciesViewport = document.getElementById('residenciesViewport');
+      const residenciesTrack = document.getElementById('residenciesTrack');
+      const residenciesDots = document.getElementById('residenciesDots');
+      const residenciesFooter = document.getElementById('residenciesFooter');
+      const residenciesRangeText = document.getElementById('residenciesRangeText');
+      const resCarouselArrows = document.getElementById('resCarouselArrows');
+      const resPrevBtn = document.getElementById('resPrevBtn');
+      const resNextBtn = document.getElementById('resNextBtn');
+      const resAutoplayBtn = document.getElementById('resAutoplayBtn');
+
+      function computeResPerView() {
+        if (window.innerWidth >= 1024) return 4;
+        if (window.innerWidth >= 640) return 2;
+        return 1;
+      }
+
+      function getFilteredResidencies() {
+        const q = state.resSearch.trim().toLowerCase();
+        return RESIDENCIES.filter(r => {
+          const matchCat = state.resCategory === 'all' || r.category === state.resCategory;
+          const matchQ = !q || r.title.toLowerCase().includes(q) || r.subtitle.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+      }
+
+      function renderResidencies() {
+        state.resPerView = computeResPerView();
+        const list = getFilteredResidencies();
+
+        if (state.resView === 'carousel') {
+          residenciesTrack.className = 'carousel-track -mx-2.5';
+          residenciesViewport.classList.add('overflow-hidden');
+          residenciesFooter.classList.remove('hidden');
+          resCarouselArrows.classList.remove('hidden');
+        } else {
+          residenciesTrack.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5';
+          residenciesTrack.style.transform = 'none';
+          residenciesViewport.classList.remove('overflow-hidden');
+          residenciesFooter.classList.add('hidden');
+          resCarouselArrows.classList.add('hidden');
+        }
+
+        const slideStyle = state.resView === 'carousel'
+          ? `style="flex: 0 0 ${100 / state.resPerView}%; max-width: ${100 / state.resPerView}%;"`
+          : '';
+        const slideWrap = state.resView === 'carousel' ? 'px-2.5 perspective-wrap' : 'perspective-wrap';
+
+        residenciesTrack.innerHTML = list.map(res => `
+          <div class="${slideWrap}" ${slideStyle}>
+            <article class="residency-card h-full bg-ivory border border-borderwarm rounded-2xl overflow-hidden flex flex-col justify-between shadow-2xs">
+              <div>
+                <div class="photo-frame aspect-[4/3] border-b border-borderwarm">
+                  <img
+                    src="${res.image}"
+                    alt="${res.title}"
+                    onerror="this.onerror=null;this.src='${res.fallback}';"
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                  />
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-grove/95 text-goldbright font-lab text-[10px] font-bold uppercase tracking-wider shadow-2xs">
+                    ${res.badge}
+                  </span>
+                </div>
+
+                <div class="p-5 pb-3">
+                  <span class="font-lab text-[10px] font-bold uppercase tracking-[0.14em] text-terracotta block">
+                    ${res.duration} • ${res.priceLabel}
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-grove leading-snug mt-1">
+                    ${res.title}
+                  </h3>
+                  <p class="text-xs font-medium text-slateolive mt-2 leading-relaxed line-clamp-3">
+                    ${res.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-2">
+                <button
+                  type="button"
+                  data-select-residency="${res.id}"
+                  class="select-residency-btn w-full py-2.5 rounded-xl bg-alabaster hover:bg-grove text-grove hover:text-goldbright border border-borderwarm text-[11px] font-extrabold uppercase tracking-[0.14em] transition-colors"
+                >
+                  SELECT EXPERIENCE
+                </button>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        bindResidencyTilt();
+        syncResidencyCarousel(list.length);
+      }
+
+      function syncResidencyCarousel(total) {
+        const count = total !== undefined ? total : getFilteredResidencies().length;
+        if (count === 0 || state.resView !== 'carousel') return;
+
+        const maxIdx = Math.max(0, count - state.resPerView);
+        if (state.resIndex > maxIdx) state.resIndex = maxIdx;
+        if (state.resIndex < 0) state.resIndex = 0;
+
+        const pct = (state.resIndex * 100) / state.resPerView;
+        residenciesTrack.style.transform = `translate3d(-${pct}%, 0, 0)`;
+
+        const start = state.resIndex + 1;
+        const end = Math.min(count, state.resIndex + state.resPerView);
+        residenciesRangeText.textContent = `Showing ${start}–${end} of ${count} Estate Residencies`;
+
+        resPrevBtn.disabled = state.resIndex === 0;
+        resNextBtn.disabled = state.resIndex >= maxIdx;
+
+        residenciesDots.innerHTML = Array.from({ length: maxIdx + 1 }, (_, i) => {
+          const active = i === state.resIndex;
+          return `<button type="button" data-res-dot="${i}" aria-label="Residency slide ${i + 1}" class="res-dot h-2.5 rounded-full transition-all ${active ? 'w-7 bg-grove' : 'w-2.5 bg-borderwarm hover:bg-terracotta'}"></button>`;
+        }).join('');
+      }
+
+      function stepResidencySlide(delta, wrapAround = false) {
+        const count = getFilteredResidencies().length;
+        const maxIdx = Math.max(0, count - state.resPerView);
+        let next = state.resIndex + delta;
+        if (wrapAround && next > maxIdx) next = 0;
+        state.resIndex = Math.max(0, Math.min(maxIdx, next));
+        syncResidencyCarousel(count);
+      }
+
+      resPrevBtn.addEventListener('click', () => stepResidencySlide(-1));
+      resNextBtn.addEventListener('click', () => stepResidencySlide(1));
+
+      residenciesDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('.res-dot');
+        if (!dot) return;
+        state.resIndex = Number(dot.dataset.resDot);
+        syncResidencyCarousel();
+      });
+
+      // Drag / Swipe on Residencies Carousel
+      let rDrag = false;
+      let rStartX = 0;
+      let rDiffX = 0;
+
+      residenciesTrack.addEventListener('pointerdown', (e) => {
+        if (state.resView !== 'carousel' || e.target.closest('button')) return;
+        rDrag = true;
+        rStartX = e.clientX;
+        rDiffX = 0;
+        residenciesTrack.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!rDrag) return;
+        rDiffX = e.clientX - rStartX;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!rDrag) return;
+        rDrag = false;
+        residenciesTrack.classList.remove('dragging');
+        if (Math.abs(rDiffX) > 45) {
+          stepResidencySlide(rDiffX < 0 ? 1 : -1);
+        }
+        rDiffX = 0;
+      });
+
+      // Gentle Autoplay
+      let resAutoTimer = null;
+      function startResAutoplay() {
+        stopResAutoplay();
+        if (reducedMotion || !state.resAutoplay) return;
+        resAutoTimer = setInterval(() => {
+          if (state.resView === 'carousel') stepResidencySlide(1, true);
+        }, 5500);
+      }
+      function stopResAutoplay() {
+        clearInterval(resAutoTimer);
+      }
+
+      resAutoplayBtn.addEventListener('click', () => {
+        state.resAutoplay = !state.resAutoplay;
+        resAutoplayBtn.textContent = state.resAutoplay ? 'Autoplay: ON' : 'Autoplay: OFF';
+        if (state.resAutoplay) startResAutoplay();
+        else stopResAutoplay();
+      });
+
+      residenciesViewport.addEventListener('mouseenter', stopResAutoplay);
+      residenciesViewport.addEventListener('mouseleave', () => {
+        if (state.resAutoplay) startResAutoplay();
+      });
+
+      function bindResidencyTilt() {
+        if (reducedMotion) return;
+        document.querySelectorAll('.residency-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `rotateX(${(-ny * 6).toFixed(2)}deg) rotateY(${(nx * 6).toFixed(2)}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      }
+
+      // Filter & View Switchers
+      const resCatBtns = document.querySelectorAll('.res-cat-btn');
+      resCatBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.resCategory = btn.dataset.cat;
+          state.resIndex = 0;
+          resCatBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-grove', active);
+            b.classList.toggle('text-goldbright', active);
+            b.classList.toggle('bg-alabaster', !active);
+            b.classList.toggle('text-grove', !active);
+          });
+          renderResidencies();
+        });
+      });
+
+      const resViewCarouselBtn = document.getElementById('resViewCarouselBtn');
+      const resViewGridBtn = document.getElementById('resViewGridBtn');
+
+      resViewCarouselBtn.addEventListener('click', () => {
+        state.resView = 'carousel';
+        resViewCarouselBtn.classList.add('bg-grove', 'text-ivory');
+        resViewCarouselBtn.classList.remove('text-grove');
+        resViewGridBtn.classList.remove('bg-grove', 'text-ivory');
+        resViewGridBtn.classList.add('text-grove');
+        renderResidencies();
+      });
+
+      resViewGridBtn.addEventListener('click', () => {
+        state.resView = 'grid';
+        resViewGridBtn.classList.add('bg-grove', 'text-ivory');
+        resViewGridBtn.classList.remove('text-grove');
+        resViewCarouselBtn.classList.remove('bg-grove', 'text-ivory');
+        resViewCarouselBtn.classList.add('text-grove');
+        renderResidencies();
+      });
+
+      window.addEventListener('resize', () => {
+        if (computeResPerView() !== state.resPerView) renderResidencies();
+      });
+
+      // Search Drawer
+      const headerSearchBar = document.getElementById('headerSearchBar');
+      const residencySearchInput = document.getElementById('residencySearchInput');
+
+      document.getElementById('openSearchBtn').addEventListener('click', () => {
+        const hidden = headerSearchBar.classList.contains('hidden');
+        headerSearchBar.classList.toggle('hidden');
+        if (hidden) setTimeout(() => residencySearchInput.focus(), 40);
+      });
+
+      residencySearchInput.addEventListener('input', (e) => {
+        state.resSearch = e.target.value;
+        state.resIndex = 0;
+        renderResidencies();
+      });
+
+      document.getElementById('clearResidencySearchBtn').addEventListener('click', () => {
+        residencySearchInput.value = '';
+        state.resSearch = '';
+        state.resIndex = 0;
+        renderResidencies();
+      });
+
+      // =====================================================================
+      // 8. PILGRIMAGE BOOKING FORM & SELECT EXPERIENCE SYNC
+      // =====================================================================
+      const bookingExperienceSelect = document.getElementById('bookingExperienceSelect');
+      const bookingDateInput = document.getElementById('bookingDateInput');
+      const bookingPartySelect = document.getElementById('bookingPartySelect');
+      const bookingEstimateDisplay = document.getElementById('bookingEstimateDisplay');
+
+      bookingExperienceSelect.innerHTML = RESIDENCIES.map(r =>
+        `<option value="${r.id}">${r.title} (${r.priceLabel})</option>`
+      ).join('');
+
+      // Default date 14 days from today
+      const futureDate = new Date(Date.now() + 14 * 86400000);
+      bookingDateInput.value = futureDate.toISOString().split('T')[0];
+
+      function updateBookingEstimate() {
+        const res = RESIDENCIES.find(r => r.id === bookingExperienceSelect.value) || RESIDENCIES[0];
+        const guests = Number(bookingPartySelect.value) || 2;
+        const total = res.category === 'lodging' && res.id === 'cortijo-overnight-stay'
+          ? res.price
+          : res.price * guests;
+        bookingEstimateDisplay.textContent = eur(total);
+      }
+
+      bookingExperienceSelect.addEventListener('change', updateBookingEstimate);
+      bookingPartySelect.addEventListener('change', updateBookingEstimate);
+
+      document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('.select-residency-btn');
+        if (!btn) return;
+        const resId = btn.dataset.selectResidency;
+        const res = RESIDENCIES.find(r => r.id === resId);
+        if (!res) return;
+        bookingExperienceSelect.value = res.id;
+        updateBookingEstimate();
+        document.getElementById('pilgrimage-booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Selected "${res.title}" for your pilgrimage`);
+      });
+
+      // Booking Confirmation Modal
+      const bookingReceiptBackdrop = document.getElementById('bookingReceiptBackdrop');
+      const bookingReceiptBody = document.getElementById('bookingReceiptBody');
+      const bookingReceiptSummary = document.getElementById('bookingReceiptSummary');
+
+      function closeReceiptModal() {
+        bookingReceiptBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('pilgrimageBookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = RESIDENCIES.find(r => r.id === bookingExperienceSelect.value) || RESIDENCIES[0];
+        const guestName = document.getElementById('bookingFullNameInput').value.trim();
+        const guestEmail = document.getElementById('bookingEmailInput').value.trim();
+        const dateVal = bookingDateInput.value;
+        const party = bookingPartySelect.options[bookingPartySelect.selectedIndex].text;
+        const lang = document.getElementById('bookingLangSelect').value;
+
+        bookingReceiptBody.textContent = `Thank you, ${guestName}. Our Cortijo concierge has logged your private itinerary request and will confirm via ${guestEmail} within 24 hours.`;
+        bookingReceiptSummary.innerHTML = `
+          <div>Experience: <span class="text-terracotta">${res.title}</span></div>
+          <div>Preferred Date: <span class="font-lab">${dateVal}</span></div>
+          <div>Party &amp; Language: <span>${party} • ${lang}</span></div>
+          <div>Estimated Allocation: <span class="font-lab text-emeraldmed">${bookingEstimateDisplay.textContent}</span></div>
+        `;
+        bookingReceiptBackdrop.classList.add('open');
+      });
+
+      document.getElementById('closeReceiptModalBtn').addEventListener('click', closeReceiptModal);
+      document.getElementById('ackReceiptBtn').addEventListener('click', closeReceiptModal);
+      bookingReceiptBackdrop.addEventListener('click', (e) => {
+        if (e.target === bookingReceiptBackdrop) closeReceiptModal();
+      });
+
+      // =====================================================================
+      // 9. SLIDE-OVER CELLAR BAG DRAWER & FOOTER NEWSLETTER
+      // =====================================================================
+      const bagDrawerBackdrop = document.getElementById('bagDrawerBackdrop');
+      const bagDrawerPanel = document.getElementById('bagDrawerPanel');
+      const headerCartCount = document.getElementById('headerCartCount');
+      const bagItemsContainer = document.getElementById('bagItemsContainer');
+      const bagShippingMsg = document.getElementById('bagShippingMsg');
+      const bagShippingFill = document.getElementById('bagShippingFill');
+      const bagShippingFee = document.getElementById('bagShippingFee');
+      const bagTotalAmount = document.getElementById('bagTotalAmount');
+      const bagCheckoutNotice = document.getElementById('bagCheckoutNotice');
+
+      function addItemToBag(entry, qty) {
+        bagCheckoutNotice.classList.add('hidden');
+        const existing = state.bag.find(i => i.id === entry.id);
+        if (existing) existing.qty += qty;
+        else state.bag.push({ ...entry, qty });
+        renderBagDrawer();
+        showToast(`Added ${qty} × ${entry.title} to Cellar Bag`);
+      }
+
+      function renderBagDrawer() {
+        const units = state.bag.reduce((s, i) => s + i.qty, 0);
+        headerCartCount.textContent = units;
+
+        const subtotal = state.bag.reduce((s, i) => s + i.price * i.qty, 0);
+        const threshold = 120;
+        const pct = Math.min(100, (subtotal / threshold) * 100);
+        bagShippingFill.style.width = `${pct}%`;
+
+        if (subtotal >= threshold) {
+          bagShippingMsg.innerHTML = `<span class="text-emeraldmed font-extrabold">✓ Complimentary Cold-Chain Worldwide Shipping Unlocked</span>`;
+          bagShippingFee.textContent = 'FREE';
+        } else {
+          const diff = Math.max(0, threshold - subtotal);
+          bagShippingMsg.innerHTML = `Add <span class="font-lab text-terracotta">${eur(diff)}</span> more for complimentary cold-chain shipping.`;
+          bagShippingFee.textContent = subtotal > 0 ? '€12.00' : '€0.00';
+        }
+
+        const fee = subtotal === 0 || subtotal >= threshold ? 0 : 12.00;
+        bagTotalAmount.textContent = eur(subtotal + fee);
+
+        if (state.bag.length === 0) {
+          bagItemsContainer.innerHTML = `<p class="py-12 text-center text-xs font-semibold text-slateolive">Your Cellar Bag is currently empty.</p>`;
+          return;
+        }
+
+        bagItemsContainer.innerHTML = state.bag.map(item => `
+          <div class="py-4 flex items-center gap-3.5">
+            <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover border border-borderwarm shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display text-base font-bold text-grove truncate">${item.title}</h4>
+              <p class="text-[11px] font-medium text-slateolive truncate">${item.spec}</p>
+              <div class="inline-flex items-center bg-ivory border border-borderwarm rounded-full h-7 mt-2">
+                <button type="button" data-bag-id="${item.id}" data-delta="-1" class="bag-qty-btn w-7 h-full text-xs font-bold text-grove hover:text-terracotta">−</button>
+                <span class="font-lab w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" data-bag-id="${item.id}" data-delta="1" class="bag-qty-btn w-7 h-full text-xs font-bold text-grove hover:text-emeraldmed">+</button>
+              </div>
+            </div>
+            <span class="font-lab text-sm font-bold text-terracotta shrink-0">${eur(item.price * item.qty)}</span>
+          </div>
+        `).join('');
+      }
+
+      bagItemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('.bag-qty-btn');
+        if (!btn) return;
+        const idx = state.bag.findIndex(i => i.id === btn.dataset.bagId);
+        if (idx === -1) return;
+        state.bag[idx].qty += Number(btn.dataset.delta);
+        if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+        renderBagDrawer();
+      });
+
+      function openBagDrawer() {
+        bagDrawerBackdrop.classList.add('open');
+        bagDrawerPanel.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBagDrawer() {
+        bagDrawerBackdrop.classList.remove('open');
+        bagDrawerPanel.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openBagDrawerBtn').addEventListener('click', openBagDrawer);
+      document.getElementById('closeBagDrawerBtn').addEventListener('click', closeBagDrawer);
+      bagDrawerBackdrop.addEventListener('click', closeBagDrawer);
+
+      document.getElementById('bagCheckoutBtn').addEventListener('click', () => {
+        if (state.bag.length === 0) {
+          showToast('Add an estate provision to your Cellar Bag first.');
+          return;
+        }
+        bagCheckoutNotice.classList.remove('hidden');
+        showToast('Cellar allocation reserved in preview.');
+      });
+
+      document.getElementById('memberBadgeBtn').addEventListener('click', () => {
+        showToast('Harvest Club Member • Priority Sierra Subbética Allocation Active');
+      });
+
+      const footerDispatchForm = document.getElementById('footerDispatchForm');
+      const dispatchConfirmedMsg = document.getElementById('dispatchConfirmedMsg');
+      footerDispatchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        dispatchConfirmedMsg.classList.remove('hidden');
+        footerDispatchForm.reset();
+        showToast('Added to The Grove Dispatch allocation ledger.');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBagDrawer();
+          closeReceiptModal();
+        }
+      });
+
+      // Scroll Reveal Observer
+      if (reducedMotion) {
+        document.querySelectorAll('.reveal-block').forEach(el => el.classList.add('is-visible'));
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal-block').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal-block').forEach(el => el.classList.add('is-visible'));
+      }
+
+      // Initialize All Modules
+      selectMicroParcel('la-loma');
+      updateExtractionChart(1);
+      renderResidencies();
+      updateBookingEstimate();
+      renderBagDrawer();
+      startResAutoplay();
+    })();
+  </script>
+  <script defer src="/static/js/main.js"></script>
+</body>
+</html>

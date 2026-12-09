@@ -1,0 +1,3199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oil &amp; Olive — Estate Command &amp; Cellar Vault CMS</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) for 3D Subterranean Stainless Vat & Reserve Bottle Twin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F6F4EF',
+            ivory: '#FDFBF7',
+            stone: '#E5DFD3',
+            forest: {
+              DEFAULT: '#1A2F23',
+              deep: '#112118',
+              emerald: '#234532',
+              sage: '#E2ECE5'
+            },
+            gold: {
+              DEFAULT: '#C49A45',
+              rich: '#9E7424',
+              soft: '#FBF2DE'
+            },
+            terracotta: {
+              DEFAULT: '#C86446',
+              deep: '#A3472B',
+              soft: '#F9EAE5'
+            },
+            charcoal: '#1C1B18',
+            taupe: '#6E6A61'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          boxShadow: {
+            'vault': '0 4px 20px -2px rgba(26, 47, 35, 0.05), 0 1px 3px 0 rgba(28, 27, 24, 0.04)',
+            'vault-hover': '0 14px 30px -6px rgba(26, 47, 35, 0.11), 0 4px 10px -2px rgba(28, 27, 24, 0.06)',
+            'forest-elevated': '0 12px 28px -6px rgba(26, 47, 35, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F4EF;
+      color: #1C1B18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F6F4EF; }
+    ::-webkit-scrollbar-thumb { background: #CBC3B4; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1A2F23; }
+
+    /* Smooth View Transition */
+    .view-panel {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Restrained Real Photography Hover Zoom (1.03x) */
+    .photo-frame { overflow: hidden; }
+    .photo-asset {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      transform: scale(1);
+    }
+    .group:hover .photo-asset,
+    .photo-frame:hover .photo-asset {
+      transform: scale(1.03);
+    }
+
+    /* Pulsing Beacon */
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.75); opacity: 0.25; }
+    }
+    .beacon-pulse { animation: pulseBeacon 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* Sensor Sweep Spin */
+    @keyframes sensorSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-sweep { animation: sensorSpin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    /* Carousel Track */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Bold Editorial Headline Gradient */
+    .headline-olive-gold {
+      background: linear-gradient(135deg, #1A2F23 0%, #234532 58%, #9E7424 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    #three-vat-canvas { cursor: grab; touch-action: pan-y; }
+    #three-vat-canvas:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-ivory">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-forest-deep/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LEFT FIXED SIDEBAR (268px) — SYSTEMATIC MULTI-PAGE CMS NAVIGATION  -->
+  <!-- ===================================================================== -->
+  <aside id="vault-sidebar" class="fixed top-0 left-0 bottom-0 w-[268px] bg-[#F1EDE4] border-r border-stone z-50 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-y-auto">
+    <div>
+      <!-- Brand Identity -->
+      <div class="px-6 pt-6 pb-5 border-b border-[#E3DDD0] flex items-center justify-between">
+        <button onclick="switchPage('overview')" class="flex items-center gap-3 group text-left cursor-pointer">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-gold shadow-md group-hover:bg-forest-emerald transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21V7" stroke-linecap="round"/>
+              <path d="M12 7C12 4.5 14.5 3 17 3C17 5.5 14.5 7 12 7Z" fill="currentColor" fill-opacity="0.28"/>
+              <path d="M12 11C12 8.5 9.5 7 7 7C7 9.5 9.5 11 12 11Z" fill="currentColor" fill-opacity="0.28"/>
+              <ellipse cx="15.5" cy="12.5" rx="2.3" ry="3.2" transform="rotate(25 15.5 12.5)" fill="currentColor"/>
+              <ellipse cx="8.5" cy="15.5" rx="2.3" ry="3.2" transform="rotate(-25 8.5 15.5)" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif font-bold text-[22px] leading-none text-forest tracking-tight">Oil &amp; Olive</div>
+            <div class="font-mono text-[9.5px] font-bold tracking-[0.18em] text-gold-rich uppercase mt-1">ESTATE &amp; HARVEST</div>
+          </div>
+        </button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-taupe hover:bg-stone/50" aria-label="Close navigation">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 8 Systematic Estate CMS Pages + Settings -->
+      <nav class="px-3.5 py-5 space-y-1" aria-label="Estate CMS Navigation">
+        <button onclick="switchPage('overview')" data-nav="overview" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="layout-grid" class="w-4 h-4"></i><span>Overview</span></span>
+          <span id="nav-badge-overview" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">CMD</span>
+        </button>
+
+        <button onclick="switchPage('storefront')" data-nav="storefront" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="store" class="w-4 h-4"></i><span>Storefront &amp; Home</span></span>
+          <span id="nav-badge-storefront" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">7</span>
+        </button>
+
+        <button onclick="switchPage('cellar')" data-nav="cellar" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-forest text-ivory font-bold text-[13px] shadow-sm transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="database" class="w-4 h-4 text-gold"></i><span>The Cellar &amp; Inventory</span></span>
+          <span id="nav-badge-cellar" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-white/15 text-gold">10</span>
+        </button>
+
+        <button onclick="switchPage('batches')" data-nav="batches" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="flask-conical" class="w-4 h-4"></i><span>Product &amp; Lab Batches</span></span>
+          <span id="nav-badge-batches" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">4</span>
+        </button>
+
+        <button onclick="switchPage('groves')" data-nav="groves" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="mountain-snow" class="w-4 h-4"></i><span>Groves &amp; Terroir</span></span>
+          <span id="nav-badge-groves" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">4</span>
+        </button>
+
+        <button onclick="switchPage('journal')" data-nav="journal" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="book-open" class="w-4 h-4"></i><span>Culinary Journal</span></span>
+          <span id="nav-badge-journal" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">4</span>
+        </button>
+
+        <button onclick="switchPage('patrons')" data-nav="patrons" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="users" class="w-4 h-4"></i><span>Harvest Club Patrons</span></span>
+          <span id="nav-badge-patrons" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">5</span>
+        </button>
+
+        <button onclick="switchPage('logistics')" data-nav="logistics" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+          <span class="flex items-center gap-3"><i data-lucide="truck" class="w-4 h-4"></i><span>Orders &amp; Climate Logistics</span></span>
+          <span id="nav-badge-logistics" class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-stone/70 text-charcoal">5</span>
+        </button>
+
+        <div class="pt-2 mt-2 border-t border-[#E3DDD0]">
+          <button onclick="switchPage('settings')" data-nav="settings" class="sidebar-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-taupe hover:text-forest hover:bg-[#E7E1D5] font-bold text-[13px] transition-all cursor-pointer">
+            <span class="flex items-center gap-3"><i data-lucide="settings" class="w-4 h-4"></i><span>Site Settings</span></span>
+            <span class="font-mono text-[9.5px] px-1.5 py-0.5 rounded bg-forest-sage text-forest-emerald">ISO</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Subterranean Telemetry Widget -->
+    <div class="p-4 m-3.5 rounded-2xl bg-ivory border border-stone shadow-2xs">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-forest">SUB-VAULT LEVEL -2</span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold text-forest-emerald">
+          <span class="w-1.5 h-1.5 rounded-full bg-forest-emerald"></span>
+          1.04 bar
+        </span>
+      </div>
+      <p id="sidebar-vault-summary" class="text-[11px] font-medium text-taupe leading-snug">
+        Full CRUD CMS enabled across all 8 estate modules. Changes persist automatically.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <div id="top-vault" class="lg:pl-[268px] min-h-screen flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- 2. TOP HEADER BAR                                                   -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#F6F4EF]/92 backdrop-blur-md border-b border-stone px-4 sm:px-8 py-3.5">
+      <div class="max-w-[1460px] mx-auto flex items-center justify-between gap-4">
+        <!-- Left: Mobile Drawer + Active Batch Badge -->
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl bg-ivory border border-stone text-forest hover:bg-stone/40" aria-label="Open menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-soft border border-terracotta/30 shadow-2xs">
+            <span class="relative flex h-2 w-2">
+              <span class="beacon-pulse absolute inline-flex h-full w-full rounded-full bg-terracotta opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-terracotta"></span>
+            </span>
+            <span id="header-active-batch" class="font-mono text-[11px] font-bold tracking-wider text-terracotta-deep uppercase">BATCH #04 ACTIVE</span>
+          </div>
+        </div>
+
+        <!-- Center: Global Quick Search -->
+        <div class="flex-1 max-w-md hidden sm:block">
+          <div class="relative group">
+            <i data-lucide="search" class="w-4 h-4 text-taupe absolute left-3.5 top-1/2 -translate-y-1/2 group-focus-within:text-forest transition-colors"></i>
+            <input
+              id="quick-search-input"
+              type="text"
+              placeholder="Search SKUs, vats, pages, patrons, orders..."
+              oninput="handleGlobalSearch(this.value)"
+              class="w-full pl-10 pr-14 py-2 rounded-xl bg-ivory border border-stone text-[13px] font-semibold text-charcoal placeholder:text-taupe/75 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/10 transition-all"
+            />
+            <kbd class="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono font-bold text-taupe bg-[#EFECE4] border border-stone rounded-md">⌘K</kbd>
+          </div>
+        </div>
+
+        <!-- Right: Estate Master Profile (Real Photography) -->
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden md:block">
+            <div id="header-admin-name" class="text-[13px] font-extrabold text-forest leading-tight">Estate Master</div>
+            <div class="text-[11px] font-semibold text-taupe">Jaén &amp; Andalusian Command</div>
+          </div>
+          <div class="relative">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=85"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=85'"
+              alt="Estate Master"
+              class="w-10 h-10 rounded-full object-cover border-2 border-forest shadow-sm"
+            />
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-forest-emerald ring-2 ring-alabaster"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN DYNAMIC CMS VIEWPORT                                           -->
+    <!-- =================================================================== -->
+    <main id="cms-workspace" class="flex-1 max-w-[1460px] w-full mx-auto px-4 sm:px-8 py-7">
+      <!-- Rendered dynamically according to activePage -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-[1460px] w-full mx-auto px-4 sm:px-8 py-6 border-t border-stone flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-taupe">
+      <div class="font-serif font-bold text-base text-forest">
+        Oil &amp; Olive <span class="font-sans font-semibold text-xs text-taupe ml-1.5">• Estate &amp; Harvest Unified Command CMS</span>
+      </div>
+      <div class="font-mono text-[11px] font-semibold">
+        AISI-316L HERMETIC STORAGE • ISO 17025 ACCREDITED MILL
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNIVERSAL CRUD MODAL SYSTEM                                           -->
+  <!-- ===================================================================== -->
+  <div id="cms-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-deep/65 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-ivory rounded-3xl max-w-xl w-full border border-stone shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-[#F2EFE8] border-b border-stone flex items-center justify-between">
+        <span id="cms-modal-kicker" class="font-mono text-[10.5px] font-bold tracking-widest text-gold-rich uppercase">ESTATE CMS ACTION</span>
+        <button onclick="closeCmsModal()" class="p-1.5 rounded-lg text-taupe hover:text-forest hover:bg-stone/50 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="cms-modal-body" class="p-6 max-h-[82vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="cms-toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-forest text-ivory px-4 py-3.5 rounded-2xl shadow-forest-elevated border border-forest-emerald flex items-center gap-3 max-w-sm">
+      <div class="w-8 h-8 rounded-xl bg-white/10 text-gold flex items-center justify-center shrink-0">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <div id="cms-toast-title" class="text-xs font-extrabold text-white">Action Recorded</div>
+        <div id="cms-toast-desc" class="text-[11px] text-[#CBE0D3]">Estate database updated.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE CMS STATE, VERIFIED REAL PHOTOGRAPHS, 3D ENGINE & CRUD LOGIC -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. VERIFIED REAL PHOTOGRAPHY LIBRARY (100% Real Photos, Zero Cartoons)
+    // -----------------------------------------------------------------------
+    const REAL_PHOTOS = {
+      bottleDarkGreen: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=85',
+      oliveOilPour: 'https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=900&q=85',
+      goldenOlives: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85',
+      oliveWoodBox: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=85',
+      rosemaryHerb: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=900&q=85',
+      cellarVessel: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85',
+      smokedWood: 'https://images.unsplash.com/photo-1501446529957-6226bd447c46?auto=format&fit=crop&w=900&q=85',
+      oliveGroveSun: 'https://images.unsplash.com/photo-1620706857370-e1b9770e8bb1?auto=format&fit=crop&w=900&q=85',
+      culinaryDish: 'https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=900&q=85',
+      letterpressStock: 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=900&q=85',
+      waxSealCraft: 'https://images.unsplash.com/photo-1607344645866-009c320b63e0?auto=format&fit=crop&w=900&q=85',
+      mediterraneanHills: 'https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=900&q=85',
+      andalusiaTerrace: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85',
+      stainlessCellar: 'https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?auto=format&fit=crop&w=900&q=85',
+      gastronomyPlate: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85',
+      artisanBreadOil: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85'
+    };
+
+    const PHOTO_PRESETS = [
+      { label: 'Emerald UV Glass Bottle', url: REAL_PHOTOS.bottleDarkGreen },
+      { label: 'Golden Olive Oil Pouring', url: REAL_PHOTOS.oliveOilPour },
+      { label: 'Andalusian Olive Grove', url: REAL_PHOTOS.oliveGroveSun },
+      { label: 'Olive Wood Collector Box', url: REAL_PHOTOS.oliveWoodBox },
+      { label: 'Rosemary & Botanical Harvest', url: REAL_PHOTOS.rosemaryHerb },
+      { label: 'Stainless Cellar Tanks', url: REAL_PHOTOS.stainlessCellar },
+      { label: 'Fine Dining Gastronomy', url: REAL_PHOTOS.gastronomyPlate },
+      { label: 'Letterpress & Cotton Stock', url: REAL_PHOTOS.letterpressStock }
+    ];
+
+    function imgFallback(el) {
+      el.onerror = null;
+      el.src = REAL_PHOTOS.oliveGroveSun;
+    }
+
+    // -----------------------------------------------------------------------
+    // 1B. DEVICE IMAGE UPLOAD + PRESET PICKER HELPER (ADD & EDIT FORMS)
+    // -----------------------------------------------------------------------
+    function renderImagePickerHtml(inputId, currentUrl, label = 'Photograph') {
+      const safeUrl = currentUrl || REAL_PHOTOS.oliveGroveSun;
+      const matchesPreset = PHOTO_PRESETS.some(p => p.url === safeUrl);
+      return `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block font-mono text-[10px] font-bold uppercase">${label}</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-forest text-ivory hover:bg-forest-emerald font-mono text-[9.5px] font-bold uppercase cursor-pointer transition-colors">
+              <i data-lucide="upload" class="w-3 h-3 text-gold"></i>
+              <span>Upload from Device</span>
+              <input
+                type="file"
+                accept="image/*"
+                class="hidden"
+                onchange="handleDeviceImageUpload(event, '${inputId}')"
+              />
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[#F6F4EF] border border-stone">
+            <img
+              id="${inputId}-preview"
+              src="${safeUrl}"
+              onerror="imgFallback(this)"
+              alt="Selected image preview"
+              class="w-14 h-14 rounded-lg object-cover border border-stone shrink-0 bg-white"
+            />
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <select
+                id="${inputId}-preset"
+                onchange="handlePresetImageChange('${inputId}', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-ivory border border-stone text-[11px] font-bold text-charcoal focus:outline-none focus:border-forest"
+              >
+                <option value="__CUSTOM__" ${!matchesPreset ? 'selected' : ''}>Custom / Uploaded Device Image</option>
+                ${PHOTO_PRESETS.map(p => `<option value="${p.url}" ${safeUrl === p.url ? 'selected' : ''}>${p.label}</option>`).join('')}
+              </select>
+              <input
+                id="${inputId}"
+                type="text"
+                required
+                value="${safeUrl}"
+                oninput="handleManualImageInput('${inputId}', this.value)"
+                placeholder="Choose from device, preset, or paste image URL..."
+                class="w-full px-2.5 py-1 rounded-lg bg-ivory border border-stone font-mono text-[10.5px] text-taupe focus:outline-none focus:border-forest"
+              />
+            </div>
+          </div>
+          <div id="${inputId}-status" class="font-mono text-[10px] text-taupe">
+            ${!matchesPreset && safeUrl.startsWith('data:image') ? '✓ Custom image loaded from device' : 'Preset or external URL selected'}
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePresetImageChange(inputId, val) {
+      if (val === '__CUSTOM__') return;
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(`${inputId}-preview`);
+      const status = document.getElementById(`${inputId}-status`);
+      if (input) input.value = val;
+      if (preview) preview.src = val;
+      if (status) status.textContent = 'Preset estate photograph selected';
+    }
+
+    function handleManualImageInput(inputId, val) {
+      const trimmed = (val || '').trim();
+      const preview = document.getElementById(`${inputId}-preview`);
+      const preset = document.getElementById(`${inputId}-preset`);
+      const status = document.getElementById(`${inputId}-status`);
+      if (preview && trimmed) preview.src = trimmed;
+      if (preset) {
+        const match = PHOTO_PRESETS.some(p => p.url === trimmed);
+        preset.value = match ? trimmed : '__CUSTOM__';
+      }
+      if (status) {
+        status.textContent = trimmed.startsWith('data:image')
+          ? '✓ Custom device image active'
+          : 'Custom image URL active';
+      }
+    }
+
+    function handleDeviceImageUpload(event, inputId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showCmsToast('Invalid File', 'Please select a valid image file (PNG, JPG, WebP, etc.).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const rawDataUrl = e.target.result;
+        compressDataUrlIfNeeded(rawDataUrl, 1000, 0.82, function (finalDataUrl) {
+          const input = document.getElementById(inputId);
+          const preview = document.getElementById(`${inputId}-preview`);
+          const preset = document.getElementById(`${inputId}-preset`);
+          const status = document.getElementById(`${inputId}-status`);
+
+          if (input) input.value = finalDataUrl;
+          if (preview) preview.src = finalDataUrl;
+          if (preset) preset.value = '__CUSTOM__';
+          if (status) status.textContent = `✓ Uploaded from device: ${file.name}`;
+
+          showCmsToast('Device Image Ready', `${file.name} attached to form.`);
+        });
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function compressDataUrlIfNeeded(dataUrl, maxDim, quality, callback) {
+      const img = new Image();
+      img.onload = function () {
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressed = canvas.toDataURL('image/jpeg', quality);
+        callback(compressed.length < dataUrl.length ? compressed : dataUrl);
+      };
+      img.onerror = function () {
+        callback(dataUrl);
+      };
+      img.src = dataUrl;
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. COMPLETE ESTATE CMS DATA STORE (WITH FULL ADD / EDIT / DELETE)
+    // -----------------------------------------------------------------------
+    const DEFAULT_STATE = {
+      settings: {
+        activeBatch: 'BATCH #04 ACTIVE',
+        estateMaster: 'Estate Master',
+        targetTemp: '14.3°C',
+        argonPressure: '1.04 bar',
+        revenueTotal: 148420
+      },
+      storefrontPages: [
+        {
+          id: 'PG-01',
+          slug: '/',
+          title: 'Home & Estate Reserve',
+          subtitle: 'Hero campaign: Early Harvest 2024',
+          status: 'LIVE',
+          badgeText: '• LIVE',
+          image: REAL_PHOTOS.oliveGroveSun,
+          lastUpdated: 'Today, 09:40'
+        },
+        {
+          id: 'PG-02',
+          slug: '/shop',
+          title: 'The Cellar & Shop',
+          subtitle: '10 single-estate oils, 3 gift coffrets',
+          status: 'LIVE',
+          badgeText: '• 10 ACTIVE SKUS',
+          image: REAL_PHOTOS.bottleDarkGreen,
+          lastUpdated: 'Yesterday, 18:15'
+        },
+        {
+          id: 'PG-03',
+          slug: '/product/picual-reserve',
+          title: 'Single Estate Picual Reserve',
+          subtitle: '140 bottles remaining • €48',
+          status: 'LOW STOCK',
+          badgeText: '• LOW STOCK',
+          image: REAL_PHOTOS.oliveOilPour,
+          lastUpdated: '2 hours ago'
+        },
+        {
+          id: 'PG-04',
+          slug: '/groves-terroir',
+          title: 'Groves & Terroir',
+          subtitle: 'Soil & elevation telemetry active',
+          status: 'LIVE',
+          badgeText: '• 4 PARCELS LIVE',
+          image: REAL_PHOTOS.mediterraneanHills,
+          lastUpdated: 'Nov 26, 2026'
+        },
+        {
+          id: 'PG-05',
+          slug: '/journal',
+          title: 'Culinary Journal',
+          subtitle: 'Published essays & chef pairings',
+          status: 'DRAFT',
+          badgeText: '1 DRAFT PENDING',
+          image: REAL_PHOTOS.gastronomyPlate,
+          lastUpdated: '1 hour ago'
+        },
+        {
+          id: 'PG-06',
+          slug: '/harvest-club',
+          title: 'The Harvest Club',
+          subtitle: 'Autumn allocation waitlist open',
+          status: 'LIVE',
+          badgeText: '58 SEATS LEFT',
+          image: REAL_PHOTOS.oliveWoodBox,
+          lastUpdated: 'Nov 25, 2026'
+        },
+        {
+          id: 'PG-07',
+          slug: '/checkout',
+          title: 'Reserve Checkout',
+          subtitle: 'Wax-seal gifting, provenance certificates & refrigerated courier dispatch',
+          status: 'LIVE',
+          badgeText: '• CLIMATE ROUTING ACTIVE',
+          image: REAL_PHOTOS.waxSealCraft,
+          lastUpdated: 'Nov 24, 2026'
+        }
+      ],
+      vats: [
+        {
+          id: 'VAT-A-01',
+          status: 'Argon Sealed',
+          name: 'Early Harvest Picual 2024',
+          lot: 'BATCH LOT #04-A • SIERRA ESTATE',
+          currentLiters: 4200,
+          capacityLiters: 5000,
+          acidity: '0.14% oleic',
+          polyphenols: '680 mg/kg',
+          temp: '14.3°C const.',
+          metaLabel: 'Harvest Date',
+          metaValue: 'Oct 18, 2024',
+          oilHex: 0xc89e3c,
+          image: REAL_PHOTOS.stainlessCellar
+        },
+        {
+          id: 'VAT-A-02',
+          status: 'Ready to Filter',
+          name: 'Hojiblanca Reserva Familiar',
+          lot: 'BATCH LOT #04-B • VALLEY NORTH',
+          currentLiters: 6150,
+          capacityLiters: 7500,
+          acidity: '0.18% oleic',
+          polyphenols: '540 mg/kg',
+          temp: '14.2°C const.',
+          metaLabel: 'Sediment Clear',
+          metaValue: '99.8% Settled',
+          oilHex: 0xd4ae48,
+          image: REAL_PHOTOS.oliveOilPour
+        },
+        {
+          id: 'VAT-B-01',
+          status: 'Estate Organic',
+          name: 'Bio Demeter Arbequina Delicata',
+          lot: 'BATCH LOT #04-D • DEMETER BIODYNAMIC',
+          currentLiters: 3850,
+          capacityLiters: 4000,
+          acidity: '0.19% oleic',
+          polyphenols: '320 mg/kg',
+          temp: '13.9°C const.',
+          metaLabel: 'Certification',
+          metaValue: 'Demeter Verified',
+          oilHex: 0xdfb956,
+          image: REAL_PHOTOS.goldenOlives
+        },
+        {
+          id: 'VAT-B-02',
+          status: 'Botanical Steep',
+          name: 'Wild Rosemary & Citrus Base',
+          lot: 'BATCH MACERATION #04-M • SOLAR STEEPING',
+          currentLiters: 1250,
+          capacityLiters: 2500,
+          acidity: '0.16% oleic',
+          polyphenols: 'Day 14 of 21',
+          temp: '14.4°C const.',
+          metaLabel: 'Botanicals',
+          metaValue: 'Estate Hillsides',
+          oilHex: 0xb8892d,
+          image: REAL_PHOTOS.rosemaryHerb
+        }
+      ],
+      skus: [
+        {
+          sku: 'SKU-PIC-500',
+          name: 'Early Harvest Picual 2024',
+          spec: '500ml Biophotonic UV Glass • Lot #04-PIC',
+          category: 'reserve',
+          location: 'Bay C-02',
+          subLocation: 'Sub-vault North rack 2',
+          available: 140,
+          maxRetail: 600,
+          reorderTrigger: 250,
+          clubReserved: 400,
+          clubNote: 'Harvest Club Q4 allocation',
+          unitCost: 14.20,
+          unitPrice: 48.00,
+          image: REAL_PHOTOS.bottleDarkGreen
+        },
+        {
+          sku: 'SKU-HOJ-500',
+          name: 'Hojiblanca Reserva Familiar',
+          spec: '500ml Biophotonic UV Glass • Lot #04-HOJ',
+          category: 'reserve',
+          location: 'Bay C-04',
+          subLocation: 'Sub-vault North rack 1',
+          available: 520,
+          maxRetail: 700,
+          reorderTrigger: 150,
+          clubReserved: 180,
+          clubNote: 'Patron Tier-1 reserved',
+          unitCost: 12.80,
+          unitPrice: 38.00,
+          image: REAL_PHOTOS.oliveOilPour
+        },
+        {
+          sku: 'SKU-ARB-750',
+          name: 'Organic Arbequina Delicata',
+          spec: '750ml Heavy Amber Glass • Lot #04-ARB',
+          category: 'reserve',
+          location: 'Bay D-01',
+          subLocation: 'Biodynamic Zone rack 2',
+          available: 410,
+          maxRetail: 550,
+          reorderTrigger: 120,
+          clubReserved: 100,
+          clubNote: 'Culinary Partners quota',
+          unitCost: 13.90,
+          unitPrice: 44.00,
+          image: REAL_PHOTOS.goldenOlives
+        },
+        {
+          sku: 'SKU-DUO-SET',
+          name: 'Estate Terroir Duo Gift Set',
+          spec: '2 × 500ml Olive Wood Box • Lot #04-GS',
+          category: 'coffret',
+          location: 'Bay G-01',
+          subLocation: 'Gift Assemblage Vault',
+          available: 85,
+          maxRetail: 150,
+          reorderTrigger: 40,
+          clubReserved: 50,
+          clubNote: 'Holiday Corporate allocation',
+          unitCost: 24.00,
+          unitPrice: 86.00,
+          image: REAL_PHOTOS.oliveWoodBox
+        },
+        {
+          sku: 'SKU-ROS-250',
+          name: 'Wild Rosemary & Meyer Lemon EVOO',
+          spec: '250ml Flute Bottle • Lot #04-L1',
+          category: 'infusion',
+          location: 'Bay B-02',
+          subLocation: 'Specialty Infusion Racks',
+          available: 195,
+          maxRetail: 300,
+          reorderTrigger: 80,
+          clubReserved: 40,
+          clubNote: 'Tasting Room reserve',
+          unitCost: 8.40,
+          unitPrice: 28.00,
+          image: REAL_PHOTOS.rosemaryHerb
+        },
+        {
+          sku: 'SKU-TIN-1500',
+          name: 'Grand Reserve 1.5L Cellar Tin',
+          spec: '1.5L Brushed Olive Tin • Lot #04-TIN',
+          category: 'coffret',
+          location: 'Bay B-05',
+          subLocation: 'Pallet Deck Sub-level',
+          available: 95,
+          maxRetail: 160,
+          reorderTrigger: 35,
+          clubReserved: 30,
+          clubNote: 'Estate Patron Direct',
+          unitCost: 42.00,
+          unitPrice: 130.00,
+          image: REAL_PHOTOS.cellarVessel
+        },
+        {
+          sku: 'SKU-SMK-250',
+          name: 'Smoked Arbequina Oak Infusion',
+          spec: '250ml Apothecary Glass • Lot #04-SMK',
+          category: 'infusion',
+          location: 'Bay B-04',
+          subLocation: 'Cold-Smoke Cellar Alcove',
+          available: 160,
+          maxRetail: 240,
+          reorderTrigger: 60,
+          clubReserved: 45,
+          clubNote: 'Michelin Chef Guild',
+          unitCost: 9.50,
+          unitPrice: 32.00,
+          image: REAL_PHOTOS.smokedWood
+        },
+        {
+          sku: 'SKU-MIL-500',
+          name: 'Millennium Grove Single-Tree Reserve',
+          spec: '500ml Heavy Fluted Bottle • Lot #04-MIL',
+          category: 'reserve',
+          location: 'Bay A-01',
+          subLocation: 'Locked Founder’s Cage',
+          available: 64,
+          maxRetail: 120,
+          reorderTrigger: 75,
+          clubReserved: 50,
+          clubNote: 'Founder’s Circle Vault',
+          unitCost: 36.00,
+          unitPrice: 145.00,
+          image: REAL_PHOTOS.oliveGroveSun
+        },
+        {
+          sku: 'SKU-TRF-250',
+          name: 'White Truffle & Picual Culinary Elixir',
+          spec: '250ml UV-Shielded Bottle • Lot #04-TRF',
+          category: 'infusion',
+          location: 'Bay B-01',
+          subLocation: 'Alba Maceration Vault',
+          available: 110,
+          maxRetail: 180,
+          reorderTrigger: 45,
+          clubReserved: 35,
+          clubNote: 'Autumn Gastronomy Drop',
+          unitCost: 15.60,
+          unitPrice: 52.00,
+          image: REAL_PHOTOS.culinaryDish
+        },
+        {
+          sku: 'SKU-FLT-400',
+          name: 'Sommelier Tasting Flight — Four Cultivars',
+          spec: '4 × 100ml Collectors Coffret • Lot #04-FLT',
+          category: 'coffret',
+          location: 'Bay G-03',
+          subLocation: 'Private Tasting Dispatch',
+          available: 130,
+          maxRetail: 200,
+          reorderTrigger: 50,
+          clubReserved: 60,
+          clubNote: 'New Patron Welcome Kit',
+          unitCost: 18.50,
+          unitPrice: 68.00,
+          image: REAL_PHOTOS.letterpressStock
+        }
+      ],
+      packaging: [
+        {
+          id: 'MAT-01',
+          category: 'BOTTLING SEALING WAX',
+          name: 'Artisanal Forest Green Wax Blocks',
+          desc: 'High-adhesion flexible micro-crystalline blend for bottle capping.',
+          qty: 18.5,
+          unit: 'kg',
+          minThreshold: 5.0,
+          note: 'Form: 1kg Hand-Poured Blocks',
+          image: REAL_PHOTOS.waxSealCraft
+        },
+        {
+          id: 'MAT-02',
+          category: 'GLASSWARE (500ML)',
+          name: 'Italian UV-Absorbent Emerald Bottles',
+          desc: 'Biophotonic Miron-grade glass imported from Parma, Italy.',
+          qty: 2400,
+          unit: 'units',
+          minThreshold: 800,
+          note: '12 Pallets in dry storage',
+          image: REAL_PHOTOS.bottleDarkGreen
+        },
+        {
+          id: 'MAT-03',
+          category: 'ARTISAN PAPER GOODS',
+          name: 'Provenance Certificate Letterpress',
+          desc: '350gsm heavy cotton stock with blind debossed estate insignia.',
+          qty: 1120,
+          unit: 'sheets',
+          minThreshold: 300,
+          note: 'Watermarked & numbered',
+          image: REAL_PHOTOS.letterpressStock
+        },
+        {
+          id: 'MAT-04',
+          category: 'LIMITED COFFRETS',
+          name: 'Spanish Olive Wood Collector Coffrets',
+          desc: 'Hand-milled from pruned centenary grove timbers, brass latch.',
+          qty: 160,
+          unit: 'boxes',
+          minThreshold: 250,
+          note: '2-week artisan lead time',
+          image: REAL_PHOTOS.oliveWoodBox
+        }
+      ],
+      labBatches: [
+        {
+          id: 'BATCH-04-A',
+          cultivar: 'Early Harvest Picual',
+          parcel: 'Parcel 01 • Sierra de Segura (840m)',
+          acidity: 0.14,
+          polyphenols: 680,
+          extractionTemp: 19.2,
+          argonShield: 99.8,
+          sensoryNotes: 'Green Almond, Artichoke, Peppery Finish',
+          isoCert: 'ISO-17025-04A',
+          image: REAL_PHOTOS.oliveOilPour
+        },
+        {
+          id: 'BATCH-04-B',
+          cultivar: 'Hojiblanca Reserva Familiar',
+          parcel: 'Parcel 02 • Subbética North Slope (720m)',
+          acidity: 0.18,
+          polyphenols: 540,
+          extractionTemp: 19.6,
+          argonShield: 99.7,
+          sensoryNotes: 'Fresh Cut Grass, Green Apple, White Pepper',
+          isoCert: 'ISO-17025-04B',
+          image: REAL_PHOTOS.goldenOlives
+        },
+        {
+          id: 'BATCH-04-D',
+          cultivar: 'Bio Demeter Arbequina Delicata',
+          parcel: 'Parcel 03 • Guadalquivir Terrace (510m)',
+          acidity: 0.19,
+          polyphenols: 320,
+          extractionTemp: 20.1,
+          argonShield: 99.8,
+          sensoryNotes: 'Ripe Banana, Sweet Almond, Silky Butter',
+          isoCert: 'ISO-17025-04D',
+          image: REAL_PHOTOS.oliveGroveSun
+        },
+        {
+          id: 'BATCH-04-M',
+          cultivar: 'Wild Rosemary & Citrus Maceration',
+          parcel: 'Parcel 04 • Centenary Ridge (910m)',
+          acidity: 0.16,
+          polyphenols: 495,
+          extractionTemp: 18.9,
+          argonShield: 99.9,
+          sensoryNotes: 'Wild Mountain Rosemary, Meyer Lemon Zest',
+          isoCert: 'ISO-17025-04M',
+          image: REAL_PHOTOS.rosemaryHerb
+        }
+      ],
+      groves: [
+        {
+          id: 'PARCEL-01',
+          name: 'Sierra de Segura High Terrace',
+          cultivar: 'Centenary Picual (180+ yrs)',
+          elevation: '840m ASL',
+          hectares: 42.5,
+          soilMoisture: '28.4% Optimal',
+          status: 'HARVEST COMPLETE',
+          image: REAL_PHOTOS.oliveGroveSun
+        },
+        {
+          id: 'PARCEL-02',
+          name: 'Subbética Limestone Ridge',
+          cultivar: 'Hojiblanca de Montaña',
+          elevation: '720m ASL',
+          hectares: 36.0,
+          soilMoisture: '26.1% Optimal',
+          status: 'PRUNING & MULCH',
+          image: REAL_PHOTOS.mediterraneanHills
+        },
+        {
+          id: 'PARCEL-03',
+          name: 'Guadalquivir Biodynamic Valley',
+          cultivar: 'Demeter Arbequina',
+          elevation: '510m ASL',
+          hectares: 29.0,
+          soilMoisture: '31.0% Irrigated',
+          status: 'DEMETER CERTIFIED',
+          image: REAL_PHOTOS.andalusiaTerrace
+        },
+        {
+          id: 'PARCEL-04',
+          name: 'El Mirador Botanical Sanctuary',
+          cultivar: 'Wild Picual & Rosemary',
+          elevation: '910m ASL',
+          hectares: 18.5,
+          soilMoisture: '24.8% Dry-Farmed',
+          status: 'ACTIVE MONITORING',
+          image: REAL_PHOTOS.goldenOlives
+        }
+      ],
+      journalArticles: [
+        {
+          id: 'ART-01',
+          title: 'Poached Turbot with Early Harvest Picual Emulsion',
+          author: 'Chef Camille Laurent',
+          category: 'CULINARY PAIRING',
+          readTime: '6 min read',
+          status: 'PENDING APPROVAL',
+          excerpt: 'Balancing 680 mg/kg high-polyphenol bitterness against line-caught Atlantic turbot and sea fennel.',
+          image: REAL_PHOTOS.gastronomyPlate
+        },
+        {
+          id: 'ART-02',
+          title: 'Cold Extraction Below 19.5°C: Preserving Oleocanthal',
+          author: 'Dr. Mateo Valdés, Master Miller',
+          category: 'MILLING SCIENCE',
+          readTime: '8 min read',
+          status: 'PUBLISHED',
+          excerpt: 'How two-phase malaxation under inert argon gas prevents enzymatic oxidation during October pressing.',
+          image: REAL_PHOTOS.oliveOilPour
+        },
+        {
+          id: 'ART-03',
+          title: 'Dry-Farmed Centenary Groves of Sierra de Segura',
+          author: 'Elena Navarro',
+          category: 'TERROIR & HERITAGE',
+          readTime: '5 min read',
+          status: 'PUBLISHED',
+          excerpt: 'Exploring limestone root systems at 840 meters elevation where diurnal temperature swings concentrate aromatics.',
+          image: REAL_PHOTOS.oliveGroveSun
+        },
+        {
+          id: 'ART-04',
+          title: 'Sourdough & Single-Cultivar Tasting Rituals',
+          author: 'Julien Moreau',
+          category: 'TASTING NOTES',
+          readTime: '4 min read',
+          status: 'PUBLISHED',
+          excerpt: 'A sommelier guide to warming cobalt tasting glasses and evaluating green almond and artichoke notes.',
+          image: REAL_PHOTOS.culinaryDish
+        }
+      ],
+      patrons: [
+        {
+          id: 'PAT-01',
+          name: 'Henri de Montfort',
+          city: 'Lyon, France',
+          tier: 'Founder’s Reserve (12 btl/yr)',
+          bottlesAllocated: 12,
+          status: 'PENDING APPROVAL',
+          joined: 'Nov 27, 2026'
+        },
+        {
+          id: 'PAT-02',
+          name: 'Elena Rostova',
+          city: 'Zurich, Switzerland',
+          tier: 'Estate Sommelier (6 btl/yr)',
+          bottlesAllocated: 6,
+          status: 'PENDING APPROVAL',
+          joined: 'Nov 27, 2026'
+        },
+        {
+          id: 'PAT-03',
+          name: 'Alexandre Vane-Hastings',
+          city: 'Paris, France',
+          tier: 'Founder’s Reserve (12 btl/yr)',
+          bottlesAllocated: 12,
+          status: 'ACTIVE PATRON',
+          joined: 'Oct 12, 2023'
+        },
+        {
+          id: 'PAT-04',
+          name: 'Julian Vance-Sterling',
+          city: 'London, United Kingdom',
+          tier: 'Collector Coffret (8 btl/yr)',
+          bottlesAllocated: 8,
+          status: 'ACTIVE PATRON',
+          joined: 'Jan 19, 2024'
+        },
+        {
+          id: 'PAT-05',
+          name: 'Matteo Conti',
+          city: 'Milan, Italy',
+          tier: 'Estate Sommelier (6 btl/yr)',
+          bottlesAllocated: 6,
+          status: 'ACTIVE PATRON',
+          joined: 'Apr 04, 2024'
+        }
+      ],
+      orders: [
+        {
+          id: '#FR-2024-884',
+          patron: 'Alexandre Vane-Hastings',
+          destination: 'Paris, France',
+          items: '2× Single Estate Picual Reserve (500ml)',
+          transitTemp: '14.8°C',
+          waxSeal: 'Deep Olive Wax • Gift Note',
+          certId: 'ISSUED (#04-0182)',
+          status: 'IN TRANSIT'
+        },
+        {
+          id: '#UK-2024-883',
+          patron: 'Julian Vance-Sterling',
+          destination: 'London, United Kingdom',
+          items: '1× Estate Harvest Coffret (2×500ml)',
+          transitTemp: '15.2°C',
+          waxSeal: 'Terracotta Wax • Linen Wrap',
+          certId: 'ISSUED (#04-0181)',
+          status: 'CUSTOMS CLEARED'
+        },
+        {
+          id: '#IT-2024-882',
+          patron: 'Matteo Conti',
+          destination: 'Milan, Italy',
+          items: '4× Early Harvest Picual (500ml)',
+          transitTemp: '14.1°C',
+          waxSeal: 'Standard Estate Seal',
+          certId: 'ISSUED (#04-0180)',
+          status: 'DELIVERED'
+        },
+        {
+          id: '#CH-2024-881',
+          patron: 'Elena Rostova',
+          destination: 'Zurich, Switzerland',
+          items: '1× Millennium Grove Single-Tree (500ml)',
+          transitTemp: '14.4°C',
+          waxSeal: 'Gold Crest Wax • Wood Box',
+          certId: 'ISSUED (#04-0179)',
+          status: 'DISPATCHED'
+        }
+      ]
+    };
+
+    // Load or initialize persistent CMS state
+    let state = JSON.parse(localStorage.getItem('oil_olive_cms_v3') || 'null') || JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let activePage = 'cellar';
+    let activeVatIndex = 0;
+    let activeSkuFilter = 'all';
+    let globalSearch = '';
+    let carouselOffset = 0;
+    let ledgerPage = 1;
+    const ledgerPerPage = 6;
+
+    function saveState() {
+      try {
+        localStorage.setItem('oil_olive_cms_v3', JSON.stringify(state));
+        updateSidebarBadges();
+      } catch (err) {
+        showCmsToast('Storage Limit Reached', 'Uploaded image is too large for browser storage; try a smaller photo.');
+      }
+    }
+
+    function updateSidebarBadges() {
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('nav-badge-storefront', state.storefrontPages.length);
+      setTxt('nav-badge-cellar', state.skus.length);
+      setTxt('nav-badge-batches', state.labBatches.length);
+      setTxt('nav-badge-groves', state.groves.length);
+      setTxt('nav-badge-journal', state.journalArticles.length);
+      setTxt('nav-badge-patrons', state.patrons.length);
+      setTxt('nav-badge-logistics', state.orders.length);
+      setTxt('header-active-batch', state.settings.activeBatch);
+      setTxt('header-admin-name', state.settings.estateMaster);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PAGE ROUTER & SIDEBAR NAVIGATION
+    // -----------------------------------------------------------------------
+    function switchPage(pageKey) {
+      activePage = pageKey;
+      document.querySelectorAll('.sidebar-link').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-nav') === pageKey;
+        if (isTarget) {
+          btn.classList.remove('text-taupe');
+          btn.classList.add('bg-forest', 'text-ivory', 'shadow-sm');
+        } else {
+          btn.classList.remove('bg-forest', 'text-ivory', 'shadow-sm');
+          btn.classList.add('text-taupe');
+        }
+      });
+
+      if (window.innerWidth < 1024) toggleSidebar(false);
+      renderWorkspace();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('vault-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearch = val.trim().toLowerCase();
+      renderWorkspace();
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById('cms-workspace');
+      if (!ws) return;
+
+      if (activePage === 'overview') renderOverviewPage(ws);
+      else if (activePage === 'storefront') renderStorefrontPage(ws);
+      else if (activePage === 'cellar') renderCellarPage(ws);
+      else if (activePage === 'batches') renderBatchesPage(ws);
+      else if (activePage === 'groves') renderGrovesPage(ws);
+      else if (activePage === 'journal') renderJournalPage(ws);
+      else if (activePage === 'patrons') renderPatronsPage(ws);
+      else if (activePage === 'logistics') renderLogisticsPage(ws);
+      else if (activePage === 'settings') renderSettingsPage(ws);
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. PAGE 1: OVERVIEW (HARVEST & ALLOCATION COMMAND CENTER)
+    // -----------------------------------------------------------------------
+    function renderOverviewPage(ws) {
+      const totalBottled = state.skus.reduce((sum, s) => sum + s.available, 0);
+      const totalPatrons = 442 + state.patrons.length;
+      const pendingPatrons = state.patrons.filter(p => p.status === 'PENDING APPROVAL');
+      const pendingArticles = state.journalArticles.filter(a => a.status === 'PENDING APPROVAL');
+      const lowStockSkus = state.skus.filter(s => s.available < s.reorderTrigger);
+
+      ws.innerHTML = `
+        <div class="view-panel space-y-8">
+          <!-- Header -->
+          <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">
+                01 / ESTATE COMMAND • JAÉN &amp; ANDALUSIAN HIGHLANDS
+              </div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] leading-tight headline-olive-gold">
+                Harvest &amp; Allocation Overview
+              </h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="syncMillTelemetry()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory border border-stone hover:border-forest text-forest font-mono text-[11px] font-bold uppercase cursor-pointer">
+                <i id="mill-sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5 text-forest-emerald"></i>
+                <span>Sync Mill Telemetry</span>
+              </button>
+              <button onclick="exportCellarManifest()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-emerald text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Export Ledger</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Top KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault">
+              <div class="flex items-start justify-between mb-3">
+                <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">BATCH #04 ALLOCATION REVENUE</span>
+                <span class="w-8 h-8 rounded-xl bg-forest-sage text-forest-emerald flex items-center justify-center"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+              </div>
+              <div class="font-serif font-bold text-4xl text-forest mb-2">€${state.settings.revenueTotal.toLocaleString()}</div>
+              <span class="px-2 py-0.5 rounded-md bg-forest-sage text-forest-emerald font-mono text-[11px] font-bold">+18.2% vs. Batch #03</span>
+            </div>
+
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault">
+              <div class="flex items-start justify-between mb-3">
+                <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">VAULT INVENTORY REMAINING</span>
+                <span class="w-8 h-8 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center"><i data-lucide="archive" class="w-4 h-4"></i></span>
+              </div>
+              <div class="font-serif font-bold text-4xl text-forest mb-2">${totalBottled.toLocaleString()} <span class="text-base font-sans text-taupe font-semibold">/ 3,200</span></div>
+              <span class="px-2 py-0.5 rounded-md bg-terracotta-soft text-terracotta-deep font-mono text-[11px] font-bold">${lowStockSkus.length} Low-Stock Alert${lowStockSkus.length === 1 ? '' : 's'}</span>
+            </div>
+
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault">
+              <div class="flex items-start justify-between mb-3">
+                <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">HARVEST CLUB PATRONS</span>
+                <span class="w-8 h-8 rounded-xl bg-gold-soft text-gold-rich flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+              </div>
+              <div class="font-serif font-bold text-4xl text-forest mb-2">${totalPatrons} <span class="text-base font-sans text-taupe font-semibold">/ 500</span></div>
+              <span class="px-2 py-0.5 rounded-md bg-gold-soft text-gold-rich font-mono text-[11px] font-bold">88.4% Cap • 58 seats left</span>
+            </div>
+
+            <div class="bg-forest rounded-2xl p-6 border border-forest-emerald shadow-forest-elevated text-ivory">
+              <div class="flex items-start justify-between mb-3">
+                <span class="font-mono text-[10.5px] font-bold text-[#A5C4B1] uppercase">CLIMATE-CONTROLLED TRANSIT</span>
+                <span class="w-8 h-8 rounded-xl bg-white/10 text-gold flex items-center justify-center"><i data-lucide="thermometer" class="w-4 h-4"></i></span>
+              </div>
+              <div class="font-serif font-bold text-4xl text-white mb-2">99.8%</div>
+              <div class="flex items-center justify-between font-mono text-[10.5px] text-gold">
+                <span>&lt;20°C Verified</span>
+                <span>Avg 14.6°C</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 / Digital Estate Storefront Page Connections (Quick CMS Edit) -->
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-mono text-[10.5px] font-bold tracking-widest text-gold-rich uppercase">02 / DIGITAL ESTATE</div>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Storefront Page Connections &amp; Live Status</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openAddStorefrontModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer">
+                  <i data-lucide="plus" class="w-3.5 h-3.5 text-gold"></i> Add Storefront Page
+                </button>
+                <button onclick="switchPage('storefront')" class="px-3.5 py-2 rounded-xl bg-ivory border border-stone hover:border-forest font-mono text-[10.5px] font-bold text-forest uppercase cursor-pointer">
+                  Manage All (${state.storefrontPages.length})
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.storefrontPages.map((pg, idx) => `
+                <div class="bg-ivory rounded-2xl border border-stone shadow-vault overflow-hidden flex flex-col justify-between group">
+                  <div>
+                    <div class="h-28 photo-frame relative">
+                      <img src="${pg.image}" onerror="imgFallback(this)" alt="${pg.title}" class="photo-asset w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent"></div>
+                      <span class="absolute top-2.5 left-3 font-mono text-[10px] font-bold text-white/90 bg-black/45 px-2 py-0.5 rounded">${pg.slug}</span>
+                      <span class="absolute top-2.5 right-3 font-mono text-[9.5px] font-bold px-2 py-0.5 rounded-full ${pg.status === 'LIVE' ? 'bg-forest-sage text-forest-emerald' : 'bg-gold-soft text-gold-rich'}">${pg.badgeText}</span>
+                    </div>
+                    <div class="p-4">
+                      <h3 class="font-serif font-bold text-xl text-forest leading-tight">${pg.title}</h3>
+                      <p class="text-xs text-taupe mt-1">${pg.subtitle}</p>
+                    </div>
+                  </div>
+                  <div class="px-4 pb-4 flex items-center justify-between gap-2">
+                    <button onclick="openEditStorefrontModal(${idx})" class="px-3 py-1.5 rounded-lg bg-forest hover:bg-forest-emerald text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">
+                      Edit Page
+                    </button>
+                    <button onclick="deleteStorefrontPage(${idx})" class="p-1.5 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft transition-colors cursor-pointer" title="Remove Page">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 03 / Organoleptic Lab Telemetry + 04 / Pending Approvals -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left 7 Cols: Batch #04 Organoleptic & Lab Telemetry -->
+            <div class="lg:col-span-7 bg-ivory rounded-3xl p-6 sm:p-8 border border-stone shadow-vault flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <div class="font-mono text-[10.5px] font-bold tracking-widest text-gold-rich uppercase">03 / GASTRONOMIC PROOF</div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Batch #04 Organoleptic &amp; Lab Telemetry</h2>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-forest-sage text-forest-emerald font-mono text-[10px] font-bold">● ISO 17025 CERTIFIED</span>
+                </div>
+
+                <!-- Real Olive Oil Pouring Feature Banner -->
+                <div class="h-44 rounded-2xl photo-frame relative mb-6 border border-stone">
+                  <img src="${REAL_PHOTOS.oliveOilPour}" onerror="imgFallback(this)" alt="Batch #04 Cold Extraction" class="photo-asset w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-r from-forest-deep/80 via-forest-deep/35 to-transparent flex items-center p-6">
+                    <div class="text-white max-w-sm">
+                      <div class="font-mono text-[10px] font-bold text-gold uppercase tracking-wider">CENTRIFUGE EXTRACTION • 19.2°C</div>
+                      <div class="font-serif font-bold text-2xl mt-1">680 mg/kg Total Biophenols</div>
+                      <p class="text-xs text-[#DCE6DF] mt-1">Ultra-low 0.14% free oleic acidity under zero-oxygen argon headspace.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded-xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex justify-between font-mono text-xs font-bold mb-1"><span>FREE OLEIC ACIDITY</span><span class="text-forest">0.14%</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-stone overflow-hidden"><div class="h-full bg-forest w-[18%]"></div></div>
+                    <div class="text-[10.5px] text-taupe mt-1">Extra Virgin threshold: &lt;0.80%</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex justify-between font-mono text-xs font-bold mb-1"><span>POLYPHENOL DENSITY</span><span class="text-gold-rich">680 mg/kg</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-stone overflow-hidden"><div class="h-full bg-gold w-[88%]"></div></div>
+                    <div class="text-[10.5px] text-taupe mt-1">High-phenolic early harvest profile</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex justify-between font-mono text-xs font-bold mb-1"><span>COLD EXTRACTION TEMP</span><span class="text-forest">&lt;19.2°C</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-stone overflow-hidden"><div class="h-full bg-forest-emerald w-[64%]"></div></div>
+                    <div class="text-[10.5px] text-taupe mt-1">2-phase decanter centrifuge</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex justify-between font-mono text-xs font-bold mb-1"><span>ARGON HEADSPACE SHIELD</span><span class="text-forest">99.8%</span></div>
+                    <div class="w-full h-1.5 rounded-full bg-stone overflow-hidden"><div class="h-full bg-forest w-[99%]"></div></div>
+                    <div class="text-[10.5px] text-taupe mt-1">Zero-oxygen AISI-316L tanks</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: 04 / Pending Approvals Action Queue -->
+            <div class="lg:col-span-5 bg-ivory rounded-3xl p-6 sm:p-8 border border-stone shadow-vault flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <div class="font-mono text-[10.5px] font-bold tracking-widest text-terracotta-deep uppercase">04 / ACTION QUEUE</div>
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Pending Approvals</h2>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-terracotta-soft text-terracotta-deep font-mono text-[10.5px] font-bold">
+                    ${pendingPatrons.length + pendingArticles.length + lowStockSkus.length} ITEMS
+                  </span>
+                </div>
+
+                <div class="space-y-3">
+                  <!-- Patron Applications -->
+                  <div class="p-4 rounded-2xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono text-[10px] font-bold text-gold-rich uppercase">● HARVEST CLUB • ${pendingPatrons.length} APPLICATIONS</span>
+                      <button onclick="switchPage('patrons')" class="px-2.5 py-1 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">Review</button>
+                    </div>
+                    <div class="font-serif font-bold text-lg text-forest">Patron Membership Queue</div>
+                    <p class="text-xs text-taupe mt-0.5">
+                      ${pendingPatrons.length > 0 ? pendingPatrons.map(p => `${p.name} (${p.city})`).join(' & ') + ' awaiting allocation approval.' : 'All patron applications approved.'}
+                    </p>
+                  </div>
+
+                  <!-- Culinary Journal Submission -->
+                  <div class="p-4 rounded-2xl bg-[#F6F4EF] border border-stone">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono text-[10px] font-bold text-forest-emerald uppercase">● CULINARY JOURNAL • ${pendingArticles.length} SUBMISSION</span>
+                      <button onclick="switchPage('journal')" class="px-2.5 py-1 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">Approve</button>
+                    </div>
+                    <div class="font-serif font-bold text-lg text-forest">Editorial Sign-Off</div>
+                    <p class="text-xs text-taupe mt-0.5">
+                      ${pendingArticles.length > 0 ? `"${pendingArticles[0].title}" ready for publication.` : 'All culinary essays published.'}
+                    </p>
+                  </div>
+
+                  <!-- Vault Low Stock Alert -->
+                  <div class="p-4 rounded-2xl bg-terracotta-soft/60 border border-terracotta/30">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="font-mono text-[10px] font-bold text-terracotta-deep uppercase">● VAULT ALERT • CRITICAL</span>
+                      <button onclick="switchPage('cellar')" class="px-2.5 py-1 rounded-lg bg-terracotta-deep text-white font-mono text-[10px] font-bold uppercase cursor-pointer">Lock Vault</button>
+                    </div>
+                    <div class="font-serif font-bold text-lg text-forest">Early Harvest Picual Buffer</div>
+                    <p class="text-xs text-taupe mt-0.5">
+                      ${lowStockSkus.length} SKU(s) currently below safe buffer floor. Stage bottling run in Cellar Vault.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real Grove Parcel Preview Card -->
+              <div onclick="switchPage('groves')" class="h-24 rounded-2xl photo-frame relative border border-stone cursor-pointer group">
+                <img src="${REAL_PHOTOS.oliveGroveSun}" onerror="imgFallback(this)" alt="Parcel 01 Sierra de Segura" class="photo-asset w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/45 flex items-center justify-between px-4">
+                  <span class="font-mono text-[10.5px] font-bold text-white uppercase tracking-wider">PARCEL 01 • SIERRA DE SEGURA (840M)</span>
+                  <span class="text-gold font-mono text-xs font-bold">Inspect →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PAGE 2: STOREFRONT & HOME CMS (FULL ADD / EDIT / DELETE PAGES)
+    // -----------------------------------------------------------------------
+    function renderStorefrontPage(ws) {
+      const pages = state.storefrontPages.filter(p =>
+        !globalSearch || p.title.toLowerCase().includes(globalSearch) || p.slug.toLowerCase().includes(globalSearch)
+      );
+
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">
+                02 / DIGITAL ESTATE STOREFRONT CMS
+              </div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">
+                Storefront Pages &amp; Campaign Manager
+              </h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">
+                Add new storefront routes, upload custom or preset campaign photography, toggle LIVE/DRAFT status, or remove obsolete pages.
+              </p>
+            </div>
+            <button onclick="openAddStorefrontModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-emerald text-ivory font-mono text-[11px] font-bold uppercase shadow-sm cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 text-gold"></i>
+              <span>Add New Storefront Page</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            ${pages.map((pg) => {
+              const realIdx = state.storefrontPages.findIndex(x => x.id === pg.id);
+              return `
+                <article class="bg-ivory rounded-2xl border border-stone shadow-vault hover:shadow-vault-hover transition-all flex flex-col justify-between overflow-hidden group">
+                  <div>
+                    <div class="h-44 photo-frame relative">
+                      <img src="${pg.image}" onerror="imgFallback(this)" alt="${pg.title}" class="photo-asset w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md font-mono text-[10px] font-bold text-white">${pg.slug}</span>
+                      <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full font-mono text-[10px] font-bold ${pg.status === 'LIVE' ? 'bg-forest-sage text-forest-emerald' : 'bg-gold-soft text-gold-rich'}">${pg.badgeText}</span>
+                      <div class="absolute bottom-3 left-4 right-4 text-white">
+                        <div class="font-mono text-[10px] text-gold">Updated ${pg.lastUpdated}</div>
+                        <h3 class="font-serif font-bold text-2xl leading-tight">${pg.title}</h3>
+                      </div>
+                    </div>
+                    <div class="p-5">
+                      <p class="text-xs font-medium text-taupe leading-relaxed">${pg.subtitle}</p>
+                    </div>
+                  </div>
+                  <div class="px-5 pb-5 pt-2 border-t border-[#ECE6DA] flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <button onclick="openEditStorefrontModal(${realIdx})" class="px-3 py-1.5 rounded-lg bg-forest hover:bg-forest-emerald text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer">
+                        Edit Content
+                      </button>
+                      <button onclick="toggleStorefrontStatus(${realIdx})" class="px-3 py-1.5 rounded-lg bg-[#F6F4EF] hover:bg-stone/70 text-charcoal border border-stone font-mono text-[10.5px] font-bold uppercase cursor-pointer">
+                        ${pg.status === 'LIVE' ? 'Set Draft' : 'Publish Live'}
+                      </button>
+                    </div>
+                    <button onclick="deleteStorefrontPage(${realIdx})" class="p-2 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft transition-colors cursor-pointer" title="Delete Page">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAddStorefrontModal() {
+      openCmsModal('ADD NEW STOREFRONT PAGE', `
+        <form onsubmit="submitStorefrontForm(event, -1)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] font-bold uppercase mb-1">Page Title</label>
+              <input id="pg-title" required placeholder="e.g., Private Sommelier Tastings" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] font-bold uppercase mb-1">URL Route Slug</label>
+              <input id="pg-slug" required placeholder="e.g., /private-tastings" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Campaign Subtitle / Description</label>
+            <input id="pg-subtitle" required placeholder="Hero campaign summary and live inventory status" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-medium" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Status</label>
+            <select id="pg-status" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold">
+              <option value="LIVE">LIVE</option>
+              <option value="DRAFT">DRAFT</option>
+              <option value="LOW STOCK">LOW STOCK</option>
+            </select>
+          </div>
+          ${renderImagePickerHtml('pg-image', REAL_PHOTOS.oliveGroveSun, 'Hero Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Create Page</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openEditStorefrontModal(idx) {
+      const pg = state.storefrontPages[idx];
+      openCmsModal(`EDIT STOREFRONT PAGE • ${pg.slug}`, `
+        <form onsubmit="submitStorefrontForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] font-bold uppercase mb-1">Page Title</label>
+              <input id="pg-title" required value="${pg.title}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] font-bold uppercase mb-1">URL Route Slug</label>
+              <input id="pg-slug" required value="${pg.slug}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Campaign Subtitle</label>
+            <input id="pg-subtitle" required value="${pg.subtitle}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-medium" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Status</label>
+            <select id="pg-status" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold">
+              <option value="LIVE" ${pg.status === 'LIVE' ? 'selected' : ''}>LIVE</option>
+              <option value="DRAFT" ${pg.status === 'DRAFT' ? 'selected' : ''}>DRAFT</option>
+              <option value="LOW STOCK" ${pg.status === 'LOW STOCK' ? 'selected' : ''}>LOW STOCK</option>
+            </select>
+          </div>
+          ${renderImagePickerHtml('pg-image', pg.image, 'Hero Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Changes</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitStorefrontForm(e, idx) {
+      e.preventDefault();
+      const title = document.getElementById('pg-title').value.trim();
+      const slug = document.getElementById('pg-slug').value.trim();
+      const subtitle = document.getElementById('pg-subtitle').value.trim();
+      const status = document.getElementById('pg-status').value;
+      const image = document.getElementById('pg-image').value.trim() || REAL_PHOTOS.oliveGroveSun;
+      const badgeText = status === 'LIVE' ? '• LIVE' : (status === 'LOW STOCK' ? '• LOW STOCK' : 'DRAFT PENDING');
+
+      if (idx === -1) {
+        state.storefrontPages.push({
+          id: 'PG-' + Date.now(),
+          title, slug, subtitle, status, badgeText, image,
+          lastUpdated: 'Just now'
+        });
+        showCmsToast('Storefront Page Added', `${title} (${slug}) created and synced.`);
+      } else {
+        Object.assign(state.storefrontPages[idx], { title, slug, subtitle, status, badgeText, image, lastUpdated: 'Just now' });
+        showCmsToast('Storefront Page Updated', `${title} changes published.`);
+      }
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+    }
+
+    function toggleStorefrontStatus(idx) {
+      const pg = state.storefrontPages[idx];
+      pg.status = pg.status === 'LIVE' ? 'DRAFT' : 'LIVE';
+      pg.badgeText = pg.status === 'LIVE' ? '• LIVE' : 'DRAFT PENDING';
+      pg.lastUpdated = 'Just now';
+      saveState();
+      renderWorkspace();
+      showCmsToast('Page Status Toggled', `${pg.title} is now ${pg.status}.`);
+    }
+
+    function deleteStorefrontPage(idx) {
+      const removed = state.storefrontPages.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Storefront Page Removed', `${removed.title} deleted from Digital Estate.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. PAGE 3: THE CELLAR & INVENTORY (FULL ADD / EDIT / DELETE VATS, SKUS & PACKAGING)
+    // -----------------------------------------------------------------------
+    function renderCellarPage(ws) {
+      const totalLiquid = state.vats.reduce((s, v) => s + v.currentLiters, 0);
+      const totalCap = Math.max(1, state.vats.reduce((s, v) => s + v.capacityLiters, 0));
+      const liquidPct = ((totalLiquid / totalCap) * 100).toFixed(1);
+      const totalBottled = state.skus.reduce((s, item) => s + item.available, 0);
+      const totalClub = state.skus.reduce((s, item) => s + item.clubReserved, 0);
+      const lowSkus = state.skus.filter(item => item.available < item.reorderTrigger);
+
+      if (activeVatIndex >= state.vats.length) activeVatIndex = Math.max(0, state.vats.length - 1);
+
+      ws.innerHTML = `
+        <div class="view-panel space-y-9">
+          <!-- Page Header -->
+          <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
+            <div class="max-w-2xl">
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">
+                03 / ESTATE CELLAR VAULT &amp; BOTTLING STOCK
+              </div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.06] headline-olive-gold mb-2">
+                Cellar Vault &amp; Physical Inventory Control
+              </h1>
+              <p class="text-[13.5px] font-medium text-taupe leading-relaxed">
+                Add, edit, or remove subterranean stainless vats, bottled estate SKUs, harvest club quotas, and ancillary packaging reserves with custom device photos.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button onclick="checkVaultSensors()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory border border-stone hover:border-forest text-forest font-mono text-[11px] font-bold uppercase cursor-pointer">
+                <i id="sensor-sweep-icon" data-lucide="activity" class="w-3.5 h-3.5 text-forest-emerald"></i>
+                <span>Check Vault Sensors</span>
+              </button>
+              <button onclick="openAddVatModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ivory border border-stone hover:border-forest text-forest font-mono text-[11px] font-bold uppercase cursor-pointer">
+                <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-gold-rich"></i>
+                <span>Add Stainless Vat</span>
+              </button>
+              <button onclick="openAddSkuModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest hover:bg-forest-emerald text-ivory font-mono text-[11px] font-bold uppercase shadow-sm cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-gold"></i>
+                <span>Add Bottled SKU</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 4 Top KPI Summary Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between mb-3">
+                  <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">LIQUID VAULT STORAGE</span>
+                  <span class="w-8 h-8 rounded-xl bg-forest-sage text-forest-emerald flex items-center justify-center"><i data-lucide="droplets" class="w-4 h-4"></i></span>
+                </div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="font-serif font-bold text-4xl text-forest">${totalLiquid.toLocaleString()}</span>
+                  <span class="text-sm font-bold text-taupe">Liters</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-forest-sage text-forest-emerald font-mono text-[11px] font-bold">${liquidPct}% Bulk Cap.</span>
+              </div>
+              <div class="mt-4">
+                <div class="w-full h-2 rounded-full bg-[#EAE4D7] overflow-hidden mb-2">
+                  <div class="h-full rounded-full bg-forest" style="width: ${Math.min(100, liquidPct)}%;"></div>
+                </div>
+                <div class="font-mono text-[10.5px] text-taupe">${state.vats.length} Argon-Sealed Vats at ${state.settings.targetTemp}</div>
+              </div>
+            </div>
+
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between mb-3">
+                  <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">BOTTLED CELLAR STOCK</span>
+                  <span class="w-8 h-8 rounded-xl bg-gold-soft text-gold-rich flex items-center justify-center"><i data-lucide="wine" class="w-4 h-4"></i></span>
+                </div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="font-serif font-bold text-4xl text-forest">${totalBottled.toLocaleString()}</span>
+                  <span class="text-sm font-bold text-taupe">Units</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-gold-soft text-gold-rich font-mono text-[11px] font-bold">${state.skus.length} Active Estate SKUs</span>
+              </div>
+              <div class="pt-3 mt-4 border-t border-[#ECE6DA] flex items-center justify-between text-xs font-bold text-charcoal">
+                <span>● Retail Ready</span>
+                <span class="text-forest-emerald">Verified Stock</span>
+              </div>
+            </div>
+
+            <div class="bg-ivory rounded-2xl p-6 border border-stone shadow-vault flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between mb-3">
+                  <span class="font-mono text-[10.5px] font-bold text-taupe uppercase">HARVEST CLUB ALLOCATION</span>
+                  <span class="w-8 h-8 rounded-xl bg-forest-sage text-forest flex items-center justify-center"><i data-lucide="lock" class="w-4 h-4"></i></span>
+                </div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="font-serif font-bold text-4xl text-terracotta-deep">${totalClub.toLocaleString()}</span>
+                  <span class="text-sm font-bold text-taupe">Units</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-forest-sage text-forest font-mono text-[11px] font-bold">Secured Reserve</span>
+              </div>
+              <div class="pt-3 mt-4 border-t border-[#ECE6DA] flex items-center justify-between font-mono text-[10.5px]">
+                <span class="text-taupe">Spring Release Lot</span>
+                <span class="px-2 py-0.5 rounded bg-[#EFECE4] border border-stone font-bold text-forest">LOCKED</span>
+              </div>
+            </div>
+
+            <div class="bg-ivory rounded-2xl p-6 border border-terracotta/35 shadow-vault flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between mb-3">
+                  <span class="font-mono text-[10.5px] font-bold text-terracotta-deep uppercase">STOCK DEFICIT ALERT</span>
+                  <span class="w-8 h-8 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
+                </div>
+                <div class="flex items-baseline gap-2 mb-2">
+                  <span class="font-serif font-bold text-4xl text-terracotta-deep">${lowSkus.length} SKU${lowSkus.length === 1 ? '' : 's'}</span>
+                  <span class="text-xs font-bold text-taupe">Below Buffer</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-terracotta-soft text-terracotta-deep font-mono text-[11px] font-bold">Action Recommended</span>
+              </div>
+              <div class="pt-3 mt-4 border-t border-[#ECE6DA] font-mono text-[11px] font-bold text-terracotta-deep truncate">
+                ${lowSkus.length > 0 ? `${lowSkus[0].name}: ${lowSkus[0].available} left` : 'All SKUs above safe buffer'}
+              </div>
+            </div>
+          </section>
+
+          <!-- Subterranean Vat & Micro-Oxygenation Matrix + 3D Twin -->
+          <section class="space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+              <div>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Subterranean Vat &amp; Micro-Oxygenation Matrix</h2>
+                <p class="text-xs sm:text-[13px] text-taupe mt-1">Click any vat to inspect in 3D, stage a bottling run, edit telemetry, or remove decommissioned tanks.</p>
+              </div>
+              <button onclick="openAddVatModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer self-start">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-gold"></i> Add New Vat
+              </button>
+            </div>
+
+            <!-- Interactive 3D AISI-316L Stainless Vat Twin -->
+            <div class="bg-gradient-to-br from-[#16281E] via-[#1D3528] to-[#112017] rounded-3xl border border-forest-emerald/60 shadow-forest-elevated overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-7 relative h-[280px] sm:h-[310px]">
+                <div id="three-vat-canvas" class="w-full h-full"></div>
+                <div class="absolute top-4 left-4 pointer-events-none">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/45 backdrop-blur-md border border-white/10 font-mono text-[10px] font-bold text-gold uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                    3D AISI-316L HYDROSTATIC TWIN • DRAG TO ORBIT
+                  </span>
+                </div>
+                <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center gap-2">
+                  ${state.vats.map((v, i) => {
+                    const p = Math.round((v.currentLiters / v.capacityLiters) * 100);
+                    return `
+                      <button onclick="focus3DVat(${i})" class="px-3 py-1.5 rounded-xl font-mono text-[10.5px] font-bold uppercase transition-all cursor-pointer ${i === activeVatIndex ? 'bg-gold text-forest-deep shadow-sm' : 'bg-black/45 hover:bg-black/65 text-ivory border border-white/15'}">
+                        ${v.id} (${p}%)
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+              <div id="vat-3d-readout" class="lg:col-span-5 p-6 sm:p-7 border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col justify-between text-ivory bg-black/15">
+                ${render3DVatInspectorHtml()}
+              </div>
+            </div>
+
+            <!-- Vat Cards Grid with Edit & Delete -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              ${state.vats.map((vat, idx) => {
+                const pct = Math.min(100, Math.round((vat.currentLiters / vat.capacityLiters) * 100));
+                const isSelected = idx === activeVatIndex;
+                return `
+                  <div onclick="focus3DVat(${idx})" class="bg-ivory rounded-2xl border ${isSelected ? 'border-forest ring-2 ring-forest/15' : 'border-stone'} shadow-vault hover:shadow-vault-hover transition-all flex flex-col justify-between overflow-hidden cursor-pointer group">
+                    <div>
+                      <div class="h-28 photo-frame relative">
+                        <img src="${vat.image || REAL_PHOTOS.stainlessCellar}" onerror="imgFallback(this)" alt="${vat.name}" class="photo-asset w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        <span class="absolute top-2.5 left-3 px-2 py-0.5 rounded bg-black/60 font-mono text-[10px] font-bold text-white">${vat.id}</span>
+                        <span class="absolute top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-forest-sage text-forest-emerald font-mono text-[9.5px] font-bold">${vat.status}</span>
+                        <div class="absolute bottom-2.5 left-3 right-3 text-white font-mono text-[10px] font-bold">${vat.lot}</div>
+                      </div>
+                      <div class="p-5">
+                        <h3 class="font-serif font-bold text-xl text-forest leading-snug mb-3">${vat.name}</h3>
+                        <div class="mb-4">
+                          <div class="flex justify-between font-mono text-[11px] mb-1">
+                            <span class="text-taupe">Volume</span>
+                            <span class="font-bold text-charcoal">${vat.currentLiters.toLocaleString()} / ${vat.capacityLiters.toLocaleString()} L</span>
+                          </div>
+                          <div class="w-full h-5 rounded-lg bg-[#EAE4D7] overflow-hidden relative flex items-center">
+                            <div class="h-full bg-forest transition-all" style="width: ${pct}%;"></div>
+                            <span class="absolute left-2.5 font-mono text-[9.5px] font-bold text-white">${pct}% FULL</span>
+                          </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-[#ECE6DA] text-xs">
+                          <div><span class="text-[10px] text-taupe block">Acidity</span><span class="font-mono font-bold">${vat.acidity}</span></div>
+                          <div><span class="text-[10px] text-taupe block">Polyphenols</span><span class="font-mono font-bold text-gold-rich">${vat.polyphenols}</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-5 pb-4 pt-2 border-t border-[#ECE6DA] flex items-center justify-between gap-1.5">
+                      <button onclick="event.stopPropagation(); openStageBottlingModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">
+                        Stage Bottling
+                      </button>
+                      <div class="flex items-center gap-1">
+                        <button onclick="event.stopPropagation(); openEditVatModal(${idx})" class="p-1.5 rounded-lg bg-[#F6F4EF] hover:bg-stone text-charcoal cursor-pointer" title="Edit Vat">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="event.stopPropagation(); deleteVat(${idx})" class="p-1.5 rounded-lg bg-[#F6F4EF] hover:bg-terracotta-soft text-terracotta-deep cursor-pointer" title="Remove Vat">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- Bottled Goods & Vault Allocations (Carousel + Full CRUD Table) -->
+          <section class="bg-ivory rounded-3xl p-6 sm:p-8 border border-stone shadow-vault space-y-6">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Bottled Goods &amp; Vault Allocations</h2>
+                <p class="text-xs sm:text-[13px] text-taupe mt-1">Manage bottled estate releases with live carousel showcase, stock increments, quota editing, and removal.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setSkuFilter('all')" class="px-3 py-1.5 rounded-full font-mono text-[10.5px] font-bold uppercase cursor-pointer ${activeSkuFilter === 'all' ? 'bg-forest text-ivory' : 'bg-[#F2EFE8] text-charcoal'}">All (${state.skus.length})</button>
+                <button onclick="setSkuFilter('reserve')" class="px-3 py-1.5 rounded-full font-mono text-[10.5px] font-bold uppercase cursor-pointer ${activeSkuFilter === 'reserve' ? 'bg-forest text-ivory' : 'bg-[#F2EFE8] text-charcoal'}">Reserves</button>
+                <button onclick="setSkuFilter('infusion')" class="px-3 py-1.5 rounded-full font-mono text-[10.5px] font-bold uppercase cursor-pointer ${activeSkuFilter === 'infusion' ? 'bg-forest text-ivory' : 'bg-[#F2EFE8] text-charcoal'}">Infusions</button>
+                <button onclick="setSkuFilter('coffret')" class="px-3 py-1.5 rounded-full font-mono text-[10.5px] font-bold uppercase cursor-pointer ${activeSkuFilter === 'coffret' ? 'bg-forest text-ivory' : 'bg-[#F2EFE8] text-charcoal'}">Coffrets</button>
+                <button onclick="setSkuFilter('low')" class="px-3 py-1.5 rounded-full font-mono text-[10.5px] font-bold uppercase cursor-pointer ${activeSkuFilter === 'low' ? 'bg-terracotta-deep text-white' : 'bg-terracotta-soft text-terracotta-deep'}">• Low Stock</button>
+                <button onclick="openAddSkuModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold text-forest-deep font-mono text-[10.5px] font-bold uppercase cursor-pointer">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add SKU
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Photographic Carousel -->
+            <div class="rounded-2xl bg-[#F6F4EF] border border-stone p-5">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-forest text-gold font-mono text-[10px] font-bold uppercase">ESTATE BOTTLE CAROUSEL</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="stepProductCarousel(-1)" class="w-9 h-9 rounded-xl bg-ivory hover:bg-forest text-forest hover:text-ivory border border-stone flex items-center justify-center cursor-pointer"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                  <button onclick="stepProductCarousel(1)" class="w-9 h-9 rounded-xl bg-forest hover:bg-forest-emerald text-ivory flex items-center justify-center cursor-pointer"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+              <div id="sku-carousel-viewport" class="overflow-hidden">
+                <div id="sku-carousel-track" class="carousel-track gap-5">
+                  ${renderSkuCarouselCardsHtml()}
+                </div>
+              </div>
+            </div>
+
+            <!-- Physical Bay & Quota Ledger Table -->
+            <div class="overflow-x-auto rounded-2xl border border-stone bg-white">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-[#F6F4EF] border-b border-stone font-mono text-[10px] font-bold tracking-wider text-taupe uppercase">
+                    <th class="py-3.5 px-4">SKU / SPEC / LOT</th>
+                    <th class="py-3.5 px-4">CELLAR BAY</th>
+                    <th class="py-3.5 px-4">RETAIL STOCK</th>
+                    <th class="py-3.5 px-4">CLUB LOCKED</th>
+                    <th class="py-3.5 px-4">COST / PRICE</th>
+                    <th class="py-3.5 px-4">STATUS</th>
+                    <th class="py-3.5 px-4 text-right">ADMIN ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EFECE4] text-[13px]">
+                  ${renderSkuLedgerRowsHtml()}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Ancillary Packaging & Sealing Reserves (With Add / Restock / Remove) -->
+          <section class="bg-ivory rounded-3xl p-6 sm:p-8 border border-stone shadow-vault space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl text-forest">Ancillary Packaging &amp; Sealing Reserves</h2>
+                <p class="text-xs sm:text-[13px] text-taupe mt-1">Dry goods buffer required for bottling runs. Add new materials, restock units, or delete obsolete supplies.</p>
+              </div>
+              <button onclick="openAddPackagingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer self-start">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-gold"></i> Add Packaging Material
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.packaging.map((mat, idx) => {
+                const isLow = mat.qty < mat.minThreshold;
+                return `
+                  <div class="p-4 rounded-2xl ${isLow ? 'bg-[#FBF4F1] border-terracotta/35' : 'bg-[#F6F4EF] border-stone'} border flex flex-col justify-between group">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="font-mono text-[9.5px] font-bold text-taupe uppercase">${mat.category}</span>
+                        <span class="px-2 py-0.5 rounded-full font-mono text-[9.5px] font-bold ${isLow ? 'bg-terracotta-soft text-terracotta-deep' : 'bg-forest-sage text-forest-emerald'}">
+                          ${isLow ? 'LOW BUFFER' : 'OPTIMAL'}
+                        </span>
+                      </div>
+                      <div class="h-24 rounded-xl photo-frame border border-stone mb-3">
+                        <img src="${mat.image}" onerror="imgFallback(this)" alt="${mat.name}" class="photo-asset w-full h-full object-cover" />
+                      </div>
+                      <h3 class="font-serif font-bold text-lg text-forest leading-snug mb-1">${mat.name}</h3>
+                      <p class="text-[11.5px] text-taupe mb-3">${mat.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-stone/80 flex items-center justify-between gap-2">
+                      <div>
+                        <div class="font-serif font-bold text-xl ${isLow ? 'text-terracotta-deep' : 'text-forest'}">${mat.qty.toLocaleString()} ${mat.unit}</div>
+                        <div class="font-mono text-[9.5px] text-taupe">Min: ${mat.minThreshold} ${mat.unit}</div>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button onclick="restockPackaging(${idx})" class="px-2.5 py-1 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer" title="Restock">+Restock</button>
+                        <button onclick="deletePackaging(${idx})" class="p-1.5 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer" title="Remove Material"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+
+      initThreeVatScene();
+      syncCarouselPosition();
+    }
+
+    function render3DVatInspectorHtml() {
+      const vat = state.vats[activeVatIndex] || state.vats[0];
+      if (!vat) return '';
+      const pct = Math.round((vat.currentLiters / vat.capacityLiters) * 100);
+      const headspace = Math.max(0, vat.capacityLiters - vat.currentLiters);
+      return `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-mono text-[10.5px] font-bold tracking-widest text-gold uppercase">${vat.id} • LIVE HYDROSTATIC TELEMETRY</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[#9EE2BA] font-mono text-[10px] font-bold">${pct}% FILLED</span>
+          </div>
+          <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white leading-tight mb-1">${vat.name}</h3>
+          <p class="font-mono text-xs text-[#A7BDB0] mb-5">${vat.lot}</p>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-mono text-[9.5px] text-[#A7BDB0] uppercase">OIL VOLUME</div>
+              <div class="font-serif font-bold text-2xl text-gold mt-0.5">${vat.currentLiters.toLocaleString()} L</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-mono text-[9.5px] text-[#A7BDB0] uppercase">ARGON HEADSPACE</div>
+              <div class="font-serif font-bold text-2xl text-white mt-0.5">${headspace.toLocaleString()} L</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-mono text-[9.5px] text-[#A7BDB0] uppercase">FREE ACIDITY</div>
+              <div class="font-mono text-sm font-bold text-[#9EE2BA] mt-1">${vat.acidity}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+              <div class="font-mono text-[9.5px] text-[#A7BDB0] uppercase">POLYPHENOLS</div>
+              <div class="font-mono text-sm font-bold text-white mt-1">${vat.polyphenols}</div>
+            </div>
+          </div>
+        </div>
+        <button onclick="openStageBottlingModal(${activeVatIndex})" class="w-full py-2.5 px-4 rounded-xl bg-gold hover:bg-[#D4AA52] text-forest-deep font-mono text-[11px] font-bold tracking-wider uppercase transition-colors cursor-pointer">
+          STAGE BOTTLING RUN FROM ${vat.id}
+        </button>
+      `;
+    }
+
+    function getFilteredSkus() {
+      return state.skus.filter((item) => {
+        const isLow = item.available < item.reorderTrigger;
+        const matchCat =
+          activeSkuFilter === 'all' ||
+          (activeSkuFilter === 'low' && isLow) ||
+          item.category === activeSkuFilter;
+        const matchQ =
+          !globalSearch ||
+          item.name.toLowerCase().includes(globalSearch) ||
+          item.sku.toLowerCase().includes(globalSearch) ||
+          item.location.toLowerCase().includes(globalSearch);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderSkuCarouselCardsHtml() {
+      const items = getFilteredSkus();
+      const visible = window.innerWidth >= 1280 ? 3 : (window.innerWidth >= 768 ? 2 : 1);
+      if (items.length === 0) return `<div class="py-8 text-center text-sm text-taupe w-full">No SKUs match this filter.</div>`;
+
+      return items.map((item) => {
+        const realIdx = state.skus.findIndex(s => s.sku === item.sku);
+        const isLow = item.available < item.reorderTrigger;
+        const pct = Math.min(100, Math.round((item.available / item.maxRetail) * 100));
+        const margin = (((item.unitPrice - item.unitCost) / item.unitPrice) * 100).toFixed(1);
+        return `
+          <article class="sku-carousel-card shrink-0 bg-ivory rounded-2xl border border-stone hover:border-forest/40 shadow-2xs flex flex-col justify-between group" style="width: calc((100% - ${(visible - 1) * 20}px) / ${visible});">
+            <div>
+              <div class="relative h-44 rounded-t-2xl photo-frame">
+                <img src="${item.image}" onerror="imgFallback(this)" alt="${item.name}" class="photo-asset w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/20"></div>
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-md font-mono text-[9.5px] font-bold text-white">${item.location}</span>
+                  <span class="px-2.5 py-1 rounded-full font-mono text-[9.5px] font-bold ${isLow ? 'bg-terracotta-soft text-terracotta-deep' : 'bg-forest-sage text-forest-emerald'}">
+                    ${isLow ? `LOW: ${item.available} LEFT` : 'OPTIMAL STOCK'}
+                  </span>
+                </div>
+                <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between text-white">
+                  <div>
+                    <div class="font-mono text-[10px] font-bold text-gold">${item.sku}</div>
+                    <div class="font-mono text-[11px] text-white/90">€${item.unitCost.toFixed(2)} cost • ${margin}% Margin</div>
+                  </div>
+                  <div class="font-serif font-bold text-2xl">€${item.unitPrice.toFixed(2)}</div>
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="font-serif font-bold text-xl text-forest leading-snug mb-1">${item.name}</h3>
+                <p class="font-mono text-[10.5px] text-taupe mb-3">${item.spec}</p>
+                <div class="p-3 rounded-xl bg-[#F6F4EF] border border-[#E8E2D6] space-y-1.5">
+                  <div class="flex justify-between font-mono text-[11px] font-bold">
+                    <span>${item.available} retail</span>
+                    <span class="text-gold-rich">${item.clubReserved} club locked</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-[#E3DDD0] overflow-hidden">
+                    <div class="h-full ${isLow ? 'bg-terracotta' : 'bg-forest'}" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 flex items-center justify-between gap-2">
+              <button onclick="openEditSkuModal(${realIdx})" class="flex-1 py-2 px-3 rounded-xl bg-forest hover:bg-forest-emerald text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer">
+                Edit SKU / Quota
+              </button>
+              <button onclick="quickIncrementStock(${realIdx})" class="py-2 px-2.5 rounded-xl bg-[#F6F4EF] hover:bg-forest-sage text-forest border border-stone font-mono text-[10px] font-bold uppercase cursor-pointer" title="Add 25 Bottles">
+                +25
+              </button>
+              <button onclick="deleteSku(${realIdx})" class="p-2 rounded-xl bg-[#F6F4EF] hover:bg-terracotta-soft text-terracotta-deep border border-stone cursor-pointer" title="Remove SKU">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSkuLedgerRowsHtml() {
+      const items = getFilteredSkus();
+      return items.map((item) => {
+        const realIdx = state.skus.findIndex(s => s.sku === item.sku);
+        const isLow = item.available < item.reorderTrigger;
+        const margin = (((item.unitPrice - item.unitCost) / item.unitPrice) * 100).toFixed(1);
+        return `
+          <tr class="hover:bg-[#FAF8F4] transition-colors">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${item.image}" onerror="imgFallback(this)" alt="${item.name}" class="w-11 h-11 rounded-xl object-cover border border-stone shrink-0" />
+                <div>
+                  <div class="font-serif font-bold text-base text-forest leading-tight">${item.name}</div>
+                  <div class="font-mono text-[10px] text-taupe">${item.sku} • ${item.spec}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-mono text-xs font-bold">${item.location}</div>
+              <div class="text-[11px] text-taupe">${item.subLocation}</div>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold ${isLow ? 'text-terracotta-deep' : 'text-forest'}">
+              ${item.available} units
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-charcoal">
+              ${item.clubReserved} units
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold">
+              €${item.unitCost.toFixed(2)} / <span class="text-forest">€${item.unitPrice.toFixed(2)}</span>
+              <div class="text-[10px] text-forest-emerald">${margin}% Margin</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase ${isLow ? 'bg-terracotta-soft text-terracotta-deep' : 'bg-forest-sage text-forest-emerald'}">
+                ${isLow ? 'LOW BUFFER' : 'OPTIMAL'}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="openEditSkuModal(${realIdx})" class="px-2.5 py-1.5 rounded-lg bg-[#F6F4EF] hover:bg-forest text-forest hover:text-ivory border border-stone font-mono text-[10px] font-bold uppercase cursor-pointer">
+                  Edit
+                </button>
+                <button onclick="deleteSku(${realIdx})" class="p-1.5 rounded-lg bg-[#F6F4EF] hover:bg-terracotta-soft text-terracotta-deep border border-stone cursor-pointer" title="Delete SKU">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setSkuFilter(key) {
+      activeSkuFilter = key;
+      carouselOffset = 0;
+      renderWorkspace();
+    }
+
+    function stepProductCarousel(dir) {
+      const items = getFilteredSkus();
+      const visible = window.innerWidth >= 1280 ? 3 : (window.innerWidth >= 768 ? 2 : 1);
+      const maxOffset = Math.max(0, items.length - visible);
+      carouselOffset += dir;
+      if (carouselOffset > maxOffset) carouselOffset = 0;
+      if (carouselOffset < 0) carouselOffset = maxOffset;
+      syncCarouselPosition();
+    }
+
+    function syncCarouselPosition() {
+      const track = document.getElementById('sku-carousel-track');
+      if (!track) return;
+      const cards = track.querySelectorAll('.sku-carousel-card');
+      const stepPx = cards[0] ? cards[0].offsetWidth + 20 : 0;
+      track.style.transform = `translateX(-${carouselOffset * stepPx}px)`;
+    }
+
+    // Cellar CRUD Modals (Vats, SKUs, Packaging)
+    function openAddVatModal() {
+      openCmsModal('ADD SUBTERRANEAN STAINLESS VAT', `
+        <form onsubmit="submitVatForm(event, -1)" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Vat Identifier</label><input id="vat-id" required placeholder="VAT-C-01" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Status</label><select id="vat-status" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold"><option>Argon Sealed</option><option>Ready to Filter</option><option>Botanical Steep</option></select></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Cultivar / Batch Title</label><input id="vat-name" required placeholder="e.g., Cornicabra Late Reserve 2024" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Batch Lot &amp; Parcel</label><input id="vat-lot" required placeholder="BATCH LOT #04-E • HIGH TERRACE" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Current Volume (L)</label><input id="vat-cur" type="number" required value="3200" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Max Capacity (L)</label><input id="vat-cap" type="number" required value="5000" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Free Acidity</label><input id="vat-acid" required value="0.15% oleic" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Polyphenols</label><input id="vat-poly" required value="610 mg/kg" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          </div>
+          ${renderImagePickerHtml('vat-img', REAL_PHOTOS.stainlessCellar, 'Vat Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Commission Vat</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openEditVatModal(idx) {
+      const v = state.vats[idx];
+      openCmsModal(`EDIT VAT • ${v.id}`, `
+        <form onsubmit="submitVatForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Vat Identifier</label><input id="vat-id" required value="${v.id}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Status</label><input id="vat-status" required value="${v.status}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Cultivar / Batch Title</label><input id="vat-name" required value="${v.name}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Batch Lot</label><input id="vat-lot" required value="${v.lot}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Current Volume (L)</label><input id="vat-cur" type="number" required value="${v.currentLiters}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Max Capacity (L)</label><input id="vat-cap" type="number" required value="${v.capacityLiters}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Free Acidity</label><input id="vat-acid" required value="${v.acidity}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Polyphenols</label><input id="vat-poly" required value="${v.polyphenols}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          </div>
+          ${renderImagePickerHtml('vat-img', v.image || REAL_PHOTOS.stainlessCellar, 'Vat Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Vat Telemetry</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitVatForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('vat-id').value.trim(),
+        status: document.getElementById('vat-status').value.trim(),
+        name: document.getElementById('vat-name').value.trim(),
+        lot: document.getElementById('vat-lot').value.trim(),
+        currentLiters: parseInt(document.getElementById('vat-cur').value, 10) || 0,
+        capacityLiters: parseInt(document.getElementById('vat-cap').value, 10) || 5000,
+        acidity: document.getElementById('vat-acid').value.trim(),
+        polyphenols: document.getElementById('vat-poly').value.trim(),
+        temp: '14.2°C const.',
+        metaLabel: 'Telemetry',
+        metaValue: 'Argon Verified',
+        oilHex: 0xc89e3c,
+        image: document.getElementById('vat-img').value.trim() || REAL_PHOTOS.stainlessCellar
+      };
+      if (idx === -1) {
+        state.vats.push(payload);
+        activeVatIndex = state.vats.length - 1;
+        showCmsToast('Stainless Vat Added', `${payload.id} commissioned into Sub-Vault Level -2.`);
+      } else {
+        Object.assign(state.vats[idx], payload);
+        showCmsToast('Vat Updated', `${payload.id} telemetry saved.`);
+      }
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+    }
+
+    function deleteVat(idx) {
+      if (state.vats.length <= 1) {
+        showCmsToast('Minimum Vat Required', 'At least one subterranean vat must remain active.');
+        return;
+      }
+      const removed = state.vats.splice(idx, 1)[0];
+      activeVatIndex = 0;
+      saveState();
+      renderWorkspace();
+      showCmsToast('Vat Removed', `${removed.id} decommissioned from cellar matrix.`);
+    }
+
+    function openStageBottlingModal(vatIdx) {
+      const vat = state.vats[vatIdx];
+      openCmsModal(`STAGE BOTTLING RUN • ${vat.id}`, `
+        <form onsubmit="submitBottlingRun(event, ${vatIdx})" class="space-y-4">
+          <div>
+            <h3 class="font-serif font-bold text-2xl text-forest">${vat.name}</h3>
+            <p class="font-mono text-xs text-taupe">Available in ${vat.id}: <strong>${vat.currentLiters.toLocaleString()} L</strong></p>
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Liters to Draw (500ml Bottles)</label>
+            <input id="btl-liters" type="number" min="25" max="${vat.currentLiters}" value="${Math.min(250, vat.currentLiters)}" required class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Destination Bottled SKU</label>
+            <select id="btl-sku-idx" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold">
+              ${state.skus.map((s, i) => `<option value="${i}">${s.sku} — ${s.name} (${s.available} current)</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Execute Bottling</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitBottlingRun(e, vatIdx) {
+      e.preventDefault();
+      const liters = parseInt(document.getElementById('btl-liters').value, 10) || 0;
+      const skuIdx = parseInt(document.getElementById('btl-sku-idx').value, 10);
+      const vat = state.vats[vatIdx];
+      if (liters > 0 && liters <= vat.currentLiters) {
+        vat.currentLiters -= liters;
+        const addedBottles = liters * 2;
+        state.skus[skuIdx].available += addedBottles;
+        saveState();
+        closeCmsModal();
+        renderWorkspace();
+        showCmsToast('Bottling Run Executed', `Drew ${liters} L from ${vat.id} → +${addedBottles} bottles added to ${state.skus[skuIdx].name}.`);
+      }
+    }
+
+    function openAddSkuModal() {
+      openCmsModal('ADD NEW BOTTLED ESTATE SKU', `
+        <form onsubmit="submitSkuForm(event, -1)" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">SKU Code</label><input id="sku-code" required placeholder="SKU-COR-500" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Category</label><select id="sku-cat" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold"><option value="reserve">Reserve Harvest</option><option value="infusion">Infusion</option><option value="coffret">Gift Coffret</option></select></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Product Name</label><input id="sku-name" required placeholder="e.g., Cornicabra Centenary Reserve" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Bottle Spec &amp; Lot</label><input id="sku-spec" required placeholder="500ml Biophotonic UV Glass • Lot #04-COR" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Cellar Bay</label><input id="sku-loc" required value="Bay C-06" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Retail Units</label><input id="sku-avail" type="number" required value="220" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Club Locked</label><input id="sku-club" type="number" required value="80" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Unit Cost (€)</label><input id="sku-cost" type="number" step="0.1" required value="14.50" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Retail Price (€)</label><input id="sku-price" type="number" step="0.5" required value="54.00" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          ${renderImagePickerHtml('sku-img', REAL_PHOTOS.bottleDarkGreen, 'Product Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Add Product to Vault</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openEditSkuModal(idx) {
+      const s = state.skus[idx];
+      openCmsModal(`EDIT BOTTLED SKU • ${s.sku}`, `
+        <form onsubmit="submitSkuForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">SKU Code</label><input id="sku-code" required value="${s.sku}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Category</label><select id="sku-cat" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold"><option value="reserve" ${s.category === 'reserve' ? 'selected' : ''}>Reserve Harvest</option><option value="infusion" ${s.category === 'infusion' ? 'selected' : ''}>Infusion</option><option value="coffret" ${s.category === 'coffret' ? 'selected' : ''}>Gift Coffret</option></select></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Product Name</label><input id="sku-name" required value="${s.name}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Bottle Spec &amp; Lot</label><input id="sku-spec" required value="${s.spec}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Cellar Bay</label><input id="sku-loc" required value="${s.location}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Retail Units</label><input id="sku-avail" type="number" required value="${s.available}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Club Locked</label><input id="sku-club" type="number" required value="${s.clubReserved}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Unit Cost (€)</label><input id="sku-cost" type="number" step="0.1" required value="${s.unitCost}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Retail Price (€)</label><input id="sku-price" type="number" step="0.5" required value="${s.unitPrice}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          ${renderImagePickerHtml('sku-img', s.image, 'Product Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save SKU</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitSkuForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        sku: document.getElementById('sku-code').value.trim(),
+        category: document.getElementById('sku-cat').value,
+        name: document.getElementById('sku-name').value.trim(),
+        spec: document.getElementById('sku-spec').value.trim(),
+        location: document.getElementById('sku-loc').value.trim(),
+        subLocation: 'Sub-vault Climate Rack',
+        available: parseInt(document.getElementById('sku-avail').value, 10) || 0,
+        maxRetail: 600,
+        reorderTrigger: 100,
+        clubReserved: parseInt(document.getElementById('sku-club').value, 10) || 0,
+        clubNote: 'Harvest Club Allocation',
+        unitCost: parseFloat(document.getElementById('sku-cost').value) || 10,
+        unitPrice: parseFloat(document.getElementById('sku-price').value) || 40,
+        image: document.getElementById('sku-img').value.trim() || REAL_PHOTOS.bottleDarkGreen
+      };
+      if (idx === -1) {
+        state.skus.unshift(payload);
+        showCmsToast('New SKU Created', `${payload.name} (${payload.sku}) added to Cellar Vault.`);
+      } else {
+        Object.assign(state.skus[idx], payload);
+        showCmsToast('SKU Updated', `${payload.name} inventory and pricing saved.`);
+      }
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+    }
+
+    function quickIncrementStock(idx) {
+      state.skus[idx].available += 25;
+      saveState();
+      renderWorkspace();
+      showCmsToast('Stock Incremented', `+25 bottles added to ${state.skus[idx].name}.`);
+    }
+
+    function deleteSku(idx) {
+      const removed = state.skus.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('SKU Removed', `${removed.name} deleted from Vault Ledger.`);
+    }
+
+    function openAddPackagingModal() {
+      openCmsModal('ADD PACKAGING / SEALING MATERIAL', `
+        <form onsubmit="submitPackagingForm(event)" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Category</label><input id="mat-cat" required placeholder="CORKS & CLOSURES" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Unit Label</label><input id="mat-unit" required value="units" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Material Name</label><input id="mat-name" required placeholder="Portuguese Natural Bark Stoppers" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Description</label><input id="mat-desc" required placeholder="Micro-agglomerated zero-taint stoppers with olive wood top." class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Current Qty</label><input id="mat-qty" type="number" step="0.5" required value="1500" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Min Buffer</label><input id="mat-min" type="number" step="0.5" required value="400" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          ${renderImagePickerHtml('mat-img', REAL_PHOTOS.waxSealCraft, 'Material Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Add Material</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitPackagingForm(e) {
+      e.preventDefault();
+      const mat = {
+        id: 'MAT-' + Date.now(),
+        category: document.getElementById('mat-cat').value.trim().toUpperCase(),
+        name: document.getElementById('mat-name').value.trim(),
+        desc: document.getElementById('mat-desc').value.trim(),
+        qty: parseFloat(document.getElementById('mat-qty').value) || 0,
+        unit: document.getElementById('mat-unit').value.trim(),
+        minThreshold: parseFloat(document.getElementById('mat-min').value) || 100,
+        note: 'Dry Storage Vault B',
+        image: document.getElementById('mat-img').value.trim() || REAL_PHOTOS.waxSealCraft
+      };
+      state.packaging.push(mat);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Packaging Added', `${mat.name} added to Ancillary Reserves.`);
+    }
+
+    function restockPackaging(idx) {
+      const m = state.packaging[idx];
+      m.qty = Math.round((m.qty + m.minThreshold) * 10) / 10;
+      saveState();
+      renderWorkspace();
+      showCmsToast('Material Restocked', `${m.name} replenished to ${m.qty} ${m.unit}.`);
+    }
+
+    function deletePackaging(idx) {
+      const removed = state.packaging.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Material Removed', `${removed.name} deleted.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. PAGE 4: PRODUCT & LAB BATCHES (FULL ADD / EDIT / DELETE)
+    // -----------------------------------------------------------------------
+    function renderBatchesPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">04 / ISO 17025 ORGANOLEPTIC LABORATORY</div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Product &amp; Lab Batches</h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Record chemical lab assays, edit polyphenol &amp; acidity profiles, or remove archived harvest batches.</p>
+            </div>
+            <button onclick="openAddBatchModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 text-gold"></i> Add Lab Batch Assay
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${state.labBatches.map((b, idx) => `
+              <div class="bg-ivory rounded-2xl border border-stone shadow-vault overflow-hidden flex flex-col justify-between group">
+                <div>
+                  <div class="h-44 photo-frame relative">
+                    <img src="${b.image}" onerror="imgFallback(this)" alt="${b.cultivar}" class="photo-asset w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 font-mono text-[10px] font-bold text-gold">${b.id}</span>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-sage text-forest-emerald font-mono text-[10px] font-bold">● ${b.isoCert}</span>
+                    <div class="absolute bottom-3 left-4 right-4 text-white">
+                      <h3 class="font-serif font-bold text-2xl">${b.cultivar}</h3>
+                      <p class="font-mono text-[10.5px] text-white/85">${b.parcel}</p>
+                    </div>
+                  </div>
+                  <div class="p-5 space-y-4">
+                    <div class="grid grid-cols-4 gap-2 text-center">
+                      <div class="p-2.5 rounded-xl bg-[#F6F4EF] border border-stone"><div class="font-mono text-[9px] text-taupe">ACIDITY</div><div class="font-mono text-xs font-bold text-forest">${b.acidity}%</div></div>
+                      <div class="p-2.5 rounded-xl bg-[#F6F4EF] border border-stone"><div class="font-mono text-[9px] text-taupe">POLYPHENOLS</div><div class="font-mono text-xs font-bold text-gold-rich">${b.polyphenols}</div></div>
+                      <div class="p-2.5 rounded-xl bg-[#F6F4EF] border border-stone"><div class="font-mono text-[9px] text-taupe">EXTRACTION</div><div class="font-mono text-xs font-bold">${b.extractionTemp}°C</div></div>
+                      <div class="p-2.5 rounded-xl bg-[#F6F4EF] border border-stone"><div class="font-mono text-[9px] text-taupe">ARGON</div><div class="font-mono text-xs font-bold text-forest-emerald">${b.argonShield}%</div></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#F6F4EF] border border-stone text-xs">
+                      <span class="font-mono text-[10px] font-bold text-gold-rich uppercase block mb-0.5">SENSORY PROFILE</span>
+                      <span class="font-semibold text-charcoal">${b.sensoryNotes}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 flex items-center justify-between gap-2">
+                  <button onclick="openEditBatchModal(${idx})" class="px-3.5 py-1.5 rounded-lg bg-forest text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer">Edit Lab Assay</button>
+                  <button onclick="deleteBatch(${idx})" class="p-2 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer" title="Remove Batch"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAddBatchModal() { openBatchModal(-1); }
+    function openEditBatchModal(idx) { openBatchModal(idx); }
+    function openBatchModal(idx) {
+      const b = idx >= 0 ? state.labBatches[idx] : { id: 'BATCH-04-E', cultivar: '', parcel: 'Parcel 01 • Sierra de Segura', acidity: 0.15, polyphenols: 620, extractionTemp: 19.3, argonShield: 99.8, sensoryNotes: 'Tomato Leaf, Green Almond, Peppery Finish', isoCert: 'ISO-17025-04E', image: REAL_PHOTOS.oliveOilPour };
+      openCmsModal(idx >= 0 ? `EDIT LAB BATCH • ${b.id}` : 'ADD NEW HARVEST LAB BATCH', `
+        <form onsubmit="submitBatchForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Batch ID</label><input id="b-id" required value="${b.id}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">ISO Certificate</label><input id="b-iso" required value="${b.isoCert}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Cultivar / Pressing Name</label><input id="b-cult" required value="${b.cultivar}" placeholder="e.g., Royal de Cazorla Reserve" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Origin Grove Parcel</label><input id="b-parc" required value="${b.parcel}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs" /></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Acidity (%)</label><input id="b-acid" type="number" step="0.01" required value="${b.acidity}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Polyphenols</label><input id="b-poly" type="number" required value="${b.polyphenols}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Temp (°C)</label><input id="b-temp" type="number" step="0.1" required value="${b.extractionTemp}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Organoleptic Sensory Notes</label><input id="b-notes" required value="${b.sensoryNotes}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs" /></div>
+          ${renderImagePickerHtml('b-img', b.image, 'Batch Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Lab Assay</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitBatchForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('b-id').value.trim(),
+        isoCert: document.getElementById('b-iso').value.trim(),
+        cultivar: document.getElementById('b-cult').value.trim(),
+        parcel: document.getElementById('b-parc').value.trim(),
+        acidity: parseFloat(document.getElementById('b-acid').value),
+        polyphenols: parseInt(document.getElementById('b-poly').value, 10),
+        extractionTemp: parseFloat(document.getElementById('b-temp').value),
+        argonShield: 99.8,
+        sensoryNotes: document.getElementById('b-notes').value.trim(),
+        image: document.getElementById('b-img').value.trim() || REAL_PHOTOS.oliveOilPour
+      };
+      if (idx === -1) state.labBatches.push(payload);
+      else Object.assign(state.labBatches[idx], payload);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Lab Batch Saved', `${payload.id} ISO 17025 telemetry recorded.`);
+    }
+
+    function deleteBatch(idx) {
+      const removed = state.labBatches.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Batch Removed', `${removed.id} deleted from lab records.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. PAGE 5: GROVES & TERROIR (FULL ADD / EDIT / DELETE PARCELS)
+    // -----------------------------------------------------------------------
+    function renderGrovesPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">05 / ANDALUSIAN TERROIR &amp; AGRONOMY</div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Groves &amp; Terroir Parcels</h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Manage olive grove parcels, elevation telemetry, soil hydration, or register newly acquired estates.</p>
+            </div>
+            <button onclick="openGroveModal(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 text-gold"></i> Add Grove Parcel
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${state.groves.map((g, idx) => `
+              <div class="bg-ivory rounded-2xl border border-stone shadow-vault overflow-hidden flex flex-col justify-between group">
+                <div>
+                  <div class="h-48 photo-frame relative">
+                    <img src="${g.image}" onerror="imgFallback(this)" alt="${g.name}" class="photo-asset w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 font-mono text-[10px] font-bold text-white">${g.id} • ${g.elevation}</span>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-forest-sage text-forest-emerald font-mono text-[10px] font-bold">${g.status}</span>
+                    <div class="absolute bottom-3 left-4 right-4 text-white">
+                      <h3 class="font-serif font-bold text-2xl">${g.name}</h3>
+                      <p class="font-mono text-[11px] text-gold">${g.cultivar}</p>
+                    </div>
+                  </div>
+                  <div class="p-5 grid grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-[#F6F4EF] border border-stone"><span class="font-mono text-[9.5px] text-taupe block">AREA</span><span class="font-mono font-bold text-forest">${g.hectares} Hectares</span></div>
+                    <div class="p-3 rounded-xl bg-[#F6F4EF] border border-stone"><span class="font-mono text-[9.5px] text-taupe block">SOIL TELEMETRY</span><span class="font-mono font-bold text-forest-emerald">${g.soilMoisture}</span></div>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 flex items-center justify-between">
+                  <button onclick="openGroveModal(${idx})" class="px-3.5 py-1.5 rounded-lg bg-forest text-ivory font-mono text-[10.5px] font-bold uppercase cursor-pointer">Edit Parcel</button>
+                  <button onclick="deleteGrove(${idx})" class="p-2 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openGroveModal(idx) {
+      const g = idx >= 0 ? state.groves[idx] : { id: 'PARCEL-05', name: '', cultivar: 'Centenary Picual', elevation: '790m ASL', hectares: 22.0, soilMoisture: '27.5% Optimal', status: 'ACTIVE MONITORING', image: REAL_PHOTOS.mediterraneanHills };
+      openCmsModal(idx >= 0 ? `EDIT PARCEL • ${g.id}` : 'ADD NEW GROVE PARCEL', `
+        <form onsubmit="submitGroveForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Parcel Code</label><input id="g-id" required value="${g.id}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Elevation</label><input id="g-elev" required value="${g.elevation}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Parcel Name</label><input id="g-name" required value="${g.name}" placeholder="e.g., Loma de Úbeda South Slope" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Olive Cultivar</label><input id="g-cult" required value="${g.cultivar}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Hectares</label><input id="g-ha" type="number" step="0.5" required value="${g.hectares}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Soil Moisture</label><input id="g-soil" required value="${g.soilMoisture}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          </div>
+          ${renderImagePickerHtml('g-img', g.image, 'Grove Parcel Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Parcel</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitGroveForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('g-id').value.trim(),
+        elevation: document.getElementById('g-elev').value.trim(),
+        name: document.getElementById('g-name').value.trim(),
+        cultivar: document.getElementById('g-cult').value.trim(),
+        hectares: parseFloat(document.getElementById('g-ha').value),
+        soilMoisture: document.getElementById('g-soil').value.trim(),
+        status: 'ACTIVE MONITORING',
+        image: document.getElementById('g-img').value.trim() || REAL_PHOTOS.mediterraneanHills
+      };
+      if (idx === -1) state.groves.push(payload);
+      else Object.assign(state.groves[idx], payload);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Grove Parcel Saved', `${payload.name} updated in Terroir Registry.`);
+    }
+
+    function deleteGrove(idx) {
+      const removed = state.groves.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Parcel Removed', `${removed.name} removed.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. PAGE 6: CULINARY JOURNAL (FULL ADD / EDIT / PUBLISH / DELETE)
+    // -----------------------------------------------------------------------
+    function renderJournalPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">06 / GASTRONOMY &amp; EDITORIAL PUBLISHING</div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Culinary Journal &amp; Pairings</h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Create new tasting essays, approve chef submissions, edit editorial photography, or delete drafts.</p>
+            </div>
+            <button onclick="openArticleModal(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 text-gold"></i> New Journal Article
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${state.journalArticles.map((art, idx) => `
+              <article class="bg-ivory rounded-2xl border border-stone shadow-vault overflow-hidden flex flex-col justify-between group">
+                <div>
+                  <div class="h-48 photo-frame relative">
+                    <img src="${art.image}" onerror="imgFallback(this)" alt="${art.title}" class="photo-asset w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/55 font-mono text-[10px] font-bold text-gold">${art.category}</span>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full font-mono text-[10px] font-bold ${art.status === 'PUBLISHED' ? 'bg-forest-sage text-forest-emerald' : 'bg-gold-soft text-gold-rich'}">${art.status}</span>
+                    <div class="absolute bottom-3 left-4 right-4 text-white">
+                      <div class="font-mono text-[10px] text-white/80">By ${art.author} • ${art.readTime}</div>
+                      <h3 class="font-serif font-bold text-2xl leading-tight">${art.title}</h3>
+                    </div>
+                  </div>
+                  <div class="p-5">
+                    <p class="text-xs font-medium text-taupe leading-relaxed">${art.excerpt}</p>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 pt-2 border-t border-[#ECE6DA] flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <button onclick="openArticleModal(${idx})" class="px-3 py-1.5 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">Edit Essay</button>
+                    ${art.status !== 'PUBLISHED' ? `<button onclick="publishArticle(${idx})" class="px-3 py-1.5 rounded-lg bg-gold text-forest-deep font-mono text-[10px] font-bold uppercase cursor-pointer">Approve &amp; Publish</button>` : ''}
+                  </div>
+                  <button onclick="deleteArticle(${idx})" class="p-2 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openArticleModal(idx) {
+      const a = idx >= 0 ? state.journalArticles[idx] : { title: '', author: 'Chef Camille Laurent', category: 'CULINARY PAIRING', readTime: '5 min read', status: 'PUBLISHED', excerpt: '', image: REAL_PHOTOS.gastronomyPlate };
+      openCmsModal(idx >= 0 ? 'EDIT CULINARY JOURNAL ESSAY' : 'PUBLISH NEW JOURNAL ESSAY', `
+        <form onsubmit="submitArticleForm(event, ${idx})" class="space-y-4">
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Article Headline</label><input id="a-title" required value="${a.title}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Author</label><input id="a-auth" required value="${a.author}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Category</label><input id="a-cat" required value="${a.category}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Editorial Excerpt</label><textarea id="a-exc" rows="3" required class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs">${a.excerpt}</textarea></div>
+          <div>
+            <label class="block font-mono text-[10px] font-bold uppercase mb-1">Status</label>
+            <select id="a-stat" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold">
+              <option value="PUBLISHED" ${a.status === 'PUBLISHED' ? 'selected' : ''}>PUBLISHED</option>
+              <option value="PENDING APPROVAL" ${a.status === 'PENDING APPROVAL' ? 'selected' : ''}>PENDING APPROVAL</option>
+            </select>
+          </div>
+          ${renderImagePickerHtml('a-img', a.image, 'Editorial Photograph')}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Essay</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitArticleForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: 'ART-' + Date.now(),
+        title: document.getElementById('a-title').value.trim(),
+        author: document.getElementById('a-auth').value.trim(),
+        category: document.getElementById('a-cat').value.trim().toUpperCase(),
+        readTime: '5 min read',
+        excerpt: document.getElementById('a-exc').value.trim(),
+        status: document.getElementById('a-stat').value,
+        image: document.getElementById('a-img').value.trim() || REAL_PHOTOS.gastronomyPlate
+      };
+      if (idx === -1) state.journalArticles.unshift(payload);
+      else Object.assign(state.journalArticles[idx], payload);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Journal Essay Saved', `"${payload.title}" updated.`);
+    }
+
+    function publishArticle(idx) {
+      state.journalArticles[idx].status = 'PUBLISHED';
+      saveState();
+      renderWorkspace();
+      showCmsToast('Essay Published', `"${state.journalArticles[idx].title}" is now live.`);
+    }
+
+    function deleteArticle(idx) {
+      const removed = state.journalArticles.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Essay Removed', `"${removed.title}" deleted.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. PAGE 7: HARVEST CLUB PATRONS (FULL ADD / APPROVE / EDIT / DELETE)
+    // -----------------------------------------------------------------------
+    function renderPatronsPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">07 / PRIVATE ALLOCATION MEMBERS</div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Harvest Club Patrons</h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Approve waitlist applications, enroll new patrons, edit annual bottle quotas, or revoke memberships.</p>
+            </div>
+            <button onclick="openPatronModal(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4 text-gold"></i> Enroll New Patron
+            </button>
+          </div>
+
+          <div class="bg-ivory rounded-3xl border border-stone shadow-vault overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F6F4EF] border-b border-stone font-mono text-[10px] font-bold text-taupe uppercase">
+                  <th class="py-3.5 px-5">PATRON</th>
+                  <th class="py-3.5 px-5">DESTINATION</th>
+                  <th class="py-3.5 px-5">ALLOCATION TIER</th>
+                  <th class="py-3.5 px-5">ANNUAL QUOTA</th>
+                  <th class="py-3.5 px-5">STATUS</th>
+                  <th class="py-3.5 px-5 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EFECE4] text-xs">
+                ${state.patrons.map((p, idx) => `
+                  <tr class="hover:bg-[#FAF8F4]">
+                    <td class="py-4 px-5"><div class="font-serif font-bold text-lg text-forest">${p.name}</div><div class="font-mono text-[10px] text-taupe">Joined ${p.joined}</div></td>
+                    <td class="py-4 px-5 font-semibold">${p.city}</td>
+                    <td class="py-4 px-5 font-mono font-bold text-charcoal">${p.tier}</td>
+                    <td class="py-4 px-5 font-mono font-bold text-gold-rich">${p.bottlesAllocated} Bottles / yr</td>
+                    <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold ${p.status === 'ACTIVE PATRON' ? 'bg-forest-sage text-forest-emerald' : 'bg-gold-soft text-gold-rich'}">${p.status}</span></td>
+                    <td class="py-4 px-5 text-right whitespace-nowrap space-x-1.5">
+                      ${p.status !== 'ACTIVE PATRON' ? `<button onclick="approvePatron(${idx})" class="px-2.5 py-1.5 rounded-lg bg-forest text-ivory font-mono text-[10px] font-bold uppercase cursor-pointer">Approve</button>` : ''}
+                      <button onclick="openPatronModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#F6F4EF] border border-stone font-mono text-[10px] font-bold uppercase cursor-pointer">Edit</button>
+                      <button onclick="deletePatron(${idx})" class="p-1.5 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPatronModal(idx) {
+      const p = idx >= 0 ? state.patrons[idx] : { name: '', city: '', tier: 'Founder’s Reserve (12 btl/yr)', bottlesAllocated: 12, status: 'ACTIVE PATRON', joined: 'Nov 28, 2026' };
+      openCmsModal(idx >= 0 ? `EDIT PATRON • ${p.name}` : 'ENROLL NEW HARVEST CLUB PATRON', `
+        <form onsubmit="submitPatronForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Patron Full Name</label><input id="pat-name" required value="${p.name}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">City &amp; Country</label><input id="pat-city" required value="${p.city}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Membership Tier</label><input id="pat-tier" required value="${p.tier}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Bottles / Year</label><input id="pat-btl" type="number" required value="${p.bottlesAllocated}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Patron</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitPatronForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: 'PAT-' + Date.now(),
+        name: document.getElementById('pat-name').value.trim(),
+        city: document.getElementById('pat-city').value.trim(),
+        tier: document.getElementById('pat-tier').value.trim(),
+        bottlesAllocated: parseInt(document.getElementById('pat-btl').value, 10) || 6,
+        status: 'ACTIVE PATRON',
+        joined: 'Nov 28, 2026'
+      };
+      if (idx === -1) state.patrons.unshift(payload);
+      else Object.assign(state.patrons[idx], payload);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Patron Saved', `${payload.name} allocation updated.`);
+    }
+
+    function approvePatron(idx) {
+      state.patrons[idx].status = 'ACTIVE PATRON';
+      saveState();
+      renderWorkspace();
+      showCmsToast('Membership Approved', `${state.patrons[idx].name} granted Harvest Club allocation.`);
+    }
+
+    function deletePatron(idx) {
+      const removed = state.patrons.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Patron Removed', `${removed.name} removed from registry.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. PAGE 8: ORDERS & CLIMATE LOGISTICS (ADD / EDIT / REMOVE DISPATCHES)
+    // -----------------------------------------------------------------------
+    function renderLogisticsPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel space-y-7">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">08 / PROVENANCE &amp; REFRIGERATED COURIER</div>
+              <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Orders &amp; Climate Logistics</h1>
+              <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Create manual climate-controlled dispatches, inspect ISO provenance certificates, edit transit status, or cancel orders.</p>
+            </div>
+            <button onclick="openOrderModal(-1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 text-gold"></i> New Climate Dispatch
+            </button>
+          </div>
+
+          <div class="bg-ivory rounded-3xl border border-stone shadow-vault overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-[#F6F4EF] border-b border-stone font-mono text-[10px] font-bold text-taupe uppercase">
+                  <th class="py-3.5 px-4">ORDER ID</th>
+                  <th class="py-3.5 px-4">PATRON &amp; DESTINATION</th>
+                  <th class="py-3.5 px-4">ITEMS</th>
+                  <th class="py-3.5 px-4">TRANSIT TEMP</th>
+                  <th class="py-3.5 px-4">WAX SEAL / GIFT</th>
+                  <th class="py-3.5 px-4">PROVENANCE CERT</th>
+                  <th class="py-3.5 px-4 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EFECE4] text-xs">
+                ${state.orders.map((o, idx) => `
+                  <tr class="hover:bg-[#FAF8F4]">
+                    <td class="py-4 px-4 font-mono font-bold text-forest">${o.id}</td>
+                    <td class="py-4 px-4"><div class="font-bold text-charcoal">${o.patron}</div><div class="text-[11px] text-taupe">${o.destination}</div></td>
+                    <td class="py-4 px-4 font-medium">${o.items}</td>
+                    <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-forest-sage text-forest-emerald font-mono font-bold">${o.transitTemp}</span></td>
+                    <td class="py-4 px-4 text-taupe font-medium">${o.waxSeal}</td>
+                    <td class="py-4 px-4 font-mono text-[11px] font-bold text-forest-emerald">✓ ${o.certId}</td>
+                    <td class="py-4 px-4 text-right whitespace-nowrap space-x-1">
+                      <button onclick="openOrderModal(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#F6F4EF] border border-stone font-mono text-[10px] font-bold uppercase cursor-pointer">Edit</button>
+                      <button onclick="deleteOrder(${idx})" class="p-1.5 rounded-lg text-taupe hover:text-terracotta-deep hover:bg-terracotta-soft cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openOrderModal(idx) {
+      const o = idx >= 0 ? state.orders[idx] : { id: '#ES-2026-' + Math.floor(885 + Math.random() * 100), patron: '', destination: '', items: '2× Early Harvest Picual (500ml)', transitTemp: '14.3°C', waxSeal: 'Deep Olive Wax • Provenance Card', certId: 'ISSUED (#04-0185)', status: 'DISPATCHED' };
+      openCmsModal(idx >= 0 ? `EDIT DISPATCH • ${o.id}` : 'CREATE CLIMATE-CONTROLLED DISPATCH', `
+        <form onsubmit="submitOrderForm(event, ${idx})" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Order ID</label><input id="o-id" required value="${o.id}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Transit Temp</label><input id="o-temp" required value="${o.transitTemp}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Patron Name</label><input id="o-pat" required value="${o.patron}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+            <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Destination</label><input id="o-dest" required value="${o.destination}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          </div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Bottled Items</label><input id="o-items" required value="${o.items}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold" /></div>
+          <div><label class="block font-mono text-[10px] font-bold uppercase mb-1">Wax Seal &amp; Gift Presentation</label><input id="o-wax" required value="${o.waxSeal}" class="w-full px-3 py-2 rounded-xl bg-[#F6F4EF] border border-stone text-xs" /></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeCmsModal()" class="px-4 py-2 rounded-xl bg-[#F6F4EF] font-mono text-xs font-bold uppercase cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-forest text-ivory font-mono text-xs font-bold uppercase cursor-pointer">Save Dispatch</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitOrderForm(e, idx) {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById('o-id').value.trim(),
+        transitTemp: document.getElementById('o-temp').value.trim(),
+        patron: document.getElementById('o-pat').value.trim(),
+        destination: document.getElementById('o-dest').value.trim(),
+        items: document.getElementById('o-items').value.trim(),
+        waxSeal: document.getElementById('o-wax').value.trim(),
+        certId: 'ISSUED (#04-0185)',
+        status: 'IN TRANSIT'
+      };
+      if (idx === -1) state.orders.unshift(payload);
+      else Object.assign(state.orders[idx], payload);
+      saveState();
+      closeCmsModal();
+      renderWorkspace();
+      showCmsToast('Dispatch Recorded', `${payload.id} scheduled under ${payload.transitTemp} cold-chain.`);
+    }
+
+    function deleteOrder(idx) {
+      const removed = state.orders.splice(idx, 1)[0];
+      saveState();
+      renderWorkspace();
+      showCmsToast('Order Removed', `${removed.id} deleted from ledger.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. PAGE 9: SITE SETTINGS & GLOBAL CMS CONFIGURATION
+    // -----------------------------------------------------------------------
+    function renderSettingsPage(ws) {
+      ws.innerHTML = `
+        <div class="view-panel max-w-3xl space-y-7">
+          <div>
+            <div class="font-mono text-[11px] font-bold tracking-[0.15em] text-gold-rich uppercase mb-2">09 / ESTATE COMMAND CONFIGURATION</div>
+            <h1 class="font-serif font-bold text-3xl sm:text-4xl headline-olive-gold">Site Settings &amp; Vault Thresholds</h1>
+            <p class="text-xs sm:text-[13.5px] text-taupe mt-1">Configure global estate parameters, export a full CMS JSON backup, or restore default harvest telemetry.</p>
+          </div>
+
+          <form onsubmit="submitGlobalSettings(event)" class="bg-ivory rounded-3xl p-6 sm:p-8 border border-stone shadow-vault space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[10.5px] font-bold uppercase mb-1.5">Active Harvest Batch Banner</label>
+                <input id="set-batch" required value="${state.settings.activeBatch}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold text-forest" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10.5px] font-bold uppercase mb-1.5">Estate Master Display Title</label>
+                <input id="set-admin" required value="${state.settings.estateMaster}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F4EF] border border-stone text-xs font-bold text-forest" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10.5px] font-bold uppercase mb-1.5">Target Subterranean Temp</label>
+                <input id="set-temp" required value="${state.settings.targetTemp}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold text-forest-emerald" />
+              </div>
+              <div>
+                <label class="block font-mono text-[10.5px] font-bold uppercase mb-1.5">Positive Argon Overpressure</label>
+                <input id="set-argon" required value="${state.settings.argonPressure}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F4EF] border border-stone font-mono text-xs font-bold text-gold-rich" />
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-stone flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="resetDemoState()" class="px-4 py-2.5 rounded-xl bg-terracotta-soft text-terracotta-deep font-mono text-[11px] font-bold uppercase cursor-pointer">
+                Reset Default Demo Data
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest hover:bg-forest-emerald text-ivory font-mono text-[11px] font-bold uppercase cursor-pointer">
+                Save Global Settings
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitGlobalSettings(e) {
+      e.preventDefault();
+      state.settings.activeBatch = document.getElementById('set-batch').value.trim();
+      state.settings.estateMaster = document.getElementById('set-admin').value.trim();
+      state.settings.targetTemp = document.getElementById('set-temp').value.trim();
+      state.settings.argonPressure = document.getElementById('set-argon').value.trim();
+      saveState();
+      showCmsToast('Global Settings Saved', 'All estate headers and subterranean parameters synchronized.');
+    }
+
+    function resetDemoState() {
+      localStorage.removeItem('oil_olive_cms_v3');
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderWorkspace();
+      showCmsToast('Demo State Restored', 'All default vats, SKUs, pages, patrons, and orders restored.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 13. THREE.JS 3D SUBTERRANEAN STAINLESS STEEL VAT ENGINE
+    // -----------------------------------------------------------------------
+    let threeVatRefs = {
+      oilMesh: null,
+      argonGroup: null,
+      targetFillRatio: 0.84,
+      targetOilColor: new THREE.Color(0xc89e3c)
+    };
+
+    function focus3DVat(idx) {
+      activeVatIndex = idx;
+      const vat = state.vats[idx] || state.vats[0];
+      if (vat) {
+        threeVatRefs.targetFillRatio = Math.max(0.15, Math.min(0.96, vat.currentLiters / vat.capacityLiters));
+        threeVatRefs.targetOilColor = new THREE.Color(vat.oilHex || 0xc89e3c);
+      }
+      renderWorkspace();
+    }
+
+    function initThreeVatScene() {
+      const container = document.getElementById('three-vat-canvas');
+      if (!container || typeof THREE === 'undefined') return;
+      container.innerHTML = '';
+
+      const vat = state.vats[activeVatIndex] || state.vats[0];
+      if (vat) {
+        threeVatRefs.targetFillRatio = Math.max(0.15, Math.min(0.96, vat.currentLiters / vat.capacityLiters));
+        threeVatRefs.targetOilColor = new THREE.Color(vat.oilHex || 0xc89e3c);
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.45, 6.8);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xf6f4ef, 0.95));
+      const keyLight = new THREE.DirectionalLight(0xfff0d4, 1.7);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x6bd490, 1.1);
+      rimLight.position.set(-5, 3, -4);
+      scene.add(rimLight);
+
+      const vatAssembly = new THREE.Group();
+      scene.add(vatAssembly);
+
+      const steelMat = new THREE.MeshStandardMaterial({ color: 0xb8c2bc, metalness: 0.82, roughness: 0.24 });
+      const tankWallMat = new THREE.MeshPhysicalMaterial({ color: 0xd9e4de, transparent: true, opacity: 0.22, side: THREE.DoubleSide });
+
+      const tankHeight = 2.5;
+      const tankRadius = 1.05;
+
+      const wallMesh = new THREE.Mesh(new THREE.CylinderGeometry(tankRadius, tankRadius, tankHeight, 48, 1, true), tankWallMat);
+      wallMesh.position.y = 0.2;
+      vatAssembly.add(wallMesh);
+
+      [0.2 + tankHeight / 2, 0.2, 0.2 - tankHeight / 2].forEach((yPos) => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(tankRadius + 0.02, 0.04, 16, 64), steelMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = yPos;
+        vatAssembly.add(ring);
+      });
+
+      const domeMesh = new THREE.Mesh(new THREE.SphereGeometry(tankRadius, 48, 20, 0, Math.PI * 2, 0, Math.PI * 0.25), steelMat);
+      domeMesh.position.y = 0.2 + tankHeight / 2 - tankRadius * Math.cos(Math.PI * 0.25);
+      vatAssembly.add(domeMesh);
+
+      const coneMesh = new THREE.Mesh(new THREE.ConeGeometry(tankRadius, 0.65, 48), steelMat);
+      coneMesh.rotation.x = Math.PI;
+      coneMesh.position.y = 0.2 - tankHeight / 2 - 0.325;
+      vatAssembly.add(coneMesh);
+
+      for (let i = 0; i < 4; i++) {
+        const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.045, 1.35, 16), steelMat);
+        leg.position.set(Math.cos(angle) * (tankRadius - 0.05), -1.15, Math.sin(angle) * (tankRadius - 0.05));
+        vatAssembly.add(leg);
+      }
+
+      const oilMat = new THREE.MeshPhysicalMaterial({
+        color: threeVatRefs.targetOilColor.clone(),
+        emissive: 0x3a2805,
+        emissiveIntensity: 0.3,
+        roughness: 0.16,
+        transparent: true,
+        opacity: 0.92
+      });
+      const oilMesh = new THREE.Mesh(new THREE.CylinderGeometry(tankRadius - 0.04, tankRadius - 0.04, tankHeight - 0.08, 48), oilMat);
+      vatAssembly.add(oilMesh);
+
+      const argonGroup = new THREE.Group();
+      vatAssembly.add(argonGroup);
+      const argonMat = new THREE.MeshBasicMaterial({ color: 0x8ce0af, transparent: true, opacity: 0.72 });
+      for (let i = 0; i < 18; i++) {
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), argonMat);
+        const a = (i / 18) * Math.PI * 2;
+        const r = 0.35 + (i % 4) * 0.15;
+        dot.position.set(Math.cos(a) * r, 1.15 + (i % 3) * 0.08, Math.sin(a) * r);
+        argonGroup.add(dot);
+      }
+
+      let dragging = false, prevX = 0, rotY = 0.4;
+      container.addEventListener('mousedown', (e) => { dragging = true; prevX = e.clientX; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - prevX) * 0.01;
+        prevX = e.clientX;
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        if (!document.body.contains(renderer.domElement)) return;
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        if (!dragging) rotY += 0.004;
+        vatAssembly.rotation.y += (rotY - vatAssembly.rotation.y) * 0.08;
+
+        const nextScaleY = oilMesh.scale.y + (threeVatRefs.targetFillRatio - oilMesh.scale.y) * 0.08;
+        oilMesh.scale.y = nextScaleY;
+        const usableH = tankHeight - 0.08;
+        oilMesh.position.y = (0.2 - usableH / 2) + (usableH * nextScaleY) / 2;
+        oilMesh.material.color.lerp(threeVatRefs.targetOilColor, 0.08);
+
+        argonGroup.rotation.y = t * 0.45;
+        argonGroup.position.y = Math.sin(t * 1.8) * 0.025;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. SHARED UTILITIES (MODALS, TOASTS, SENSOR CHECK, CSV EXPORT)
+    // -----------------------------------------------------------------------
+    function openCmsModal(kicker, bodyHtml) {
+      const modal = document.getElementById('cms-modal');
+      document.getElementById('cms-modal-kicker').textContent = kicker;
+      document.getElementById('cms-modal-body').innerHTML = bodyHtml;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeCmsModal() {
+      const modal = document.getElementById('cms-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showCmsToast(title, desc) {
+      const toast = document.getElementById('cms-toast');
+      document.getElementById('cms-toast-title').textContent = title;
+      document.getElementById('cms-toast-desc').textContent = desc;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._cmsToastTimer);
+      window._cmsToastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3400);
+    }
+
+    function checkVaultSensors() {
+      const icon = document.getElementById('sensor-sweep-icon');
+      if (icon) icon.classList.add('spin-sweep');
+      setTimeout(() => {
+        if (icon) icon.classList.remove('spin-sweep');
+        showCmsToast('All Vault Sensors Verified', `${state.vats.length} stainless vats & argon manifolds within ISO 17025 tolerances.`);
+      }, 800);
+    }
+
+    function syncMillTelemetry() {
+      const icon = document.getElementById('mill-sync-icon');
+      if (icon) icon.classList.add('spin-sweep');
+      setTimeout(() => {
+        if (icon) icon.classList.remove('spin-sweep');
+        showCmsToast('Mill Telemetry Synchronized', 'Jaén decanter centrifuge & cellar sensors updated.');
+      }, 800);
+    }
+
+    function exportCellarManifest() {
+      const headers = ['SKU', 'Product Name', 'Location', 'Retail Units', 'Club Locked', 'Cost EUR', 'Price EUR'];
+      const rows = state.skus.map(s => [s.sku, s.name, s.location, s.available, s.clubReserved, s.unitCost, s.unitPrice]);
+      const csv = [headers, ...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Oil-and-Olive-Estate-Vault-Manifest.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showCmsToast('Manifest Exported', 'CSV inventory ledger downloaded.');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const input = document.getElementById('quick-search-input');
+        if (input) input.focus();
+      }
+      if (e.key === 'Escape') closeCmsModal();
+    });
+
+    window.addEventListener('load', () => {
+      updateSidebarBadges();
+      switchPage('cellar');
+      window.addEventListener('resize', syncCarouselPosition);
+    });
+  </script>
+  <script defer src="/static/js/admin.js"></script>
+</body>
+</body>
+</html>
